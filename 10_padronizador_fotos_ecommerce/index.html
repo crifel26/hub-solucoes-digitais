@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Padronize centenas de fotos de produtos em 1200x1200 fundo limpo, sem EXIF, com renomeação SEO e marca d'água discreta para Mercado Livre, Shopee e Amazon.">
+  <title>StudioLote 1200 • Padronizador de Fotos para Marketplaces em 1 Clique</title>
+  <style>
+    :root { --bg:#070b14; --card:#11192b; --border:rgba(148,163,184,.2); --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --hi:#34d399; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .container { max-width:1080px; margin:0 auto; padding:36px 20px; }
+    .pill { display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.4); color:#6ee7b7; font-size:.78rem; font-weight:800; margin-bottom:14px; }
+    h1 { font-size:clamp(1.85rem,4vw,2.8rem); line-height:1.15; margin-bottom:12px; max-width:780px; }
+    .sub { color:var(--muted); max-width:650px; margin-bottom:24px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; display:grid; gap:12px; }
+    .price { font-size:1.85rem; font-weight:900; color:var(--hi); }
+    input { width:100%; padding:10px; border-radius:8px; background:#080d18; border:1px solid var(--border); color:var(--text); }
+    .mono { font-family:ui-monospace,Consolas,monospace; background:#080d18; padding:12px; border-radius:8px; color:var(--hi); border:1px solid var(--border); }
+    @media (max-width:700px) { .grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="pill">MERCADO LIVRE • SHOPEE • AMAZON • 1200x1200 SEM PHOTOSHOP</span>
+    <h1>Padronize 100 fotos de catálogo em 1200x1200 fundo limpo + SEO em segundos no Windows</h1>
+    <p class="sub">Centraliza automaticamente fotos verticais ou horizontais sem esticar, remove metadados EXIF, aplica marca d'água discreta e renomeia em padrão SEO.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Simulador de Renomeação SEO</h2>
+        <label>Prefixo da Loja <input id="in-pref" type="text" value="Loja Modelo"></label>
+        <label>Título Original da Foto <input id="in-name" type="text" value="Foto WhatsApp 01 Cafeteira Elétrica Inox!!.jpg"></label>
+        <div class="mono" id="out-slug">loja-modelo-foto-whatsapp-01-cafeteira-eletrica-inox.jpg</div>
+      </div>
+      <div class="card">
+        <h2>Planos Sem Mensalidade</h2>
+        <div><strong>Licença Vendedor</strong><div class="price">R$ 47</div><p style="color:var(--muted)">Pagamento único • GUI + lote ilimitado de fotos no Windows.</p></div>
+        <div><strong>Licença Agência / Catálogo Multi-Lojas</strong><div class="price">R$ 127</div><p style="color:var(--muted)">Até 5 computadores + perfis WebP/JPEG otimizados.</p></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const p = document.getElementById('in-pref');
+      const n = document.getElementById('in-name');
+      const out = document.getElementById('out-slug');
+      function slug(s) {
+        return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      }
+      function update() {
+        const raw = (n.value || '').replace(/\.[a-z0-9]+$/i, '');
+        const a = slug(p.value);
+        const b = slug(raw) || 'produto';
+        out.textContent = (a ? a + '-' + b : b) + '.jpg';
+      }
+      p.addEventListener('input', update);
+      n.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

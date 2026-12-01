@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guia Prático + Simulador de Economia Tributária Fator R 28% (Simples Nacional Anexo III 6% vs Anexo V 15,5% e transição MEI).">
+  <title>Guia &amp; Simulador Fator R 28% • Economize no Simples Nacional</title>
+  <style>
+    :root { --bg:#070b14; --card:#11192b; --border:rgba(148,163,184,.2); --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --hi:#34d399; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .container { max-width:1080px; margin:0 auto; padding:36px 20px; }
+    .pill { display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.4); color:#6ee7b7; font-size:.78rem; font-weight:800; margin-bottom:14px; }
+    h1 { font-size:clamp(1.85rem,4vw,2.8rem); line-height:1.15; margin-bottom:12px; max-width:760px; }
+    .sub { color:var(--muted); max-width:650px; margin-bottom:24px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; display:grid; gap:12px; }
+    .kpi { font-size:1.45rem; font-weight:900; color:var(--hi); }
+    .price { font-size:1.85rem; font-weight:900; color:var(--hi); }
+    input[type="range"], input[type="number"] { width:100%; accent-color:var(--accent); }
+    input[type="number"] { padding:10px; border-radius:8px; background:#080d18; border:1px solid var(--border); color:var(--text); }
+    .btn { display:inline-block; padding:10px 18px; border-radius:10px; font-weight:700; background:var(--accent); color:#042f2e; text-decoration:none; }
+    @media (max-width:720px) { .grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="pill">MEI -> SIMPLES NACIONAL • ANEXO III (6%) VS ANEXO V (15,5%)</span>
+    <h1>Simule quanto você economiza no Simples Nacional ativando o Fator R (28%)</h1>
+    <p class="sub">Veja na hora a diferença entre pagar Anexo V direto ou ajustar o pró-labore para tributar pelo Anexo III, junto com o Guia Prático em PDF para levar ao seu contador.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Simulador Interativo</h2>
+        <label>Faturamento mensal (R$): <strong id="lbl-fat">R$ 15.000</strong>
+          <input id="in-fat" type="range" min="3000" max="60000" step="500" value="15000">
+        </label>
+        <div><span>DAS estimado sem Fator R (Anexo V):</span> <div class="kpi" id="out-v">R$ 2.325/mês</div></div>
+        <div><span>DAS Anexo III + INSS (11% sobre 28%):</span> <div class="kpi" id="out-iii">R$ 1.362/mês</div></div>
+        <div><span>Economia líquida estimada no ano:</span> <div class="kpi" id="out-econ">R$ 11.556/ano</div></div>
+        <p id="out-mei" style="color:var(--muted);font-size:.9rem;"></p>
+      </div>
+      <div class="card">
+        <h2>Infoproduto Pronto (Hotmart / Kiwify)</h2>
+        <div><strong>Guia Prático PDF + Simulador Offline</strong><div class="price">R$ 29</div><p style="color:var(--muted)">Ebook passo a passo + tabela progressiva Anexo III/V + checklist para contador.</p></div>
+        <div><strong>Combo Freelancer + Planilha Controle Pró-Labore</strong><div class="price">R$ 47</div><p style="color:var(--muted)">Inclui modelos de controle mensal de RBT12 e histórico de 12 meses.</p></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const f = document.getElementById('in-fat');
+      const lbl = document.getElementById('lbl-fat');
+      const ov = document.getElementById('out-v');
+      const oiii = document.getElementById('out-iii');
+      const oe = document.getElementById('out-econ');
+      const om = document.getElementById('out-mei');
+      function aliq(rbt, t) {
+        for (const [lim, a, ded] of t) { if (rbt <= lim) return Math.max(0, (rbt * a - ded) / rbt); }
+        const [_, a, ded] = t[t.length - 1];
+        return Math.max(0, (rbt * a - ded) / rbt);
+      }
+      const T3 = [[180000,.06,0],[360000,.112,9360],[720000,.135,17640],[1800000,.16,35640]];
+      const T5 = [[180000,.155,0],[360000,.18,4500],[720000,.195,9900],[1800000,.205,17100]];
+      function update() {
+        const fat = Number(f.value) || 15000;
+        const rbt = fat * 12;
+        const dasV = fat * aliq(rbt, T5);
+        const das3 = fat * aliq(rbt, T3);
+        const inss = Math.min(fat * 0.28, 8157.41) * 0.11;
+        const custo3 = das3 + inss;
+        const ecoAno = (dasV - custo3) * 12;
+        lbl.textContent = 'R$ ' + Math.round(fat).toLocaleString('pt-BR');
+        ov.textContent = 'R$ ' + Math.round(dasV).toLocaleString('pt-BR') + '/mês';
+        oiii.textContent = 'R$ ' + Math.round(custo3).toLocaleString('pt-BR') + '/mês';
+        oe.textContent = 'R$ ' + Math.round(ecoAno).toLocaleString('pt-BR') + '/ano';
+        om.textContent = rbt <= 81000 ? 'Faturamento anual dentro do teto MEI (R$ 81 mil/ano).' : 'Acima do teto MEI (R$ 81 mil/ano): requer enquadramento ME/Simples.';
+      }
+      f.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CapturaTabela Excel PT-BR — Extraia Tabelas HTML para CSV com 1 Clique</title>
+  <meta name="description" content="Extensão Chrome Manifest V3 que detecta tabelas HTML, filtra colunas no popup e exporta em CSV padrão Excel PT-BR (;) com UTF-8 BOM e vírgula decimal.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #065f46, #059669);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--emerald-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    .hero {
+      padding: 58px 0 44px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border: 1px solid #a7f3d0;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 auto 16px;
+      max-width: 820px;
+      font-size: clamp(28px, 4.3vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0 auto 26px;
+      max-width: 700px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 46px 0;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      text-align: center;
+    }
+
+    .section-desc {
+      margin: 0 auto 30px;
+      max-width: 680px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .demo-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .demo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .dataset-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 1px solid #cbd5e1;
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.is-active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: #fcfdff;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+
+    .col-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .col-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .col-pill.is-active {
+      background: var(--emerald-soft);
+      border-color: #6ee7b7;
+      color: var(--emerald-dark);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .demo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .demo-table th,
+    .demo-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .demo-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    .demo-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .demo-table th:last-child,
+    .demo-table td:last-child {
+      border-right: none;
+    }
+
+    .opts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .opt-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .opt-check input {
+      accent-color: var(--emerald);
+    }
+
+    .csv-pre {
+      margin: 0 0 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      min-height: 145px;
+      white-space: pre;
+    }
+
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .feedback-note {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald-dark);
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .feature-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.is-featured {
+      border: 2px solid var(--emerald);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .price-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .price-value {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 8px 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .price-period {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .price-list {
+      margin: 0 0 22px;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .price-list li {
+      margin-bottom: 8px;
+    }
+
+    .checkout-panel {
+      margin-top: 24px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: none;
+    }
+
+    .checkout-panel.is-open {
+      display: block;
+    }
+
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      margin-top: 32px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .demo-grid,
+      .cards-3,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-mark" aria-hidden="true">CT</span>
+        <span>CapturaTabela Excel PT-BR</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#demo">Demo ao Vivo</a>
+        <a href="#recursos">Recursos PT-BR</a>
+        <a href="#licenciamento">Licença Vitalícia</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#licenciamento" class="btn btn-primary btn-sm">Licença R$ 37</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero container">
+      <span class="pill">Extensão Chrome Manifest V3 • 100% Local e Privada</span>
+      <h1>Converta qualquer tabela HTML em CSV perfeito para o Excel PT-BR</h1>
+      <p class="hero-sub">
+        Chega de abrir planilhas com todas as colunas esmagadas na Coluna A ou acentos quebrados.
+        O CapturaTabela detecta tabelas na página ativa, permite escolher colunas e exporta com delimitador
+        <strong>;</strong>, <strong>UTF-8 BOM</strong> e conversão inteligente de vírgula decimal.
+      </p>
+      <div class="hero-ctas">
+        <a href="#demo" class="btn btn-primary">Testar Conversor HTML → CSV Agora</a>
+        <a href="#licenciamento" class="btn btn-secondary">Adquirir Licença Vitalícia — R$ 37</a>
+      </div>
+      <div class="trust-row">
+        <span>✓ Roda 100% no navegador (sem servidor externo)</span>
+        <span>✓ Apenas permissões activeTab e scripting</span>
+        <span>✓ Pagamento único via Kiwify (sem mensalidade)</span>
+      </div>
+    </section>
+
+    <section id="demo" class="section container">
+      <h2 class="section-title">Demonstração interativa: HTML → CSV Excel PT-BR</h2>
+      <p class="section-desc">
+        Selecione colunas, filtre linhas e ative as opções PT-BR abaixo para ver em tempo real como a extensão
+        prepara os dados exatamente como o Microsoft Excel e o Google Sheets esperam no Brasil.
+      </p>
+
+      <div class="demo-shell">
+        <div class="demo-toolbar">
+          <div class="dataset-tabs" role="tablist" aria-label="Exemplos de tabela HTML">
+            <button type="button" id="tabEcommerce" class="tab-btn is-active">
+              Relatório E-commerce (US → PT-BR)
+            </button>
+            <button type="button" id="tabFinanceiro" class="tab-btn">
+              Notas &amp; Tributos (Com Acentos e Aspas)
+            </button>
+          </div>
+          <span id="demoRowCounter" class="pill" style="margin:0;">0 linhas exportáveis</span>
+        </div>
+
+        <div class="demo-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">1. Tabela HTML detectada na página</h3>
+            </div>
+            <input
+              id="demoSearchInput"
+              type="search"
+              class="search-input"
+              placeholder="Filtrar linhas (ex: Monitor, Pago, SP)..."
+            >
+            <div id="demoColChecks" class="col-checks" aria-label="Selecionar colunas"></div>
+            <div class="table-scroll">
+              <table id="demoSourceTable" class="demo-table">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">2. Saída CSV / TSV pronta para o Excel PT-BR</h3>
+            </div>
+            <div class="opts-stack">
+              <label class="opt-check">
+                <input id="demoOptSemicolon" type="checkbox" checked>
+                <span>Usar delimitador ponto e vírgula (;) — padrão Excel PT-BR</span>
+              </label>
+              <label class="opt-check">
+                <input id="demoOptDecimalComma" type="checkbox" checked>
+                <span>Converter ponto decimal americano para vírgula (1,299.90 → 1299,90)</span>
+              </label>
+              <label class="opt-check">
+                <input id="demoOptStripCurrency" type="checkbox">
+                <span>Remover R$ / US$ para habilitar =SOMA() automática</span>
+              </label>
+              <label class="opt-check">
+                <input id="demoOptBom" type="checkbox" checked>
+                <span>Incluir UTF-8 BOM (\uFEFF) para preservar acentos no Excel</span>
+              </label>
+            </div>
+
+            <pre id="csvOutputPreview" class="csv-pre"></pre>
+
+            <div class="demo-actions">
+              <button id="demoDownloadCsvBtn" type="button" class="btn btn-primary btn-sm">
+                Baixar CSV PT-BR
+              </button>
+              <button id="demoCopyTsvBtn" type="button" class="btn btn-secondary btn-sm">
+                Copiar TSV (Colar no Excel)
+              </button>
+            </div>
+            <div id="demoFeedback" class="feedback-note" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos" class="section container">
+      <h2 class="section-title">Por que extensões americanas quebram no Excel brasileiro?</h2>
+      <p class="section-desc">
+        Ferramentas genéricas exportam CSV com vírgula simples e sem BOM. O CapturaTabela foi construído do zero
+        para o fluxo real de analistas, vendedores de marketplace, contadores e gestores no Brasil.
+      </p>
+
+      <div class="cards-3">
+        <article class="feature-card">
+          <span class="feature-tag">Delimitador ; + UTF-8 BOM</span>
+          <h3>Abre direto nas colunas certas</h3>
+          <p>
+            No Windows em português, o Excel exige ponto e vírgula (;) e assinatura UTF-8 BOM para não juntar tudo na
+            Coluna A nem transformar "Ação" em caracteres estranhos.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Conversor Numérico Inteligente</span>
+          <h3>Vírgula decimal sem estragar datas ou CNPJ</h3>
+          <p>
+            Converte valores como 1,250.90 ou 18.5% para 1250,90 e 18,5%, enquanto mantém datas (15/03/2026),
+            CNPJs e códigos de produto intactos.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-tag">Suporte a Colspan &amp; Rowspan</span>
+          <h3>Tabelas complexas e seleção por coluna</h3>
+          <p>
+            Lida com células mescladas em portais fiscais, ERPs e relatórios web. Escolha exatamente quais colunas
+            baixar sem editar nada manualmente depois.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="licenciamento" class="section container">
+      <h2 class="section-title">Modelo comercial transparente: Chrome Web Store + Kiwify</h2>
+      <p class="section-desc">
+        Comece pela listagem oficial na Chrome Web Store ou garanta a licença vitalícia com entrega imediata e
+        código-fonte pronto para uso ilimitado sem assinaturas.
+      </p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <span class="feature-tag">Chrome Web Store</span>
+            <h3 style="margin:0;">Versão Essencial</h3>
+            <div class="price-value">R$ 0</div>
+            <div class="price-period">Instalação rápida direto pelo navegador</div>
+            <ul class="price-list">
+              <li>Detecção automática de tabelas na aba ativa</li>
+              <li>Seleção de colunas diretamente no popup</li>
+              <li>Exportação em CSV padrão Excel PT-BR (;)</li>
+              <li>Zero coleta de dados e zero permissões invasivas</li>
+            </ul>
+          </div>
+          <a href="#demo" class="btn btn-secondary">Testar no Conversor Acima</a>
+        </div>
+
+        <div class="price-card is-featured">
+          <div>
+            <span class="price-badge">Mais Vendido • Pagamento Único</span>
+            <h3 style="margin:0;">Licença Vitalícia PRO</h3>
+            <div class="price-value">R$ 37</div>
+            <div class="price-period">Pagamento único via Kiwify • Sem mensalidade</div>
+            <ul class="price-list">
+              <li>Tudo da versão essencial sem limite de uso</li>
+              <li>Conversão inteligente de vírgula decimal em lote</li>
+              <li>Limpeza de símbolos de moeda (R$, US$) para =SOMA()</li>
+              <li>Cópia instantânea em TSV para Excel e Google Sheets</li>
+              <li>Pacote completo + atualizações da série 1.x inclusas</li>
+              <li>Garantia incondicional de 7 dias na Kiwify</li>
+            </ul>
+          </div>
+          <button
+            id="openKiwifyCheckoutBtn"
+            type="button"
+            class="btn btn-primary"
+            data-product="CapturaTabela Excel PT-BR Vitalício"
+            data-price="37"
+          >
+            Garantir Licença Vitalícia — R$ 37
+          </button>
+        </div>
+      </div>
+
+      <div id="checkoutPanel" class="checkout-panel" role="region" aria-label="Resumo do licenciamento Kiwify">
+        <h3 style="margin:0 0 8px;">Fluxo de Entrega — Kiwify + Chrome Web Store</h3>
+        <p style="margin:0 0 10px; font-size:14px;">
+          Ao concluir o pedido de <strong>R$ 37,00</strong> no checkout da Kiwify (Pix ou cartão, pagamento único),
+          o acesso ao pacote da extensão e instruções passo a passo de ativação no Chrome (em menos de 1 minuto)
+          é liberado automaticamente na área de membros, com garantia legal de 7 dias.
+        </p>
+        <p style="margin:0; font-size:13px; color:#065f46;">
+          Operação 100% offline: nenhuma chave ou dado de planilha trafega para servidores externos.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq" class="section container">
+      <h2 class="section-title">Perguntas Frequentes</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>A extensão lê meus dados bancários ou envia minhas tabelas para algum servidor?</h3>
+          <p>
+            Não. O CapturaTabela opera 100% localmente dentro do seu Google Chrome e solicita apenas as permissões
+            mínimas <code>activeTab</code> e <code>scripting</code>, que só atuam na aba aberta no instante em que
+            você clica no ícone da extensão.
+          </p>
+        </article>
+        <article class="faq-item">
+          <h3>Funciona em páginas que exigem login (ERP, banco, marketplace)?</h3>
+          <p>
+            Sim. Como a leitura acontece diretamente no DOM já renderizado no seu navegador após o clique no ícone,
+            funciona em painéis autenticados, relatórios internos e tabelas dentro de iframes acessíveis.
+          </p>
+        </article>
+        <article class="faq-item">
+          <h3>Preciso pagar mensalidade?</h3>
+          <p>
+            Não. A licença PRO custa R$ 37 em pagamento único na Kiwify, sem recorrência e sem taxas ocultas.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>CapturaTabela Excel PT-BR • Extensão Chrome Manifest V3 100% Local</span>
+      <span>Privacidade: Zero coleta de dados • Sem rastreadores externos</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var DATASETS = {
+        ecommerce: {
+          title: "Relatorio_Ecommerce_PTBR",
+          headers: ["SKU", "Produto", "Categoria", "Preço Unitário", "Margem", "Data Cadastro"],
+          rows: [
+            ["NTB-140", 'Notebook Corporativo 14"', "Informática", "R$ 3,490.90", "22.5%", "15/03/2026"],
+            ["MON-270", "Monitor IPS 27 Full HD", "Periféricos", "R$ 1,249.50", "18.0%", "18/03/2026"],
+            ["TEC-088", "Teclado Mecânico ABNT2", "Acessórios; Escritório", "R$ 289.90", "31.2%", "20/03/2026"],
+            ["MOU-015", "Mouse Sem Fio Ergonômico", "Acessórios; Escritório", "R$ 149.00", "35.4%", "22/03/2026"]
+          ]
+        },
+        financeiro: {
+          title: "Relatorio_Tributos_NF",
+          headers: ["Documento", "Razão Social", "UF", "Valor Líquido", "Alíquota", "Situação"],
+          rows: [
+            ["NF-4091", "Comércio Digital Sul Ltda", "SP", "R$ 4,820.75", "12.0%", "Pago"],
+            ["NF-4092", "Distribuidora Central S/A", "MG", "R$ 1,950.40", "18.5%", "Pendente"],
+            ["NF-4093", "Serviços Técnicos & Gestão", "PR", "R$ 980.00", "5.0%", "Pago"]
+          ]
+        }
+      };
+
+      function convertPtBrCell(value, opts) {
+        var raw = String(value === null || value === undefined ? "" : value).trim();
+        if (!raw) {
+          return "";
+        }
+        var rest = raw;
+        var sign = "";
+        var signMatch = rest.match(/^([+-])\s*/);
+        if (signMatch) {
+          sign = signMatch[1];
+          rest = rest.slice(signMatch[0].length);
+        }
+
+        var currency = "";
+        var curMatch = rest.match(/^(?:R\$|US\$|\$|€|£)\s*/i);
+        if (curMatch) {
+          currency = curMatch[0];
+          rest = rest.slice(currency.length);
+        }
+
+        if (!sign) {
+          var signAfter = rest.match(/^([+-])\s*/);
+          if (signAfter) {
+            sign = signAfter[1];
+            rest = rest.slice(signAfter[0].length);
+          }
+        }
+
+        var pct = "";
+        if (rest.endsWith("%")) {
+          pct = "%";
+          rest = rest.slice(0, -1).trim();
+        }
+
+        var isUsThousands = /^\d{1,3}(?:,\d{3})+\.\d+$/.test(rest);
+        var isDotDecimal = /^\d+\.\d+$/.test(rest);
+        var isPtBr = /^(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?$/.test(rest);
+
+        if (!isUsThousands && !isDotDecimal && !isPtBr) {
+          return raw;
+        }
+
+        var body = rest;
+        if (opts.decimalComma && isUsThousands) {
+          body = rest.replace(/,/g, "").replace(".", ",");
+        } else if (opts.decimalComma && isDotDecimal) {
+          body = rest.replace(".", ",");
+        }
+
+        var prefix = sign + (opts.stripCurrency ? "" : currency);
+        return prefix + body + pct;
+      }
+
+      function escapeCsvCell(value, delimiter) {
+        var text = String(value === null || value === undefined ? "" : value);
+        if (delimiter === "\t") {
+          return text.replace(/[\t\r\n]+/g, " ");
+        }
+        if (
+          text.indexOf(delimiter) !== -1 ||
+          text.indexOf('"') !== -1 ||
+          text.indexOf("\n") !== -1 ||
+          text.indexOf("\r") !== -1
+        ) {
+          return '"' + text.replace(/"/g, '""') + '"';
+        }
+        return text;
+      }
+
+      function convertDatasetToDelimited(dataset, selectedIndices, query, opts) {
+        var cols = selectedIndices.slice().sort(function (a, b) {
+          return a - b;
+        });
+        var headers = cols.map(function (idx) {
+          return dataset.headers[idx];
+        });
+        var search = String(query || "").trim().toLowerCase();
+        var rows = [];
+
+        for (var r = 0; r < dataset.rows.length; r += 1) {
+          var projected = cols.map(function (idx) {
+            return dataset.rows[r][idx];
+          });
+          if (search) {
+            var hit = projected.some(function (cell) {
+              return String(cell).toLowerCase().indexOf(search) !== -1;
+            });
+            if (!hit) {
+              continue;
+            }
+          }
+          rows.push(
+            projected.map(function (cell) {
+              return convertPtBrCell(cell, opts);
+            })
+          );
+        }
+
+        var delimiter = opts.delimiter || ";";
+        var lines = [];
+        if (headers.length > 0) {
+          lines.push(
+            headers
+              .map(function (cell) {
+                return escapeCsvCell(cell, delimiter);
+              })
+              .join(delimiter)
+          );
+        }
+        for (var i = 0; i < rows.length; i += 1) {
+          lines.push(
+            rows[i]
+              .map(function (cell) {
+                return escapeCsvCell(cell, delimiter);
+              })
+              .join(delimiter)
+          );
+        }
+        var content = lines.join("\r\n");
+        return {
+          headers: headers,
+          rows: rows,
+          text: (opts.includeBom ? "\ufeff" : "") + content
+        };
+      }
+
+      function initLandingDemo() {
+        var state = {
+          datasetKey: "ecommerce",
+          selectedCols: new Set([0, 1, 2, 3, 4, 5])
+        };
+
+        var el = {
+          tabEcommerce: document.getElementById("tabEcommerce"),
+          tabFinanceiro: document.getElementById("tabFinanceiro"),
+          demoRowCounter: document.getElementById("demoRowCounter"),
+          demoSearchInput: document.getElementById("demoSearchInput"),
+          demoColChecks: document.getElementById("demoColChecks"),
+          demoSourceTable: document.getElementById("demoSourceTable"),
+          demoOptSemicolon: document.getElementById("demoOptSemicolon"),
+          demoOptDecimalComma: document.getElementById("demoOptDecimalComma"),
+          demoOptStripCurrency: document.getElementById("demoOptStripCurrency"),
+          demoOptBom: document.getElementById("demoOptBom"),
+          csvOutputPreview: document.getElementById("csvOutputPreview"),
+          demoDownloadCsvBtn: document.getElementById("demoDownloadCsvBtn"),
+          demoCopyTsvBtn: document.getElementById("demoCopyTsvBtn"),
+          demoFeedback: document.getElementById("demoFeedback"),
+          openKiwifyCheckoutBtn: document.getElementById("openKiwifyCheckoutBtn"),
+          checkoutPanel: document.getElementById("checkoutPanel")
+        };
+
+        if (!el.demoSourceTable) {
+          return;
+        }
+
+        function currentOptions(forceDelimiter) {
+          return {
+            delimiter: forceDelimiter || (el.demoOptSemicolon.checked ? ";" : ","),
+            decimalComma: el.demoOptDecimalComma.checked,
+            stripCurrency: el.demoOptStripCurrency.checked,
+            includeBom: forceDelimiter === "\t" ? false : el.demoOptBom.checked
+          };
+        }
+
+        function renderColumnCheckboxes() {
+          var ds = DATASETS[state.datasetKey];
+          var frag = document.createDocumentFragment();
+          for (var i = 0; i < ds.headers.length; i += 1) {
+            (function (idx, title) {
+              var label = document.createElement("label");
+              label.className = "col-pill" + (state.selectedCols.has(idx) ? " is-active" : "");
+
+              var cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.checked = state.selectedCols.has(idx);
+              cb.addEventListener("change", function () {
+                if (cb.checked) {
+                  state.selectedCols.add(idx);
+                  label.classList.add("is-active");
+                } else {
+                  state.selectedCols.delete(idx);
+                  label.classList.remove("is-active");
+                }
+                renderAll();
+              });
+
+              var span = document.createElement("span");
+              span.textContent = title;
+
+              label.appendChild(cb);
+              label.appendChild(span);
+              frag.appendChild(label);
+            })(i, ds.headers[i]);
+          }
+          el.demoColChecks.replaceChildren(frag);
+        }
+
+        function renderAll() {
+          var ds = DATASETS[state.datasetKey];
+          var selectedList = Array.from(state.selectedCols);
+          var search = el.demoSearchInput.value;
+          var opts = currentOptions();
+          var output = convertDatasetToDelimited(ds, selectedList, search, opts);
+
+          el.demoRowCounter.textContent =
+            output.rows.length + " de " + ds.rows.length + " linhas";
+
+          var thead = el.demoSourceTable.querySelector("thead");
+          var tbody = el.demoSourceTable.querySelector("tbody");
+
+          var headTr = document.createElement("tr");
+          for (var h = 0; h < ds.headers.length; h += 1) {
+            if (!state.selectedCols.has(h)) {
+              continue;
+            }
+            var th = document.createElement("th");
+            th.textContent = ds.headers[h];
+            headTr.appendChild(th);
+          }
+          thead.replaceChildren(headTr);
+
+          var bodyFrag = document.createDocumentFragment();
+          var queryLower = search.trim().toLowerCase();
+          var colsSorted = selectedList.slice().sort(function (a, b) {
+            return a - b;
+          });
+
+          for (var r = 0; r < ds.rows.length; r += 1) {
+            if (colsSorted.length === 0) {
+              break;
+            }
+            var rawCells = colsSorted.map(function (idx) {
+              return ds.rows[r][idx];
+            });
+            if (queryLower) {
+              var matched = rawCells.some(function (cell) {
+                return String(cell).toLowerCase().indexOf(queryLower) !== -1;
+              });
+              if (!matched) {
+                continue;
+              }
+            }
+            var tr = document.createElement("tr");
+            for (var c = 0; c < rawCells.length; c += 1) {
+              var td = document.createElement("td");
+              td.textContent = rawCells[c];
+              tr.appendChild(td);
+            }
+            bodyFrag.appendChild(tr);
+          }
+          tbody.replaceChildren(bodyFrag);
+
+          if (colsSorted.length === 0) {
+            el.csvOutputPreview.textContent = "Selecione ao menos 1 coluna para gerar o CSV.";
+          } else {
+            var bomHint = opts.includeBom ? "[UTF-8 BOM \\uFEFF ativo]\n" : "";
+            el.csvOutputPreview.textContent = bomHint + output.text.replace(/^\ufeff/, "");
+          }
+        }
+
+        function switchDataset(key) {
+          state.datasetKey = key;
+          state.selectedCols = new Set();
+          for (var i = 0; i < DATASETS[key].headers.length; i += 1) {
+            state.selectedCols.add(i);
+          }
+          el.tabEcommerce.classList.toggle("is-active", key === "ecommerce");
+          el.tabFinanceiro.classList.toggle("is-active", key === "financeiro");
+          el.demoSearchInput.value = "";
+          el.demoFeedback.textContent = "";
+          renderColumnCheckboxes();
+          renderAll();
+        }
+
+        el.tabEcommerce.addEventListener("click", function () {
+          switchDataset("ecommerce");
+        });
+        el.tabFinanceiro.addEventListener("click", function () {
+          switchDataset("financeiro");
+        });
+        el.demoSearchInput.addEventListener("input", renderAll);
+        el.demoOptSemicolon.addEventListener("change", renderAll);
+        el.demoOptDecimalComma.addEventListener("change", renderAll);
+        el.demoOptStripCurrency.addEventListener("change", renderAll);
+        el.demoOptBom.addEventListener("change", renderAll);
+
+        el.demoDownloadCsvBtn.addEventListener("click", function () {
+          var ds = DATASETS[state.datasetKey];
+          var result = convertDatasetToDelimited(
+            ds,
+            Array.from(state.selectedCols),
+            el.demoSearchInput.value,
+            currentOptions()
+          );
+          if (result.headers.length === 0) {
+            el.demoFeedback.textContent = "Selecione pelo menos 1 coluna antes de baixar.";
+            return;
+          }
+          var blob = new Blob([result.text], { type: "text/csv;charset=utf-8;" });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.href = url;
+          link.download = ds.title.toLowerCase() + ".csv";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1200);
+          el.demoFeedback.textContent = "Arquivo CSV PT-BR baixado (" + result.rows.length + " linhas).";
+        });
+
+        el.demoCopyTsvBtn.addEventListener("click", function () {
+          var ds = DATASETS[state.datasetKey];
+          var result = convertDatasetToDelimited(
+            ds,
+            Array.from(state.selectedCols),
+            el.demoSearchInput.value,
+            currentOptions("\t")
+          );
+          if (result.headers.length === 0) {
+            el.demoFeedback.textContent = "Selecione pelo menos 1 coluna antes de copiar.";
+            return;
+          }
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(result.text).then(function () {
+              el.demoFeedback.textContent = "TSV copiado! Cole com Ctrl+V direto no Excel ou Google Sheets.";
+            });
+          } else {
+            el.demoFeedback.textContent = "Área de transferência indisponível neste navegador.";
+          }
+        });
+
+        el.openKiwifyCheckoutBtn.addEventListener("click", function () {
+          el.checkoutPanel.classList.toggle("is-open");
+        });
+
+        renderColumnCheckboxes();
+        renderAll();
+      }
+
+      if (typeof module !== "undefined" && module.exports) {
+        module.exports = {
+          DATASETS: DATASETS,
+          convertPtBrCell: convertPtBrCell,
+          escapeCsvCell: escapeCsvCell,
+          convertDatasetToDelimited: convertDatasetToDelimited
+        };
+      }
+
+      if (typeof document !== "undefined") {
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initLandingDemo);
+        } else {
+          initLandingDemo();
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

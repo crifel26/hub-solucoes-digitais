@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="lk-doc-title">TorquePro Centro Automotivo — Oficina Mecânica em Avenida Principal · Sua Cidade - UF</title>
+  <meta id="lk-meta-desc" name="description" content="TorquePro Centro Automotivo: revisão programada, diagnóstico por scanner, freios, suspensão e ar-condicionado em Avenida Principal · Sua Cidade - UF.">
+  <script id="lk-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "additionalType": "https://schema.org/AutoRepair",
+  "name": "TorquePro Centro Automotivo",
+  "description": "Mecânica multimarcas, injeção eletrônica por scanner, freios, suspensão e revisão preventiva com orçamento aprovado antes do serviço.",
+  "areaServed": "Avenida Principal · Sua Cidade - UF",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Avenida Principal · Sua Cidade - UF",
+    "addressCountry": "BR"
+  },
+  "openingHours": "Mo-Fr 08:00-18:00, Sa 08:00-12:00",
+  "priceRange": "$$",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Serviços Automotivos",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Revisão Programada Completa"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Injeção Eletrônica & Scanner"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Freios, ABS & Suspensão"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Troca de Óleo & Filtros"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ar-Condicionado Automotivo"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Embreagem, Correia & Câmbio"}}
+    ]
+  }
+}
+  </script>
+  <style>
+    /* LK:THEME_START */
+    :root {
+      --accent: #EA580C;
+      --accent-hover: #C2410C;
+      --accent-soft: #FFEDD5;
+      --accent-contrast: #FFFFFF;
+      --accent-rgb: 234, 88, 12;
+    }
+    /* LK:THEME_END */
+
+    :root {
+      --bg: #F3F4F6;
+      --surface: #FFFFFF;
+      --dark: #111827;
+      --dark-card: #1F2937;
+      --ink: #111827;
+      --ink-muted: #4B5563;
+      --border: #E5E7EB;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    .site-header {
+      background: var(--dark);
+      color: #F9FAFB;
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.12rem;
+    }
+    .brand-gear {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #D1D5DB;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .nav-links a:hover { color: #FFFFFF; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, transform 0.14s ease;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-contrast); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-dark-outline { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.3); }
+    .btn-dark-outline:hover { border-color: #FFFFFF; }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .menu-toggle {
+      display: none;
+      background: var(--dark-card);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bold technical hero */
+    .hero {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255,255,255,0.015),
+          rgba(255,255,255,0.015) 12px,
+          transparent 12px,
+          transparent 24px
+        ),
+        linear-gradient(160deg, #111827 0%, #1F2937 100%);
+      color: #FFFFFF;
+      padding: 4.2rem 0 3.8rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 2.3rem;
+      align-items: center;
+    }
+    .badge-tech {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(var(--accent-rgb), 0.18);
+      border: 1px solid rgba(var(--accent-rgb), 0.55);
+      color: #FDBA74;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1.12;
+      margin: 0 0 1rem;
+      font-weight: 800;
+    }
+    .hero p { color: #D1D5DB; font-size: 1.04rem; margin: 0 0 1.6rem; max-width: 56ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.4rem; }
+    .hero-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.86rem;
+      color: #9CA3AF;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1rem;
+    }
+
+    .checklist-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+    }
+    .checklist-card h2 { margin: 0 0 0.85rem; font-size: 1.15rem; color: #FFFFFF; }
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+    .checklist li {
+      background: rgba(17, 24, 39, 0.55);
+      padding: 0.8rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #D1D5DB;
+    }
+    .checklist strong { display: block; color: #FFFFFF; margin-bottom: 0.15rem; }
+
+    .section { padding: 4rem 0; }
+    .section-white { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { max-width: 640px; margin-bottom: 2.1rem; }
+    .section-head h2 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); font-weight: 800; margin: 0 0 0.45rem; }
+    .section-head p { margin: 0; color: var(--ink-muted); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .service-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .service-num {
+      display: inline-block;
+      width: fit-content;
+      background: var(--dark);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+    }
+    .service-card h3 { margin: 0; font-size: 1.08rem; font-weight: 700; }
+    .service-card p { margin: 0; font-size: 0.91rem; color: var(--ink-muted); flex: 1; }
+    .service-pick {
+      background: transparent;
+      border: none;
+      padding: 0.35rem 0 0;
+      text-align: left;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .service-pick:hover { text-decoration: underline; }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .diff-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+    }
+    .diff-card h3 { margin: 0 0 0.4rem; font-size: 1rem; font-weight: 700; }
+    .diff-card p { margin: 0; font-size: 0.89rem; color: var(--ink-muted); }
+
+    /* Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .sim-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .form-grid { display: grid; gap: 0.9rem; }
+    .field label { display: block; font-weight: 700; font-size: 0.87rem; margin-bottom: 0.32rem; }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid rgba(var(--accent-rgb), 0.3);
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .preview-box { display: flex; flex-direction: column; gap: 0.85rem; }
+    .preview-box textarea {
+      flex: 1;
+      min-height: 225px;
+      width: 100%;
+      padding: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+    }
+    .sim-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .feedback-note { font-size: 0.85rem; color: var(--accent); font-weight: 700; min-height: 1.2rem; margin: 0; }
+    .mode-note { font-size: 0.83rem; color: var(--ink-muted); background: var(--bg); padding: 0.65rem 0.85rem; border-radius: 8px; margin: 0; }
+
+    .faq-list { display: grid; gap: 0.75rem; max-width: 820px; }
+    details.faq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--accent); font-weight: 800; font-size: 1.25rem; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 0.7rem 0 0; font-size: 0.91rem; color: var(--ink-muted); }
+
+    .site-footer {
+      background: var(--dark);
+      color: #D1D5DB;
+      padding: 2.3rem 0;
+      font-size: 0.89rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .footer-inner strong { color: #FFFFFF; }
+    .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-links a { color: #D1D5DB; text-decoration: none; }
+    .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+
+    .lgpd-banner {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      max-width: 420px;
+      background: var(--dark);
+      color: #F9FAFB;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      font-size: 0.83rem;
+    }
+    .lgpd-banner[hidden] { display: none; }
+    .lgpd-banner button {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .sim-layout { grid-template-columns: 1fr; }
+      .services-grid, .diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 70px;
+        background: var(--dark);
+        border-bottom: 1px solid rgba(255,255,255,0.14);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 4%;
+        gap: 0.9rem;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-cta-desktop { display: none; }
+      .services-grid, .diff-grid { grid-template-columns: 1fr; }
+      .lgpd-banner { left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#topo">
+        <span class="brand-gear" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>
+          </svg>
+        </span>
+        <span data-lk="business_name">TorquePro Centro Automotivo</span>
+      </a>
+
+      <button id="lk-menu-btn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="lk-nav-links">Menu</button>
+
+      <ul id="lk-nav-links" class="nav-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#diferenciais">Garantia</a></li>
+        <li><a href="#simulador">Orçamento Rápido</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+      </ul>
+
+      <a class="btn btn-primary nav-cta-desktop" href="#simulador">Pedir Orçamento</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge-tech">Mecânica Multimarcas · <span data-lk="location">Avenida Principal · Sua Cidade - UF</span></span>
+          <h1>Diagnóstico preciso e orçamento aprovado no WhatsApp antes de mexer no seu carro.</h1>
+          <p>
+            Na <span data-lk="business_name">TorquePro Centro Automotivo</span>, cada serviço segue checklist técnico, peças com procedência e transparência total do início à entrega.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#simulador">Simular Pré-Orçamento</a>
+            <a class="btn btn-dark-outline" href="#servicos">Ver Serviços</a>
+          </div>
+          <div class="hero-strip">
+            <span data-lk="whatsapp_status">Pré-atendimento seguro (configure seu WhatsApp no LandingKit)</span>
+            <span>Scanner OBD2 Multimarcas</span>
+            <span>Garantia em Peças &amp; Mão de Obra</span>
+          </div>
+        </div>
+
+        <aside class="checklist-card">
+          <h2>Compromisso de Oficina Transparente</h2>
+          <ul class="checklist">
+            <li>
+              <strong>1. Diagnóstico sem achismo</strong>
+              <span>Leitura eletrônica de falhas e inspeção visual antes de qualquer troca de peça.</span>
+            </li>
+            <li>
+              <strong>2. Fotos e aprovação prévia</strong>
+              <span>Enviamos o orçamento detalhado por itens; nada é executado sem seu aval.</span>
+            </li>
+            <li>
+              <strong>3. Peças antigas à disposição</strong>
+              <span>Você confere os componentes substituídos e recebe garantia discriminada na entrega.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Serviços Automotivos</h2>
+          <p>Clique no serviço necessário para preparar sua solicitação com o modelo do veículo.</p>
+        </div>
+        <div class="services-grid">
+          <!-- LK:SERVICES_START -->
+          <article class="service-card">
+            <span class="service-num">01</span>
+            <h3>Revisão Programada Completa</h3>
+            <p>Inspeção de itens de segurança, fluidos, filtros, correias e iluminação conforme quilometragem.</p>
+            <button type="button" class="service-pick" data-service="Revisão Programada Completa">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">02</span>
+            <h3>Injeção Eletrônica &amp; Scanner</h3>
+            <p>Diagnóstico computadorizado de luz da injeção, falhas de ignição, consumo elevado e sensores.</p>
+            <button type="button" class="service-pick" data-service="Injeção Eletrônica &amp; Scanner">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">03</span>
+            <h3>Freios, ABS &amp; Suspensão</h3>
+            <p>Troca de pastilhas, discos, fluido de freio, amortecedores, bandejas e eliminação de ruídos.</p>
+            <button type="button" class="service-pick" data-service="Freios, ABS &amp; Suspensão">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">04</span>
+            <h3>Troca de Óleo &amp; Filtros</h3>
+            <p>Lubrificantes na especificação do fabricante com filtros de óleo, ar, combustível e cabine.</p>
+            <button type="button" class="service-pick" data-service="Troca de Óleo &amp; Filtros">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">05</span>
+            <h3>Ar-Condicionado Automotivo</h3>
+            <p>Higienização, recarga de gás, teste de vazamentos e manutenção de compressor.</p>
+            <button type="button" class="service-pick" data-service="Ar-Condicionado Automotivo">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">06</span>
+            <h3>Embreagem, Correia &amp; Câmbio</h3>
+            <p>Manutenção preventiva e corretiva de kit de embreagem, correia dentada e sistema de arrefecimento.</p>
+            <button type="button" class="service-pick" data-service="Embreagem, Correia &amp; Câmbio">Selecionar no pré-atendimento →</button>
+          </article>
+          <!-- LK:SERVICES_END -->
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciais" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <h2>Por que deixar seu carro na <span data-lk="business_name">TorquePro Centro Automotivo</span></h2>
+          <p>Agilidade de atendimento com padrão técnico e respeito ao seu orçamento.</p>
+        </div>
+        <div class="diff-grid">
+          <div class="diff-card">
+            <h3>Orçamento Antes da Execução</h3>
+            <p>Nenhuma peça é trocada sem você aprovar valores e prazos previamente.</p>
+          </div>
+          <div class="diff-card">
+            <h3>Peças Originais ou 1ª Linha</h3>
+            <p>Trabalhamos com fornecedores homologados e garantia formal de serviço.</p>
+          </div>
+          <div class="diff-card">
+            <h3>Agendamento de Box</h3>
+            <p>Horário marcado para reduzir tempo de espera em revisões e trocas rápidas.</p>
+          </div>
+          <div class="diff-card">
+            <h3>Histórico Organizado</h3>
+            <p>Registro das manutenções realizadas para você acompanhar futuras revisões por km.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simulador de Pré-Orçamento Automotivo</h2>
+          <p>Envie os dados básicos do carro para receber previsão de horário e agilizar o atendimento na oficina.</p>
+        </div>
+        <div class="sim-layout">
+          <form id="lk-sim-form" class="sim-panel">
+            <div class="form-grid">
+              <div class="field">
+                <label for="lk-client-name">Seu nome (opcional)</label>
+                <input id="lk-client-name" type="text" maxlength="80" placeholder="Nome do condutor / proprietário">
+              </div>
+              <div class="field">
+                <label for="lk-service-select">Serviço principal</label>
+                <select id="lk-service-select" name="service">
+                  <!-- LK:SERVICE_OPTIONS_START -->
+                  <option value="Revisão Programada Completa">Revisão Programada Completa</option>
+                  <option value="Injeção Eletrônica &amp; Scanner">Injeção Eletrônica &amp; Scanner</option>
+                  <option value="Freios, ABS &amp; Suspensão">Freios, ABS &amp; Suspensão</option>
+                  <option value="Troca de Óleo &amp; Filtros">Troca de Óleo &amp; Filtros</option>
+                  <option value="Ar-Condicionado Automotivo">Ar-Condicionado Automotivo</option>
+                  <option value="Embreagem, Correia &amp; Câmbio">Embreagem, Correia &amp; Câmbio</option>
+                  <!-- LK:SERVICE_OPTIONS_END -->
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-extra-select">Categoria do veículo</label>
+                <select id="lk-extra-select">
+                  <option value="Hatch / Sedan popular">Hatch / Sedan popular</option>
+                  <option value="SUV / Crossover">SUV / Crossover</option>
+                  <option value="Picape / Utilitário leve">Picape / Utilitário leve</option>
+                  <option value="Frota comercial / Empresa">Frota comercial / Empresa</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-shift-select">Quando deseja trazer o carro?</label>
+                <select id="lk-shift-select">
+                  <option value="Hoje / Urgente (guincho ou rodando)">Hoje / Urgente (guincho ou rodando)</option>
+                  <option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option>
+                  <option value="Tarde (13h30 às 17h30)">Tarde (13h30 às 17h30)</option>
+                  <option value="Sábado pela manhã">Sábado pela manhã</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-notes">Modelo/ano e sintoma (opcional)</label>
+                <input id="lk-notes" type="text" maxlength="160" placeholder="Ex.: Onix 2021, barulho ao frear ou revisão 40 mil km">
+              </div>
+              <button class="btn btn-primary" type="submit">Atualizar Solicitação</button>
+            </div>
+          </form>
+
+          <div class="sim-panel preview-box">
+            <label for="lk-msg-preview"><strong>Prévia da mensagem para a oficina</strong></label>
+            <textarea id="lk-msg-preview" readonly aria-label="Prévia da solicitação para oficina"></textarea>
+            <div class="sim-actions">
+              <button id="lk-copy-btn" class="btn btn-primary" type="button">Copiar Mensagem</button>
+              <a id="lk-wa-link" class="btn btn-outline" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Compartilhar texto (sem número)</a>
+            </div>
+            <p id="lk-copy-feedback" class="feedback-note" role="status" aria-live="polite"></p>
+            <p id="lk-wa-mode-note" class="mode-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <h2>Perguntas Frequentes</h2>
+          <p>Respostas diretas sobre prazos, garantia e aprovação de serviços.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Posso acompanhar o orçamento antes de autorizar?</summary>
+            <p>Sim. Após o diagnóstico inicial, enviamos os itens necessários com valores discriminados e só iniciamos após sua confirmação.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Troca de óleo e filtros pode ser feita no mesmo dia?</summary>
+            <p>Sim, com agendamento prévio pelo simulador garantimos o lubrificante correto em estoque para atendimento rápido.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vocês atendem veículos de frotas e empresas?</summary>
+            <p>Sim, realizamos manutenção preventiva de utilitários e veículos leves com emissão de nota fiscal de serviços e peças.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-lk="business_name">TorquePro Centro Automotivo</strong> · <span data-lk="location">Avenida Principal · Sua Cidade - UF</span>
+        <div>Página rápida sem coleta automática de dados em servidor.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#simulador">Orçamento</a>
+        <a id="lk-lgpd-open" href="#lgpd">Privacidade &amp; LGPD</a>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="lk-lgpd-banner" class="lgpd-banner" aria-label="Aviso de Privacidade LGPD">
+    <span>Este site utiliza apenas armazenamento local no navegador para lembrar sua confirmação deste aviso (LGPD), sem cookies de rastreamento.</span>
+    <button id="lk-lgpd-accept" type="button">Entendi</button>
+  </aside>
+
+  <script id="lk-config" type="application/json">
+{
+  "templateId": "04_oficina",
+  "nicheLabel": "Oficina Mecânica",
+  "businessName": "TorquePro Centro Automotivo",
+  "location": "Avenida Principal · Sua Cidade - UF",
+  "whatsapp": "",
+  "extraFieldLabel": "Categoria do veículo",
+  "services": [
+    "Revisão Programada Completa",
+    "Injeção Eletrônica & Scanner",
+    "Freios, ABS & Suspensão",
+    "Troca de Óleo & Filtros",
+    "Ar-Condicionado Automotivo",
+    "Embreagem, Correia & Câmbio"
+  ]
+}
+  </script>
+  <script id="lk-app">
+(() => {
+  'use strict';
+  const configEl = document.getElementById('lk-config');
+  if (!configEl) return;
+  let config = {};
+  try { config = JSON.parse(configEl.textContent || '{}'); } catch { return; }
+
+  const menuBtn = document.getElementById('lk-menu-btn');
+  const navLinks = document.getElementById('lk-nav-links');
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('is-open', !expanded);
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('is-open');
+      });
+    });
+  }
+
+  const faqItems = document.querySelectorAll('#faq details.faq-item');
+  faqItems.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) faqItems.forEach((other) => { if (other !== item && other.open) other.open = false; });
+    });
+  });
+
+  const simForm = document.getElementById('lk-sim-form');
+  const nameInput = document.getElementById('lk-client-name');
+  const serviceSelect = document.getElementById('lk-service-select');
+  const extraSelect = document.getElementById('lk-extra-select');
+  const shiftSelect = document.getElementById('lk-shift-select');
+  const notesInput = document.getElementById('lk-notes');
+  const msgPreview = document.getElementById('lk-msg-preview');
+  const copyBtn = document.getElementById('lk-copy-btn');
+  const copyFeedback = document.getElementById('lk-copy-feedback');
+  const waLink = document.getElementById('lk-wa-link');
+  const waModeNote = document.getElementById('lk-wa-mode-note');
+
+  function cleanDigits(raw) { return String(raw || '').replace(/\D+/g, ''); }
+
+  function buildMessage() {
+    const business = config.businessName || 'Oficina';
+    const location = config.location || '';
+    const clientName = nameInput && nameInput.value ? nameInput.value.trim() : '';
+    const service = serviceSelect && serviceSelect.value ? serviceSelect.value : 'Manutenção automotiva';
+    const extraLabel = config.extraFieldLabel || 'Veículo';
+    const extraVal = extraSelect && extraSelect.value ? extraSelect.value : '';
+    const shift = shiftSelect && shiftSelect.value ? shiftSelect.value : 'A combinar';
+    const notes = notesInput && notesInput.value ? notesInput.value.trim() : '';
+
+    const lines = [
+      'Olá, equipe ' + business + '!',
+      clientName ? 'Meu nome é ' + clientName + '.' : 'Gostaria de agendar uma avaliação/orçamento.',
+      '• Serviço: ' + service
+    ];
+    if (extraVal) lines.push('• ' + extraLabel + ': ' + extraVal);
+    lines.push('• Previsão de chegada: ' + shift);
+    if (location) lines.push('• Unidade: ' + location);
+    if (notes) lines.push('• Veículo / sintoma: ' + notes);
+    lines.push('Poderiam confirmar disponibilidade de box?');
+    return lines.join('\n');
+  }
+
+  function syncSimulator() {
+    if (!msgPreview) return;
+    const message = buildMessage();
+    msgPreview.value = message;
+    const digits = cleanDigits(config.whatsapp);
+    if (waLink) {
+      const encoded = encodeURIComponent(message);
+      if (digits.length >= 10 && digits.length <= 15) {
+        waLink.setAttribute('href', 'https://wa.me/' + digits + '?text=' + encoded);
+        waLink.textContent = 'Enviar direto no WhatsApp';
+        if (waModeNote) waModeNote.textContent = 'Atalho direto configurado para o WhatsApp da oficina.';
+      } else {
+        waLink.setAttribute('href', 'https://wa.me/?text=' + encoded);
+        waLink.textContent = 'Compartilhar texto (sem número)';
+        if (waModeNote) waModeNote.textContent = 'Modo demonstração seguro: nenhum número real exposto. Copie a mensagem ou personalize com seu WhatsApp em 1 clique.';
+      }
+    }
+  }
+
+  document.querySelectorAll('.service-pick[data-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.getAttribute('data-service') || '';
+      if (serviceSelect && chosen) {
+        for (let i = 0; i < serviceSelect.options.length; i += 1) {
+          if (serviceSelect.options[i].value === chosen) { serviceSelect.selectedIndex = i; break; }
+        }
+      }
+      syncSimulator();
+      const target = document.getElementById('simulador');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (nameInput) nameInput.focus({ preventScroll: true });
+    });
+  });
+
+  if (simForm) {
+    simForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      syncSimulator();
+      if (copyFeedback) copyFeedback.textContent = 'Mensagem atualizada! Clique em "Copiar Mensagem".';
+    });
+    [nameInput, serviceSelect, extraSelect, shiftSelect, notesInput].forEach((el) => {
+      if (el) { el.addEventListener('input', syncSimulator); el.addEventListener('change', syncSimulator); }
+    });
+  }
+
+  let copyTimer = null;
+  function showCopied(msg) {
+    if (!copyFeedback) return;
+    copyFeedback.textContent = msg;
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyFeedback.textContent = ''; }, 4000);
+  }
+
+  if (copyBtn && msgPreview) {
+    copyBtn.addEventListener('click', async () => {
+      const text = msgPreview.value || buildMessage();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showCopied('Mensagem copiada para a área de transferência.');
+          return;
+        }
+      } catch {}
+      try {
+        msgPreview.focus();
+        msgPreview.select();
+        const ok = document.execCommand('copy');
+        showCopied(ok ? 'Mensagem copiada!' : 'Selecione e copie o texto acima (Ctrl+C).');
+      } catch {
+        showCopied('Selecione e copie o texto acima (Ctrl+C).');
+      }
+    });
+  }
+
+  syncSimulator();
+
+  const lgpdBanner = document.getElementById('lk-lgpd-banner');
+  const lgpdAccept = document.getElementById('lk-lgpd-accept');
+  const lgpdReopen = document.getElementById('lk-lgpd-open');
+  const storageKey = 'lk_lgpd_ok_' + (config.templateId || 'site');
+
+  function readConsent() { try { return window.localStorage.getItem(storageKey) === '1'; } catch { return false; } }
+  function saveConsent(val) {
+    try {
+      if (val) window.localStorage.setItem(storageKey, '1');
+      else window.localStorage.removeItem(storageKey);
+    } catch {}
+  }
+
+  if (lgpdBanner) {
+    lgpdBanner.hidden = readConsent();
+    if (lgpdAccept) lgpdAccept.addEventListener('click', () => { saveConsent(true); lgpdBanner.hidden = true; });
+    if (lgpdReopen) lgpdReopen.addEventListener('click', (ev) => { ev.preventDefault(); saveConsent(false); lgpdBanner.hidden = false; });
+  }
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="lk-doc-title">Vértice Advocacia Modelo — Assessoria Jurídica em Centro Empresarial · Sua Cidade - UF</title>
+  <meta id="lk-meta-desc" name="description" content="Vértice Advocacia Modelo: orientação jurídica clara nas áreas trabalhista, cível, previdenciária e empresarial em Centro Empresarial · Sua Cidade - UF.">
+  <script id="lk-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "additionalType": "https://schema.org/LegalService",
+  "name": "Vértice Advocacia Modelo",
+  "description": "Atendimento jurídico consultivo e contencioso com sigilo profissional e análise documental objetiva.",
+  "areaServed": "Centro Empresarial · Sua Cidade - UF",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Centro Empresarial · Sua Cidade - UF",
+    "addressCountry": "BR"
+  },
+  "openingHours": "Mo-Fr 09:00-18:00",
+  "priceRange": "$$",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Áreas de Atuação",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Direito Trabalhista"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Direito Civil & Contratos"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Direito Previdenciário"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Direito de Família & Sucessões"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Consultoria Empresarial"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Direito do Consumidor"}}
+    ]
+  }
+}
+  </script>
+  <style>
+    /* LK:THEME_START */
+    :root {
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --accent-soft: #FEF3C7;
+      --accent-contrast: #FFFFFF;
+      --accent-rgb: 180, 83, 9;
+    }
+    /* LK:THEME_END */
+
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-dark: #0F172A;
+      --surface-alt: #F3EFE8;
+      --ink: #1E293B;
+      --ink-muted: #475569;
+      --border: #E5DFD5;
+      --radius: 10px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: var(--serif);
+      letter-spacing: -0.01em;
+    }
+
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    .site-header {
+      background: var(--surface-dark);
+      color: #F8FAFC;
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--accent-soft);
+    }
+    .brand-title { font-size: 1.12rem; font-weight: 700; display: block; }
+    .brand-sub { font-size: 0.76rem; color: #CBD5E1; display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent-soft); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.3rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline-light {
+      background: transparent;
+      color: #FFFFFF;
+      border-color: rgba(255,255,255,0.35);
+    }
+    .btn-outline-light:hover { border-color: #FFFFFF; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 6px;
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+    }
+
+    /* Editorial Dark Hero */
+    .hero {
+      background:
+        linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      padding: 4.5rem 0 4rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding-left: 0.7rem;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.5vw, 2.95rem);
+      line-height: 1.18;
+      margin: 0 0 1rem;
+      color: #FFFFFF;
+    }
+    .hero p {
+      color: #CBD5E1;
+      margin: 0 0 1.65rem;
+      max-width: 58ch;
+      font-size: 1.03rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.5rem; }
+    .hero-meta {
+      font-size: 0.86rem;
+      color: #94A3B8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1rem;
+    }
+
+    .brief-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+    }
+    .brief-box h2 {
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      margin: 0 0 0.85rem;
+    }
+    .brief-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      font-size: 0.92rem;
+      color: #CBD5E1;
+    }
+    .brief-list li {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 0.7rem;
+    }
+    .brief-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .brief-list strong { color: #FFFFFF; display: block; margin-bottom: 0.15rem; }
+
+    /* Sections */
+    .section { padding: 4rem 0; }
+    .section-paper { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 2.2rem;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+      margin: 0 0 0.5rem;
+    }
+    .section-head p { margin: 0; color: var(--ink-muted); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .service-num {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .service-card h3 { margin: 0; font-size: 1.15rem; }
+    .service-card p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); flex: 1; }
+    .service-pick {
+      background: transparent;
+      border: none;
+      padding: 0.3rem 0 0;
+      text-align: left;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .service-pick:hover { text-decoration: underline; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .pillar {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+    }
+    .pillar h3 { margin: 0 0 0.45rem; font-size: 1.05rem; }
+    .pillar p { margin: 0; font-size: 0.89rem; color: var(--ink-muted); }
+
+    .ethical-note {
+      margin-top: 1.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .sim-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .form-grid { display: grid; gap: 0.95rem; }
+    .field label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid rgba(var(--accent-rgb), 0.28);
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .preview-box { display: flex; flex-direction: column; gap: 0.85rem; }
+    .preview-box textarea {
+      flex: 1;
+      min-height: 225px;
+      width: 100%;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+    .sim-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .feedback-note { font-size: 0.85rem; color: var(--accent); font-weight: 600; min-height: 1.2rem; margin: 0; }
+    .mode-note { font-size: 0.83rem; color: var(--ink-muted); background: var(--surface-alt); padding: 0.65rem 0.85rem; border-radius: 6px; margin: 0; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 0.75rem; max-width: 820px; }
+    details.faq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--accent); font-weight: 700; font-size: 1.2rem; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 0.7rem 0 0; font-size: 0.92rem; color: var(--ink-muted); }
+
+    .site-footer {
+      background: var(--surface-dark);
+      color: #CBD5E1;
+      padding: 2.3rem 0;
+      font-size: 0.89rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .footer-inner strong { color: #FFFFFF; }
+    .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-links a { color: #CBD5E1; text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; color: #FFFFFF; }
+
+    .lgpd-banner {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      max-width: 420px;
+      background: var(--surface-dark);
+      color: #F8FAFC;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      font-size: 0.83rem;
+    }
+    .lgpd-banner[hidden] { display: none; }
+    .lgpd-banner button {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .sim-layout { grid-template-columns: 1fr; }
+      .services-grid, .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 74px;
+        background: var(--surface-dark);
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 4%;
+        gap: 0.9rem;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-cta-desktop { display: none; }
+      .services-grid, .pillars-grid { grid-template-columns: 1fr; }
+      .lgpd-banner { left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#topo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M5 7h14"/>
+            <path d="m6 7-3 7h6l-3-7Z"/>
+            <path d="m18 7-3 7h6l-3-7Z"/>
+            <path d="M8 21h8"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title" data-lk="business_name">Vértice Advocacia Modelo</span>
+          <span class="brand-sub" data-lk="location">Centro Empresarial · Sua Cidade - UF</span>
+        </span>
+      </a>
+
+      <button id="lk-menu-btn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="lk-nav-links">Menu</button>
+
+      <ul id="lk-nav-links" class="nav-links">
+        <li><a href="#servicos">Áreas de Atuação</a></li>
+        <li><a href="#diferenciais">Atuação Ética</a></li>
+        <li><a href="#simulador">Triagem Sigilosa</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+      </ul>
+
+      <a class="btn btn-primary nav-cta-desktop" href="#simulador">Solicitar Triagem</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Atuação Jurídica Consultiva &amp; Contenciosa</span>
+          <h1>Orientação jurídica clara e estratégia técnica em <span data-lk="location">Centro Empresarial · Sua Cidade - UF</span>.</h1>
+          <p>
+            A <span data-lk="business_name">Vértice Advocacia Modelo</span> atua com análise documental detalhada, comunicação sem juridiquês e atendimento sigiloso presencial ou digital.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#simulador">Organizar Pré-Atendimento</a>
+            <a class="btn btn-outline-light" href="#servicos">Ver Áreas de Atuação</a>
+          </div>
+          <div class="hero-meta">
+            <span data-lk="whatsapp_status">Pré-atendimento seguro (configure seu WhatsApp no LandingKit)</span>
+            <span>Atuação regularizada perante a OAB</span>
+          </div>
+        </div>
+
+        <aside class="brief-box">
+          <h2>Como funciona a análise inicial</h2>
+          <ul class="brief-list">
+            <li>
+              <strong>1. Triagem objetiva do caso</strong>
+              <span>Você seleciona a área e informa se há prazos ou intimações em curso.</span>
+            </li>
+            <li>
+              <strong>2. Conferência de documentos</strong>
+              <span>Checklist prévio do que é necessário para avaliar direitos e riscos reais.</span>
+            </li>
+            <li>
+              <strong>3. Parecer e definição de estratégia</strong>
+              <span>Apresentação transparente das vias administrativa, consensual ou judicial.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Áreas de Atuação</h2>
+          <p>Selecione uma área para preparar sua mensagem inicial de atendimento sigiloso.</p>
+        </div>
+        <div class="services-grid">
+          <!-- LK:SERVICES_START -->
+          <article class="service-card">
+            <span class="service-num">I</span>
+            <h3>Direito Trabalhista</h3>
+            <p>Análise de rescisões, verbas trabalhistas, vínculos, horas extras, acordos e defesa empresarial preventiva.</p>
+            <button type="button" class="service-pick" data-service="Direito Trabalhista">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">II</span>
+            <h3>Direito Civil &amp; Contratos</h3>
+            <p>Elaboração e revisão contratual, cobranças, responsabilidade civil, posse e obrigações.</p>
+            <button type="button" class="service-pick" data-service="Direito Civil &amp; Contratos">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">III</span>
+            <h3>Direito Previdenciário</h3>
+            <p>Planejamento previdenciário, análise de tempo de contribuição, revisões e benefícios por incapacidade.</p>
+            <button type="button" class="service-pick" data-service="Direito Previdenciário">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">IV</span>
+            <h3>Direito de Família &amp; Sucessões</h3>
+            <p>Divórcio consensual ou litigioso, pensão alimentícia, guarda, inventário e planejamento sucessório.</p>
+            <button type="button" class="service-pick" data-service="Direito de Família &amp; Sucessões">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">V</span>
+            <h3>Consultoria Empresarial</h3>
+            <p>Assessoria recorrente para empresas locais, adequação contratual, societária e prevenção de passivos.</p>
+            <button type="button" class="service-pick" data-service="Consultoria Empresarial">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">VI</span>
+            <h3>Direito do Consumidor</h3>
+            <p>Negativações indevidas, vícios de produto ou serviço, planos de saúde e descumprimento de oferta.</p>
+            <button type="button" class="service-pick" data-service="Direito do Consumidor">Selecionar no pré-atendimento →</button>
+          </article>
+          <!-- LK:SERVICES_END -->
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciais" class="section section-paper">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pilares da <span data-lk="business_name">Vértice Advocacia Modelo</span></h2>
+          <p>Compromisso ético, rigor técnico e clareza em todas as fases do atendimento.</p>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar">
+            <h3>Sigilo Absoluto</h3>
+            <p>Todas as informações e documentos compartilhados são protegidos pelo sigilo profissional.</p>
+          </div>
+          <div class="pillar">
+            <h3>Linguagem Clara</h3>
+            <p>Você entende riscos, etapas processuais e alternativas sem termos técnicos obscuros.</p>
+          </div>
+          <div class="pillar">
+            <h3>Análise Documental</h3>
+            <p>Avaliação criteriosa das provas antes de recomendar qualquer medida judicial ou acordo.</p>
+          </div>
+          <div class="pillar">
+            <h3>Acompanhamento Real</h3>
+            <p>Atualizações periódicas de andamento e canais organizados para atendimento agendado.</p>
+          </div>
+        </div>
+        <p class="ethical-note">
+          <strong>Nota informativa (Código de Ética e Disciplina da OAB):</strong> o conteúdo desta página tem caráter exclusivamente informativo e não constitui promessa de resultado judicial. Cada demanda depende de análise jurídica individualizada.
+        </p>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simulador de Triagem Jurídica Inicial</h2>
+          <p>Estruture os dados essenciais do seu caso antes de iniciar o contato pelo WhatsApp.</p>
+        </div>
+        <div class="sim-layout">
+          <form id="lk-sim-form" class="sim-panel">
+            <div class="form-grid">
+              <div class="field">
+                <label for="lk-client-name">Seu nome (opcional)</label>
+                <input id="lk-client-name" type="text" maxlength="80" placeholder="Nome completo ou primeiro nome">
+              </div>
+              <div class="field">
+                <label for="lk-service-select">Área jurídica</label>
+                <select id="lk-service-select" name="service">
+                  <!-- LK:SERVICE_OPTIONS_START -->
+                  <option value="Direito Trabalhista">Direito Trabalhista</option>
+                  <option value="Direito Civil &amp; Contratos">Direito Civil &amp; Contratos</option>
+                  <option value="Direito Previdenciário">Direito Previdenciário</option>
+                  <option value="Direito de Família &amp; Sucessões">Direito de Família &amp; Sucessões</option>
+                  <option value="Consultoria Empresarial">Consultoria Empresarial</option>
+                  <option value="Direito do Consumidor">Direito do Consumidor</option>
+                  <!-- LK:SERVICE_OPTIONS_END -->
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-extra-select">Situação documental</label>
+                <select id="lk-extra-select">
+                  <option value="Já possuo documentos / contrato / intimação">Já possuo documentos / contrato / intimação</option>
+                  <option value="Tenho prazo judicial próximo">Tenho prazo judicial próximo</option>
+                  <option value="Dúvida consultiva / preventiva">Dúvida consultiva / preventiva</option>
+                  <option value="Preciso de orientação sobre quais provas reunir">Preciso de orientação sobre quais provas reunir</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-shift-select">Modalidade / Horário preferido</label>
+                <select id="lk-shift-select">
+                  <option value="Atendimento online por vídeo (Manhã)">Atendimento online por vídeo (Manhã)</option>
+                  <option value="Atendimento online por vídeo (Tarde)">Atendimento online por vídeo (Tarde)</option>
+                  <option value="Presencial com hora marcada">Presencial com hora marcada</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-notes">Resumo breve sem dados sensíveis (opcional)</label>
+                <input id="lk-notes" type="text" maxlength="160" placeholder="Ex.: revisão de contrato comercial ou dúvida rescisória">
+              </div>
+              <button class="btn btn-primary" type="submit">Gerar Mensagem Estruturada</button>
+            </div>
+          </form>
+
+          <div class="sim-panel preview-box">
+            <label for="lk-msg-preview"><strong>Mensagem pronta para triagem</strong></label>
+            <textarea id="lk-msg-preview" readonly aria-label="Mensagem pronta para triagem jurídica"></textarea>
+            <div class="sim-actions">
+              <button id="lk-copy-btn" class="btn btn-primary" type="button">Copiar Mensagem</button>
+              <a id="lk-wa-link" class="btn btn-outline" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Compartilhar texto (sem número)</a>
+            </div>
+            <p id="lk-copy-feedback" class="feedback-note" role="status" aria-live="polite"></p>
+            <p id="lk-wa-mode-note" class="mode-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-paper">
+      <div class="container">
+        <div class="section-head">
+          <h2>Perguntas Frequentes</h2>
+          <p>Esclarecimentos comuns antes da consulta jurídica.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>O atendimento inicial pode ser feito online?</summary>
+            <p>Sim. Realizamos reuniões por videoconferência segura ou atendimento presencial mediante agendamento prévio.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quais documentos devo separar antes da reunião?</summary>
+            <p>RG/CPF, contratos, notificações recebidas, comprovantes de pagamento e eventual número de processo já existente. Evite enviar dados sensíveis antes da triagem.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como funcionam os honorários advocatícios?</summary>
+            <p>Os honorários seguem a tabela referencial da OAB seccional e a complexidade da demanda, sempre formalizados em contrato claro antes de qualquer medida.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-lk="business_name">Vértice Advocacia Modelo</strong> · <span data-lk="location">Centro Empresarial · Sua Cidade - UF</span>
+        <div>Conteúdo meramente informativo. Zero armazenamento de dados pessoais em servidor externo.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#servicos">Áreas</a>
+        <a href="#simulador">Triagem</a>
+        <a id="lk-lgpd-open" href="#lgpd">Privacidade &amp; LGPD</a>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="lk-lgpd-banner" class="lgpd-banner" aria-label="Aviso de Privacidade LGPD">
+    <span>Este site não envia formulários para servidores terceiros e usa apenas armazenamento local para lembrar sua preferência neste aviso (LGPD).</span>
+    <button id="lk-lgpd-accept" type="button">Entendi</button>
+  </aside>
+
+  <script id="lk-config" type="application/json">
+{
+  "templateId": "02_advocacia",
+  "nicheLabel": "Advocacia",
+  "businessName": "Vértice Advocacia Modelo",
+  "location": "Centro Empresarial · Sua Cidade - UF",
+  "whatsapp": "",
+  "extraFieldLabel": "Situação documental",
+  "services": [
+    "Direito Trabalhista",
+    "Direito Civil & Contratos",
+    "Direito Previdenciário",
+    "Direito de Família & Sucessões",
+    "Consultoria Empresarial",
+    "Direito do Consumidor"
+  ]
+}
+  </script>
+  <script id="lk-app">
+(() => {
+  'use strict';
+  const configEl = document.getElementById('lk-config');
+  if (!configEl) return;
+  let config = {};
+  try { config = JSON.parse(configEl.textContent || '{}'); } catch { return; }
+
+  const menuBtn = document.getElementById('lk-menu-btn');
+  const navLinks = document.getElementById('lk-nav-links');
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('is-open', !expanded);
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('is-open');
+      });
+    });
+  }
+
+  const faqItems = document.querySelectorAll('#faq details.faq-item');
+  faqItems.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        faqItems.forEach((other) => { if (other !== item && other.open) other.open = false; });
+      }
+    });
+  });
+
+  const simForm = document.getElementById('lk-sim-form');
+  const nameInput = document.getElementById('lk-client-name');
+  const serviceSelect = document.getElementById('lk-service-select');
+  const extraSelect = document.getElementById('lk-extra-select');
+  const shiftSelect = document.getElementById('lk-shift-select');
+  const notesInput = document.getElementById('lk-notes');
+  const msgPreview = document.getElementById('lk-msg-preview');
+  const copyBtn = document.getElementById('lk-copy-btn');
+  const copyFeedback = document.getElementById('lk-copy-feedback');
+  const waLink = document.getElementById('lk-wa-link');
+  const waModeNote = document.getElementById('lk-wa-mode-note');
+
+  function cleanDigits(raw) { return String(raw || '').replace(/\D+/g, ''); }
+
+  function buildMessage() {
+    const business = config.businessName || 'Escritório';
+    const location = config.location || '';
+    const clientName = nameInput && nameInput.value ? nameInput.value.trim() : '';
+    const service = serviceSelect && serviceSelect.value ? serviceSelect.value : 'Orientação Jurídica';
+    const extraLabel = config.extraFieldLabel || 'Situação documental';
+    const extraVal = extraSelect && extraSelect.value ? extraSelect.value : '';
+    const shift = shiftSelect && shiftSelect.value ? shiftSelect.value : 'A combinar';
+    const notes = notesInput && notesInput.value ? notesInput.value.trim() : '';
+
+    const lines = [
+      'Olá, equipe ' + business + '.',
+      clientName ? 'Meu nome é ' + clientName + '.' : 'Solicito triagem inicial de atendimento.',
+      '• Área jurídica: ' + service
+    ];
+    if (extraVal) lines.push('• ' + extraLabel + ': ' + extraVal);
+    lines.push('• Preferência de atendimento: ' + shift);
+    if (location) lines.push('• Região: ' + location);
+    if (notes) lines.push('• Resumo inicial: ' + notes);
+    lines.push('Aguardo instruções de agendamento.');
+    return lines.join('\n');
+  }
+
+  function syncSimulator() {
+    if (!msgPreview) return;
+    const message = buildMessage();
+    msgPreview.value = message;
+    const digits = cleanDigits(config.whatsapp);
+    if (waLink) {
+      const encoded = encodeURIComponent(message);
+      if (digits.length >= 10 && digits.length <= 15) {
+        waLink.setAttribute('href', 'https://wa.me/' + digits + '?text=' + encoded);
+        waLink.textContent = 'Enviar direto no WhatsApp';
+        if (waModeNote) waModeNote.textContent = 'Atalho direto configurado para o WhatsApp do escritório.';
+      } else {
+        waLink.setAttribute('href', 'https://wa.me/?text=' + encoded);
+        waLink.textContent = 'Compartilhar texto (sem número)';
+        if (waModeNote) waModeNote.textContent = 'Modo demonstração seguro: nenhum número real exposto. Copie a mensagem ou personalize com seu WhatsApp em 1 clique.';
+      }
+    }
+  }
+
+  document.querySelectorAll('.service-pick[data-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.getAttribute('data-service') || '';
+      if (serviceSelect && chosen) {
+        for (let i = 0; i < serviceSelect.options.length; i += 1) {
+          if (serviceSelect.options[i].value === chosen) { serviceSelect.selectedIndex = i; break; }
+        }
+      }
+      syncSimulator();
+      const target = document.getElementById('simulador');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (nameInput) nameInput.focus({ preventScroll: true });
+    });
+  });
+
+  if (simForm) {
+    simForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      syncSimulator();
+      if (copyFeedback) copyFeedback.textContent = 'Mensagem atualizada! Clique em "Copiar Mensagem".';
+    });
+    [nameInput, serviceSelect, extraSelect, shiftSelect, notesInput].forEach((el) => {
+      if (el) {
+        el.addEventListener('input', syncSimulator);
+        el.addEventListener('change', syncSimulator);
+      }
+    });
+  }
+
+  let copyTimer = null;
+  function showCopied(msg) {
+    if (!copyFeedback) return;
+    copyFeedback.textContent = msg;
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyFeedback.textContent = ''; }, 4000);
+  }
+
+  if (copyBtn && msgPreview) {
+    copyBtn.addEventListener('click', async () => {
+      const text = msgPreview.value || buildMessage();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showCopied('Mensagem copiada para a área de transferência.');
+          return;
+        }
+      } catch {}
+      try {
+        msgPreview.focus();
+        msgPreview.select();
+        const ok = document.execCommand('copy');
+        showCopied(ok ? 'Mensagem copiada!' : 'Selecione e copie o texto acima (Ctrl+C).');
+      } catch {
+        showCopied('Selecione e copie o texto acima (Ctrl+C).');
+      }
+    });
+  }
+
+  syncSimulator();
+
+  const lgpdBanner = document.getElementById('lk-lgpd-banner');
+  const lgpdAccept = document.getElementById('lk-lgpd-accept');
+  const lgpdReopen = document.getElementById('lk-lgpd-open');
+  const storageKey = 'lk_lgpd_ok_' + (config.templateId || 'site');
+
+  function readConsent() { try { return window.localStorage.getItem(storageKey) === '1'; } catch { return false; } }
+  function saveConsent(val) {
+    try {
+      if (val) window.localStorage.setItem(storageKey, '1');
+      else window.localStorage.removeItem(storageKey);
+    } catch {}
+  }
+
+  if (lgpdBanner) {
+    lgpdBanner.hidden = readConsent();
+    if (lgpdAccept) lgpdAccept.addEventListener('click', () => { saveConsent(true); lgpdBanner.hidden = true; });
+    if (lgpdReopen) lgpdReopen.addEventListener('click', (ev) => { ev.preventDefault(); saveConsent(false); lgpdBanner.hidden = false; });
+  }
+})();
+  </script>
+</body>
+</html>

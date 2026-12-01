@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XMLFiscal Audit PT-BR — Auditoria de NF-e/NFC-e para Contadores e E-commerces</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #dbe4f0;
+      --brand: #0c3b6e;
+      --brand-2: #155aa3;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn-soft: #fef3c7;
+      --warn-ink: #92400e;
+      --danger-soft: #fee2e2;
+      --danger-ink: #991b1b;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    nav {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--brand);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--brand); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--brand); color: #ffffff; }
+    .btn-primary:hover { background: var(--brand-2); }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: #115e59; }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--brand);
+      border: 1.5px solid var(--brand);
+    }
+    .hero {
+      background: linear-gradient(145deg, #0b2d54 0%, #0f457e 65%, #0f766e 100%);
+      color: #ffffff;
+      padding: 64px 0 58px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 14px; font-size: 2.3rem; line-height: 1.16; }
+    .hero p { margin: 0 0 22px; color: #dbeafe; font-size: 1.06rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .hero-trust { font-size: 0.86rem; color: #cbd5e1; }
+    .preview-card {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .preview-card h3 { margin: 0 0 12px; font-size: 1rem; color: var(--brand); }
+    .mini-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mini-kpi {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .mini-kpi span { display: block; font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+    .mini-kpi strong { font-size: 1.12rem; }
+    .alert-sample {
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.83rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .alert-crit { background: var(--danger-soft); color: var(--danger-ink); }
+    .alert-high { background: var(--warn-soft); color: var(--warn-ink); }
+    .alert-ok { background: var(--accent-soft); color: #115e59; margin-bottom: 0; }
+
+    section { padding: 56px 0; }
+    .section-title { text-align: center; max-width: 720px; margin: 0 auto 34px; }
+    .section-title h2 { margin: 0 0 10px; font-size: 1.85rem; color: var(--brand); }
+    .section-title p { margin: 0; color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { margin: 0 0 8px; color: var(--brand); font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .field { margin-bottom: 18px; }
+    .field label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.93rem; margin-bottom: 6px; }
+    .field input[type="range"] { width: 100%; accent-color: var(--brand); }
+    .calc-result {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .calc-metric { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .calc-metric:last-child { border-bottom: none; }
+    .calc-metric strong { color: var(--brand); font-size: 1.06rem; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .plan {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plan-featured {
+      border-color: var(--brand);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .plan-tag {
+      display: inline-block;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .price { font-size: 2.25rem; font-weight: 800; color: var(--ink); margin: 8px 0 4px; }
+    .price-note { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+    .plan ul { padding-left: 18px; margin: 0 0 22px; color: #334155; font-size: 0.94rem; }
+    .plan li { margin-bottom: 8px; }
+
+    .selection-panel {
+      max-width: 880px;
+      margin: 24px auto 0;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .selection-panel h3 { margin: 0 0 6px; color: var(--brand); font-size: 1.05rem; }
+    .selection-panel p { margin: 0; color: #1e3a8a; font-size: 0.93rem; }
+
+    .faq-list { max-width: 820px; margin: 0 auto; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 16px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      padding: 0 18px 16px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .hidden { display: none; }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 840px) {
+      .hero-grid, .calc-box { grid-template-columns: 1fr; }
+      h1 { font-size: 1.85rem; }
+    }
+  </style>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="#topo" class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#0c3b6e"></rect>
+          <path d="M7 12.5L10.3 15.5L17 8.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>XMLFiscal Audit PT-BR</span>
+      </a>
+      <div class="nav-links">
+        <a href="#recursos">Auditoria</a>
+        <a href="#economia">Calculadora ROI</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#planos" class="btn btn-primary">Adquirir Licença</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="topo">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">B2B CONTABILIDADE &amp; E-COMMERCE • SEFAZ v4.00 • 100% OFFLINE</span>
+        <h1>Audite lotes inteiros de XML NF-e/NFC-e em segundos e feche o mês sem autuações.</h1>
+        <p>
+          Chega de abrir notas uma a uma ou sofrer com planilhas quebradas. Em 1 clique no painel Desktop ou via CLI,
+          o XMLFiscal Audit PT-BR identifica chaves duplicadas, saltos na numeração por série e NCMs inválidos,
+          exportando direto para Excel brasileiro (<code>;</code> + UTF-8 BOM) e relatório executivo HTML.
+        </p>
+        <div class="hero-actions">
+          <a href="#planos" class="btn btn-accent">Ver Planos a partir de R$ 97</a>
+          <a href="#economia" class="btn btn-outline">Simular Economia no Fechamento</a>
+        </div>
+        <div class="hero-trust">
+          Sigilo fiscal absoluto: seus XMLs nunca saem da máquina do escritório • Sem mensalidade por XML processado.
+        </div>
+      </div>
+
+      <div class="preview-card" aria-label="Resumo de exemplo da auditoria">
+        <h3>Prévia Real da Auditoria (Lote NF-e v4.00)</h3>
+        <div class="mini-kpi-grid">
+          <div class="mini-kpi"><span>XMLs Auditados</span><strong>4 notas / 7 itens</strong></div>
+          <div class="mini-kpi"><span>Total Tributos</span><strong>R$ 2.685,00</strong></div>
+        </div>
+        <div class="alert-sample alert-crit">CRÍTICA: Chave duplicada detectada (NF 102 em 2 arquivos)</div>
+        <div class="alert-sample alert-high">ALTA: Salto na Série 1 — NF 103 ausente entre 102 e 104</div>
+        <div class="alert-sample alert-high">ALTA: NCM inválido (&lt; 8 dígitos): código 847180</div>
+        <div class="alert-sample alert-ok">Exportado: notas_consolidadas.csv + itens_fiscais.csv + HTML</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="recursos">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Auditoria fiscal automatizada para fechamento contábil sem retrabalho</h2>
+        <p>Desenvolvido especificamente para a rotina real de escritórios contábeis, BPO financeiro e operações de varejo/e-commerce.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Detecção de Chaves Duplicadas</h3>
+          <p>Cruza todas as chaves <code>chNFe</code> (44 dígitos) da pasta e subpastas, evitando faturamento dobrado e bitributação por XML salvo duas vezes.</p>
+        </article>
+        <article class="card">
+          <h3>Saltos na Numeração por Série</h3>
+          <p>Agrupa por emitente, modelo (55/65) e série para apontar exatamente quais números faltam (ex.: 101, 102, 104 -&gt; falta 103) antes da inutilização SEFAZ.</p>
+        </article>
+        <article class="card">
+          <h3>Validação de NCM (&lt; 8 dígitos)</h3>
+          <p>Verifica item a item se o NCM segue os 8 dígitos numéricos obrigatórios, bloqueando falhas antes da transmissão de SPED, EFD ou PGDAS-D.</p>
+        </article>
+        <article class="card">
+          <h3>Excel PT-BR Pronto no 1º Clique</h3>
+          <p>Gera <code>notas_consolidadas.csv</code> e <code>itens_fiscais.csv</code> em UTF-8 BOM, separador <code>;</code> e vírgula decimal. Zero acentos quebrados ou datas invertidas.</p>
+        </article>
+        <article class="card">
+          <h3>Relatório Gerencial HTML</h3>
+          <p>Documento executivo autocontido com totalizadores de ICMS, IPI, PIS, COFINS, tabela por CFOP e lista de divergências pronta para enviar em PDF ao cliente.</p>
+        </article>
+        <article class="card">
+          <h3>Painel Tkinter + CLI Automatizável</h3>
+          <p>Analista usa a interface visual 1-clique; equipe de TI ou BPO pode agendar rotinas em lote via linha de comando sem licença de terceiros.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="economia">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Calcule quanto tempo seu escritório economiza todo mês</h2>
+        <p>Ajuste a carteira de clientes e o volume médio de XMLs para estimar o retorno imediato da ferramenta.</p>
+      </div>
+      <div class="calc-box">
+        <div>
+          <div class="field">
+            <label for="clientesRange">
+              <span>Empresas/CNPJs fechados por mês</span>
+              <strong id="clientesOut">15</strong>
+            </label>
+            <input id="clientesRange" type="range" min="1" max="120" value="15">
+          </div>
+          <div class="field">
+            <label for="xmlsRange">
+              <span>Média de XMLs por empresa/mês</span>
+              <strong id="xmlsOut">400</strong>
+            </label>
+            <input id="xmlsRange" type="range" min="50" max="3000" step="50" value="400">
+          </div>
+          <p class="price-note">
+            Estimativa conservadora considerando conferência manual e organização em planilha versus auditoria local em lote.
+          </p>
+        </div>
+        <div class="calc-result" aria-live="polite">
+          <div class="calc-metric">
+            <span>Volume mensal auditado</span>
+            <strong id="totalXmlsOut">6.000 XMLs</strong>
+          </div>
+          <div class="calc-metric">
+            <span>Tempo estimado economizado/mês</span>
+            <strong id="horasMesOut">18,0 horas</strong>
+          </div>
+          <div class="calc-metric">
+            <span>Capacidade liberada no ano</span>
+            <strong id="horasAnoOut">216,0 horas</strong>
+          </div>
+          <div class="calc-metric">
+            <span>Valor operacional preservado/ano</span>
+            <strong id="economiaAnoOut">R$ 9.720,00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="planos">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Licenciamento simples, pagamento único e sem taxa por XML</h2>
+        <p>Escolha a modalidade ideal para analista individual ou equipe completa de escritório contábil.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="plan">
+          <div>
+            <span class="plan-tag">USO INDIVIDUAL</span>
+            <h3>Licença Analista</h3>
+            <div class="price">R$ 97</div>
+            <div class="price-note">Pagamento único • Licença vitalícia v1.x • 1 estação</div>
+            <ul>
+              <li>Painel Desktop 1-clique + CLI completa</li>
+              <li>Auditoria ilimitada de XMLs NF-e e NFC-e (v4.00)</li>
+              <li>Detecção de duplicidade, saltos por série e NCM inválido</li>
+              <li>Exportação Excel PT-BR (<code>;</code> + UTF-8 BOM) e HTML</li>
+              <li>Processamento 100% offline na sua máquina</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-outline plan-select-btn" data-plan="Licença Analista" data-price="R$ 97">
+            Selecionar Licença Analista (R$ 97)
+          </button>
+        </div>
+
+        <div class="plan plan-featured">
+          <div>
+            <span class="plan-tag">MAIS ESCOLHIDO • CONTABILIDADES</span>
+            <h3>Pacote Escritório Multiusuário</h3>
+            <div class="price">R$ 390</div>
+            <div class="price-note">Pagamento único • Até 10 estações na equipe • Uso comercial B2B</div>
+            <ul>
+              <li>Tudo da Licença Analista liberado para até 10 computadores</li>
+              <li>Padronização única de relatórios para toda a carteira de clientes</li>
+              <li>CLI pronta para rotinas automáticas em pastas de rede do escritório</li>
+              <li>Suporte prioritário de implantação e atualizações da linha v1.x</li>
+              <li>Economia de R$ 580 comparado a 10 licenças individuais</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary plan-select-btn" data-plan="Pacote Escritório Multiusuário" data-price="R$ 390">
+            Selecionar Pacote Escritório (R$ 390)
+          </button>
+        </div>
+      </div>
+
+      <div id="selectionPanel" class="selection-panel" aria-live="polite">
+        <h3 id="selectedPlanTitle">Plano selecionado: Pacote Escritório Multiusuário (R$ 390)</h3>
+        <p id="selectedPlanDesc">
+          Inclui instalador/pacote completo XMLFiscal Audit PT-BR, manual de implantação para equipe fiscal e garantia incondicional de 7 dias após confirmação do pedido.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Perguntas frequentes de contadores e lojistas</h2>
+        <p>Respostas diretas sobre privacidade, compatibilidade com SEFAZ e abertura no Excel.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false">
+            <span>Os XMLs dos meus clientes são enviados para a nuvem?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer hidden">
+            Não. Toda a leitura, auditoria e geração dos arquivos CSV e HTML ocorre 100% localmente no computador do analista ou servidor interno do escritório, preservando sigilo fiscal e LGPD.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false">
+            <span>Funciona com NF-e (modelo 55) e NFC-e (modelo 65) com ou sem &lt;nfeProc&gt;?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer hidden">
+            Sim. O parser reconhece tanto XMLs autorizados com envelope <code>&lt;nfeProc&gt;</code> quanto arquivos <code>&lt;NFe&gt;</code> diretos do padrão SEFAZ v4.00, extraindo CST ou CSOSN, CNPJ/CPF e todos os totais.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn" aria-expanded="false">
+            <span>Os CSVs abrem corretamente no Excel em português sem desconfigurar acentos e centavos?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer hidden">
+            Sim. Tanto <code>notas_consolidadas.csv</code> quanto <code>itens_fiscais.csv</code> são gravados com codificação UTF-8 BOM, delimitador ponto e vírgula (<code>;</code>) e vírgula como separador decimal.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      XMLFiscal Audit PT-BR • Auditoria Fiscal Local para Contadores, BPOs e Lojistas • Padrão SEFAZ NF-e/NFC-e v4.00
+    </div>
+  </footer>
+</body>
+</html>

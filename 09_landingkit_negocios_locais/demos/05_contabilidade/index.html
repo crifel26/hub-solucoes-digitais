@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="lk-doc-title">Eixo Contábil Assessoria — Contabilidade Consultiva em Centro Comercial · Sua Cidade - UF</title>
+  <meta id="lk-meta-desc" name="description" content="Eixo Contábil Assessoria: abertura de empresa, Simples Nacional, Fator R, folha de pagamento e regularização fiscal em Centro Comercial · Sua Cidade - UF.">
+  <script id="lk-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "additionalType": "https://schema.org/AccountingService",
+  "name": "Eixo Contábil Assessoria",
+  "description": "Contabilidade consultiva para MEI, Simples Nacional e Lucro Presumido com atendimento direto e planejamento tributário.",
+  "areaServed": "Centro Comercial · Sua Cidade - UF",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Centro Comercial · Sua Cidade - UF",
+    "addressCountry": "BR"
+  },
+  "openingHours": "Mo-Fr 08:30-18:00",
+  "priceRange": "$$",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Soluções Contábeis",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Abertura de Empresa & Enquadramento"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gestão Mensal Simples Nacional"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Migração de MEI para ME"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Planejamento Tributário Fator R"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Folha de Pagamento & Pró-Labore"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Regularização Fiscal & Pendências"}}
+    ]
+  }
+}
+  </script>
+  <style>
+    /* LK:THEME_START */
+    :root {
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #DBEAFE;
+      --accent-contrast: #FFFFFF;
+      --accent-rgb: 29, 78, 216;
+    }
+    /* LK:THEME_END */
+
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --border: #E2E8F0;
+      --radius: 14px;
+      --shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.45rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.3rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.17s ease, transform 0.14s ease;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-contrast); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* B2B SaaS-inspired Hero */
+    .hero {
+      padding: 4.2rem 0 3.6rem;
+      background:
+        linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.3rem;
+      align-items: center;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.95rem, 3.5vw, 2.9rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .hero p { color: var(--ink-muted); font-size: 1.04rem; margin: 0 0 1.6rem; max-width: 56ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.35rem; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .panel-card {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .panel-head h2 { margin: 0; font-size: 1.06rem; }
+    .panel-badge {
+      background: rgba(var(--accent-rgb), 0.35);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    .routine-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .routine-list li {
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.89rem;
+      color: #CBD5E1;
+    }
+    .routine-list strong { color: #FFFFFF; display: block; margin-bottom: 0.1rem; }
+
+    .section { padding: 4rem 0; }
+    .section-surface { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { max-width: 650px; margin-bottom: 2.1rem; }
+    .section-head h2 { font-size: clamp(1.55rem, 2.4vw, 2.08rem); margin: 0 0 0.45rem; }
+    .section-head p { margin: 0; color: var(--ink-muted); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .service-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+    .service-num {
+      display: inline-block;
+      width: fit-content;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.77rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    .service-card h3 { margin: 0; font-size: 1.08rem; }
+    .service-card p { margin: 0; font-size: 0.91rem; color: var(--ink-muted); flex: 1; }
+    .service-pick {
+      background: transparent;
+      border: none;
+      padding: 0.35rem 0 0;
+      text-align: left;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .service-pick:hover { text-decoration: underline; }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .diff-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+    }
+    .diff-card h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .diff-card p { margin: 0; font-size: 0.89rem; color: var(--ink-muted); }
+
+    /* Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .sim-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; gap: 0.9rem; }
+    .field label { display: block; font-weight: 600; font-size: 0.87rem; margin-bottom: 0.32rem; }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid rgba(var(--accent-rgb), 0.28);
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .preview-box { display: flex; flex-direction: column; gap: 0.85rem; }
+    .preview-box textarea {
+      flex: 1;
+      min-height: 225px;
+      width: 100%;
+      padding: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+    }
+    .sim-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .feedback-note { font-size: 0.85rem; color: var(--accent); font-weight: 600; min-height: 1.2rem; margin: 0; }
+    .mode-note { font-size: 0.83rem; color: var(--ink-muted); background: var(--surface-alt); padding: 0.65rem 0.85rem; border-radius: 8px; margin: 0; }
+
+    .faq-list { display: grid; gap: 0.75rem; max-width: 820px; }
+    details.faq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--accent); font-weight: 700; font-size: 1.2rem; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 0.7rem 0 0; font-size: 0.91rem; color: var(--ink-muted); }
+
+    .site-footer {
+      background: var(--ink);
+      color: #CBD5E1;
+      padding: 2.3rem 0;
+      font-size: 0.89rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .footer-inner strong { color: #FFFFFF; }
+    .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-links a { color: #CBD5E1; text-decoration: none; }
+    .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+
+    .lgpd-banner {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      max-width: 420px;
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      font-size: 0.83rem;
+    }
+    .lgpd-banner[hidden] { display: none; }
+    .lgpd-banner button {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      border-radius: 7px;
+      padding: 0.45rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .sim-layout { grid-template-columns: 1fr; }
+      .services-grid, .diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 70px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 4%;
+        gap: 0.9rem;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-cta-desktop { display: none; }
+      .services-grid, .diff-grid { grid-template-columns: 1fr; }
+      .lgpd-banner { left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#topo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <rect x="7" y="10" width="3" height="7" rx="1"/>
+            <rect x="12" y="6" width="3" height="11" rx="1"/>
+            <rect x="17" y="13" width="3" height="4" rx="1"/>
+          </svg>
+        </span>
+        <span data-lk="business_name">Eixo Contábil Assessoria</span>
+      </a>
+
+      <button id="lk-menu-btn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="lk-nav-links">Menu</button>
+
+      <ul id="lk-nav-links" class="nav-links">
+        <li><a href="#servicos">Soluções</a></li>
+        <li><a href="#diferenciais">Rotina Fiscal</a></li>
+        <li><a href="#simulador">Diagnóstico Rápido</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+      </ul>
+
+      <a class="btn btn-primary nav-cta-desktop" href="#simulador">Falar com Contador</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">Contabilidade Consultiva · <span data-lk="location">Centro Comercial · Sua Cidade - UF</span></span>
+          <h1>Impostos em dia, enquadramento inteligente e atendimento direto sem robôs.</h1>
+          <p>
+            A <span data-lk="business_name">Eixo Contábil Assessoria</span> acompanha MEIs, prestadores de serviços, comércios e clínicas para evitar multas e reduzir tributação dentro da lei.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#simulador">Solicitar Proposta / Diagnóstico</a>
+            <a class="btn btn-outline" href="#servicos">Ver Soluções</a>
+          </div>
+          <div class="hero-meta">
+            <span data-lk="whatsapp_status">Pré-atendimento seguro (configure seu WhatsApp no LandingKit)</span>
+            <span>Registro regular no CRC</span>
+          </div>
+        </div>
+
+        <aside class="panel-card">
+          <div class="panel-head">
+            <h2>Rotina Mensal Organizada</h2>
+            <span class="panel-badge">Simples · MEI · Presumido</span>
+          </div>
+          <ul class="routine-list">
+            <li>
+              <strong>Calendário de guias sem atrasos</strong>
+              <span>Envio antecipado de DAS, DARF, FGTS e INSS com conferência prévia.</span>
+            </li>
+            <li>
+              <strong>Análise de Fator R (28%) e CNAE</strong>
+              <span>Avaliação técnica para verificar elegibilidade ao Anexo III com alíquota menor.</span>
+            </li>
+            <li>
+              <strong>Suporte para emissão de Notas Fiscais</strong>
+              <span>Orientação prática sobre códigos de serviço, retenções e cadastro municipal.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Soluções Contábeis e Fiscais</h2>
+          <p>Clique no serviço desejado para preencher o simulador de diagnóstico contábil.</p>
+        </div>
+        <div class="services-grid">
+          <!-- LK:SERVICES_START -->
+          <article class="service-card">
+            <span class="service-num">01</span>
+            <h3>Abertura de Empresa &amp; Enquadramento</h3>
+            <p>Definição de natureza jurídica, CNAEs corretos, contrato social e licenciamento municipal.</p>
+            <button type="button" class="service-pick" data-service="Abertura de Empresa &amp; Enquadramento">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">02</span>
+            <h3>Gestão Mensal Simples Nacional</h3>
+            <p>Apuração mensal, obrigações acessórias, balancetes e orientação para emissão de NF-e/NFS-e.</p>
+            <button type="button" class="service-pick" data-service="Gestão Mensal Simples Nacional">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">03</span>
+            <h3>Migração de MEI para ME</h3>
+            <p>Transição segura ao ultrapassar o teto ou incluir sócios, sem interrupção do CNPJ.</p>
+            <button type="button" class="service-pick" data-service="Migração de MEI para ME">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">04</span>
+            <h3>Planejamento Tributário Fator R</h3>
+            <p>Estudo mensal de pró-labore e folha para otimizar carga tributária em serviços técnicos e saúde.</p>
+            <button type="button" class="service-pick" data-service="Planejamento Tributário Fator R">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">05</span>
+            <h3>Folha de Pagamento &amp; Pró-Labore</h3>
+            <p>Admissões, férias, 13º salário, eSocial e guias trabalhistas com conferência ponto a ponto.</p>
+            <button type="button" class="service-pick" data-service="Folha de Pagamento &amp; Pró-Labore">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">06</span>
+            <h3>Regularização Fiscal &amp; Pendências</h3>
+            <p>Levantamento de débitos, parcelamentos ativos, declarações em atraso e certidões negativas.</p>
+            <button type="button" class="service-pick" data-service="Regularização Fiscal &amp; Pendências">Selecionar no pré-atendimento →</button>
+          </article>
+          <!-- LK:SERVICES_END -->
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciais" class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <h2>Por que empresários escolhem a <span data-lk="business_name">Eixo Contábil Assessoria</span></h2>
+          <p>Menos burocracia para quem empreende, com visibilidade mensal dos números.</p>
+        </div>
+        <div class="diff-grid">
+          <div class="diff-card">
+            <h3>Atendimento Humano</h3>
+            <p>Contato direto com contador responsável por WhatsApp, sem filas intermináveis de tickets.</p>
+          </div>
+          <div class="diff-card">
+            <h3>Troca de Contador Sem Atrito</h3>
+            <p>Cuidamos do pedido de transferência e conferência documental junto ao escritório anterior.</p>
+          </div>
+          <div class="diff-card">
+            <h3>Previsibilidade de Honorários</h3>
+            <p>Mensalidade clara ajustada ao porte real da empresa e ao número de colaboradores.</p>
+          </div>
+          <div class="diff-card">
+            <h3>Conformidade Digital</h3>
+            <p>Monitoramento contínuo de caixa postal do e-CAC e certidões para evitar bloqueios fiscais.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simulador de Diagnóstico Contábil</h2>
+          <p>Informe seu regime e necessidade para receber proposta alinhada ao porte do seu negócio.</p>
+        </div>
+        <div class="sim-layout">
+          <form id="lk-sim-form" class="sim-panel">
+            <div class="form-grid">
+              <div class="field">
+                <label for="lk-client-name">Seu nome ou nome da empresa (opcional)</label>
+                <input id="lk-client-name" type="text" maxlength="80" placeholder="Ex.: Ana ou Studio Alpha">
+              </div>
+              <div class="field">
+                <label for="lk-service-select">Necessidade principal</label>
+                <select id="lk-service-select" name="service">
+                  <!-- LK:SERVICE_OPTIONS_START -->
+                  <option value="Abertura de Empresa &amp; Enquadramento">Abertura de Empresa &amp; Enquadramento</option>
+                  <option value="Gestão Mensal Simples Nacional">Gestão Mensal Simples Nacional</option>
+                  <option value="Migração de MEI para ME">Migração de MEI para ME</option>
+                  <option value="Planejamento Tributário Fator R">Planejamento Tributário Fator R</option>
+                  <option value="Folha de Pagamento &amp; Pró-Labore">Folha de Pagamento &amp; Pró-Labore</option>
+                  <option value="Regularização Fiscal &amp; Pendências">Regularização Fiscal &amp; Pendências</option>
+                  <!-- LK:SERVICE_OPTIONS_END -->
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-extra-select">Situação atual da empresa</label>
+                <select id="lk-extra-select">
+                  <option value="Ainda vou abrir o CNPJ">Ainda vou abrir o CNPJ</option>
+                  <option value="Sou MEI atualmente">Sou MEI atualmente</option>
+                  <option value="Simples Nacional (sem funcionários)">Simples Nacional (sem funcionários)</option>
+                  <option value="Simples / Presumido com equipe">Simples / Presumido com equipe</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-shift-select">Melhor horário para retorno</label>
+                <select id="lk-shift-select">
+                  <option value="Manhã (08h30 às 12h)">Manhã (08h30 às 12h)</option>
+                  <option value="Tarde (13h30 às 18h)">Tarde (13h30 às 18h)</option>
+                  <option value="Enviar proposta por mensagem primeiro">Enviar proposta por mensagem primeiro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-notes">Ramo de atividade (opcional)</label>
+                <input id="lk-notes" type="text" maxlength="160" placeholder="Ex.: clínica, comércio eletrônico, prestador de serviços TI">
+              </div>
+              <button class="btn btn-primary" type="submit">Gerar Resumo para Proposta</button>
+            </div>
+          </form>
+
+          <div class="sim-panel preview-box">
+            <label for="lk-msg-preview"><strong>Prévia da mensagem para o contador</strong></label>
+            <textarea id="lk-msg-preview" readonly aria-label="Prévia da mensagem contábil"></textarea>
+            <div class="sim-actions">
+              <button id="lk-copy-btn" class="btn btn-primary" type="button">Copiar Mensagem</button>
+              <a id="lk-wa-link" class="btn btn-outline" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Compartilhar texto (sem número)</a>
+            </div>
+            <p id="lk-copy-feedback" class="feedback-note" role="status" aria-live="polite"></p>
+            <p id="lk-wa-mode-note" class="mode-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-surface">
+      <div class="container">
+        <div class="section-head">
+          <h2>Dúvidas Frequentes</h2>
+          <p>Perguntas comuns sobre abertura de CNPJ, troca de contabilidade e prazos.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Quanto tempo leva para migrar de contabilidade?</summary>
+            <p>Em média de 3 a 5 dias úteis após o alinhamento documental, sem paralisar emissão de notas ou operação da empresa.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quando compensa sair do MEI para Microempresa (ME)?</summary>
+            <p>Quando o faturamento anual ultrapassa o limite vigente, quando há necessidade de sócios, mais funcionários ou atividades não permitidas no MEI.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vocês atendem empresas de prestação de serviços e comércio?</summary>
+            <p>Sim, estruturamos rotinas específicas para prestadores de serviços, profissionais liberais, clínicas, lojas físicas e e-commerce.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-lk="business_name">Eixo Contábil Assessoria</strong> · <span data-lk="location">Centro Comercial · Sua Cidade - UF</span>
+        <div>Página institucional sem coleta automática de dados fiscais em servidor.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#servicos">Soluções</a>
+        <a href="#simulador">Diagnóstico</a>
+        <a id="lk-lgpd-open" href="#lgpd">Privacidade &amp; LGPD</a>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="lk-lgpd-banner" class="lgpd-banner" aria-label="Aviso de Privacidade LGPD">
+    <span>Este site armazena apenas sua confirmação deste aviso localmente no navegador (LGPD), sem rastreadores externos.</span>
+    <button id="lk-lgpd-accept" type="button">Entendi</button>
+  </aside>
+
+  <script id="lk-config" type="application/json">
+{
+  "templateId": "05_contabilidade",
+  "nicheLabel": "Contabilidade",
+  "businessName": "Eixo Contábil Assessoria",
+  "location": "Centro Comercial · Sua Cidade - UF",
+  "whatsapp": "",
+  "extraFieldLabel": "Situação atual",
+  "services": [
+    "Abertura de Empresa & Enquadramento",
+    "Gestão Mensal Simples Nacional",
+    "Migração de MEI para ME",
+    "Planejamento Tributário Fator R",
+    "Folha de Pagamento & Pró-Labore",
+    "Regularização Fiscal & Pendências"
+  ]
+}
+  </script>
+  <script id="lk-app">
+(() => {
+  'use strict';
+  const configEl = document.getElementById('lk-config');
+  if (!configEl) return;
+  let config = {};
+  try { config = JSON.parse(configEl.textContent || '{}'); } catch { return; }
+
+  const menuBtn = document.getElementById('lk-menu-btn');
+  const navLinks = document.getElementById('lk-nav-links');
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('is-open', !expanded);
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('is-open');
+      });
+    });
+  }
+
+  const faqItems = document.querySelectorAll('#faq details.faq-item');
+  faqItems.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) faqItems.forEach((other) => { if (other !== item && other.open) other.open = false; });
+    });
+  });
+
+  const simForm = document.getElementById('lk-sim-form');
+  const nameInput = document.getElementById('lk-client-name');
+  const serviceSelect = document.getElementById('lk-service-select');
+  const extraSelect = document.getElementById('lk-extra-select');
+  const shiftSelect = document.getElementById('lk-shift-select');
+  const notesInput = document.getElementById('lk-notes');
+  const msgPreview = document.getElementById('lk-msg-preview');
+  const copyBtn = document.getElementById('lk-copy-btn');
+  const copyFeedback = document.getElementById('lk-copy-feedback');
+  const waLink = document.getElementById('lk-wa-link');
+  const waModeNote = document.getElementById('lk-wa-mode-note');
+
+  function cleanDigits(raw) { return String(raw || '').replace(/\D+/g, ''); }
+
+  function buildMessage() {
+    const business = config.businessName || 'Assessoria Contábil';
+    const location = config.location || '';
+    const clientName = nameInput && nameInput.value ? nameInput.value.trim() : '';
+    const service = serviceSelect && serviceSelect.value ? serviceSelect.value : 'Consultoria Contábil';
+    const extraLabel = config.extraFieldLabel || 'Situação atual';
+    const extraVal = extraSelect && extraSelect.value ? extraSelect.value : '';
+    const shift = shiftSelect && shiftSelect.value ? shiftSelect.value : 'A combinar';
+    const notes = notesInput && notesInput.value ? notesInput.value.trim() : '';
+
+    const lines = [
+      'Olá, equipe ' + business + '!',
+      clientName ? 'Aqui é ' + clientName + '.' : 'Gostaria de solicitar um diagnóstico contábil.',
+      '• Demanda: ' + service
+    ];
+    if (extraVal) lines.push('• ' + extraLabel + ': ' + extraVal);
+    lines.push('• Preferência de contato: ' + shift);
+    if (location) lines.push('• Região: ' + location);
+    if (notes) lines.push('• Ramo de atuação: ' + notes);
+    lines.push('Aguardo retorno com orientações e proposta.');
+    return lines.join('\n');
+  }
+
+  function syncSimulator() {
+    if (!msgPreview) return;
+    const message = buildMessage();
+    msgPreview.value = message;
+    const digits = cleanDigits(config.whatsapp);
+    if (waLink) {
+      const encoded = encodeURIComponent(message);
+      if (digits.length >= 10 && digits.length <= 15) {
+        waLink.setAttribute('href', 'https://wa.me/' + digits + '?text=' + encoded);
+        waLink.textContent = 'Enviar direto no WhatsApp';
+        if (waModeNote) waModeNote.textContent = 'Atalho direto configurado para o WhatsApp da assessoria.';
+      } else {
+        waLink.setAttribute('href', 'https://wa.me/?text=' + encoded);
+        waLink.textContent = 'Compartilhar texto (sem número)';
+        if (waModeNote) waModeNote.textContent = 'Modo demonstração seguro: nenhum número real exposto. Copie a mensagem ou personalize com seu WhatsApp em 1 clique.';
+      }
+    }
+  }
+
+  document.querySelectorAll('.service-pick[data-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.getAttribute('data-service') || '';
+      if (serviceSelect && chosen) {
+        for (let i = 0; i < serviceSelect.options.length; i += 1) {
+          if (serviceSelect.options[i].value === chosen) { serviceSelect.selectedIndex = i; break; }
+        }
+      }
+      syncSimulator();
+      const target = document.getElementById('simulador');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (nameInput) nameInput.focus({ preventScroll: true });
+    });
+  });
+
+  if (simForm) {
+    simForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      syncSimulator();
+      if (copyFeedback) copyFeedback.textContent = 'Mensagem atualizada! Clique em "Copiar Mensagem".';
+    });
+    [nameInput, serviceSelect, extraSelect, shiftSelect, notesInput].forEach((el) => {
+      if (el) { el.addEventListener('input', syncSimulator); el.addEventListener('change', syncSimulator); }
+    });
+  }
+
+  let copyTimer = null;
+  function showCopied(msg) {
+    if (!copyFeedback) return;
+    copyFeedback.textContent = msg;
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyFeedback.textContent = ''; }, 4000);
+  }
+
+  if (copyBtn && msgPreview) {
+    copyBtn.addEventListener('click', async () => {
+      const text = msgPreview.value || buildMessage();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showCopied('Mensagem copiada para a área de transferência.');
+          return;
+        }
+      } catch {}
+      try {
+        msgPreview.focus();
+        msgPreview.select();
+        const ok = document.execCommand('copy');
+        showCopied(ok ? 'Mensagem copiada!' : 'Selecione e copie o texto acima (Ctrl+C).');
+      } catch {
+        showCopied('Selecione e copie o texto acima (Ctrl+C).');
+      }
+    });
+  }
+
+  syncSimulator();
+
+  const lgpdBanner = document.getElementById('lk-lgpd-banner');
+  const lgpdAccept = document.getElementById('lk-lgpd-accept');
+  const lgpdReopen = document.getElementById('lk-lgpd-open');
+  const storageKey = 'lk_lgpd_ok_' + (config.templateId || 'site');
+
+  function readConsent() { try { return window.localStorage.getItem(storageKey) === '1'; } catch { return false; } }
+  function saveConsent(val) {
+    try {
+      if (val) window.localStorage.setItem(storageKey, '1');
+      else window.localStorage.removeItem(storageKey);
+    } catch {}
+  }
+
+  if (lgpdBanner) {
+    lgpdBanner.hidden = readConsent();
+    if (lgpdAccept) lgpdAccept.addEventListener('click', () => { saveConsent(true); lgpdBanner.hidden = true; });
+    if (lgpdReopen) lgpdReopen.addEventListener('click', (ev) => { ev.preventDefault(); saveConsent(false); lgpdBanner.hidden = false; });
+  }
+})();
+  </script>
+</body>
+</html>

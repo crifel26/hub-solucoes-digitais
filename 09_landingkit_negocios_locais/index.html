@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pack com 6 landing pages ultrarrápidas em HTML/CSS/JS puro para negócios locais + Personalizador 1-Clique em Python. Pronto para publicar sem mensalidade.">
+  <title>LandingKit BR • 6 Sites Profissionais Ultrarrápidos para Negócios Locais</title>
+  <style>
+    :root { --bg: #070b14; --card: #11192b; --border: rgba(148,163,184,0.2); --text: #f8fafc; --muted: #94a3b8; --accent: #10b981; --accent-hi: #34d399; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(7,11,20,0.9); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); }
+    .nav { display: flex; justify-content: space-between; align-items: center; min-height: 64px; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--accent-hi); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
+    .btn-primary { background: var(--accent); color: #042f2e; }
+    .btn-secondary { background: #1e293b; color: var(--text); border-color: var(--border); }
+    .hero { padding: 54px 0 36px; }
+    .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); color: #6ee7b7; font-size: 0.78rem; font-weight: 800; margin-bottom: 14px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15; margin-bottom: 14px; max-width: 780px; }
+    .sub { color: var(--muted); max-width: 680px; margin-bottom: 24px; }
+    section { padding: 36px 0; }
+    h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); margin-bottom: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .card.featured { border-color: rgba(16,185,129,0.55); }
+    .niche-tag { font-size: 0.76rem; font-weight: 800; color: var(--accent-hi); text-transform: uppercase; letter-spacing: 0.05em; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .price { font-size: 1.9rem; font-weight: 900; color: var(--accent-hi); }
+    ul { list-style: none; display: grid; gap: 6px; color: #cbd5e1; font-size: 0.9rem; }
+    li::before { content: "✓ "; color: var(--accent-hi); font-weight: 800; }
+    .card-actions { margin-top: auto; padding-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .notice { background: #0f172a; border: 1px solid rgba(16,185,129,0.45); border-radius: 12px; padding: 14px; margin-top: 16px; color: #cbd5e1; }
+    footer { border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--muted); font-size: 0.86rem; margin-top: 20px; }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#topo">LandingKit BR</a>
+      <a class="btn btn-primary" href="#planos">Ver Planos</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container">
+        <span class="pill">ZERO FRAMEWORKS • ZERO CDNS • SCHEMA LOCALBUSINESS • LGPD</span>
+        <h1>6 Landing Pages Prontas para Negócios Locais + Personalizador em 1 Clique</h1>
+        <p class="sub">
+          Carregamento instantâneo, formulário seguro de pré-atendimento no WhatsApp, Schema.org para Google Meu Negócio e personalização instantânea de marca, cidade, cor e serviços sem pagar mensalidade de WordPress/Wix.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="#demos">Abrir as 6 Demos ao Vivo</a>
+          <a class="btn btn-secondary" href="#planos">Pack R$ 97 / Implantação R$ 390</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="container">
+        <h2>Teste os 6 modelos completos ao vivo</h2>
+        <div class="grid-3">
+          <article class="card">
+            <span class="niche-tag">01 • Odontologia</span>
+            <h3>Clínicas &amp; Dentistas</h3>
+            <p>Especialidades, simulador de triagem odontológica para WhatsApp, diferenciais de biossegurança e FAQ.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="demos/01_dentista/index.html">Ver Demo Dentista</a></div>
+          </article>
+          <article class="card">
+            <span class="niche-tag">02 • Jurídico</span>
+            <h3>Escritórios de Advocacia</h3>
+            <p>Áreas de atuação, pré-atendimento ético sem promessa de resultado, LGPD e FAQ jurídico.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="demos/02_advocacia/index.html">Ver Demo Advocacia</a></div>
+          </article>
+          <article class="card">
+            <span class="niche-tag">03 • Saúde Mental</span>
+            <h3>Consultórios de Psicologia</h3>
+            <p>Abordagem acolhedora, modalidade presencial/online e agendamento organizado via WhatsApp.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="demos/03_psicologia/index.html">Ver Demo Psicologia</a></div>
+          </article>
+          <article class="card">
+            <span class="niche-tag">04 • Automotivo</span>
+            <h3>Oficinas &amp; Auto Centers</h3>
+            <p>Revisão preventiva, diagnóstico eletrônico e solicitação rápida de orçamento com modelo/ano do veículo.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="demos/04_oficina/index.html">Ver Demo Oficina</a></div>
+          </article>
+          <article class="card">
+            <span class="niche-tag">05 • B2B Contábil</span>
+            <h3>Contabilidades para PMEs &amp; MEI</h3>
+            <p>Abertura de CNPJ, migração MEI->ME, Fator R e pré-diagnóstico tributário organizado.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="demos/05_contabilidade/index.html">Ver Demo Contabilidade</a></div>
+          </article>
+          <article class="card">
+            <span class="niche-tag">06 • Beleza &amp; Saúde</span>
+            <h3>Clínicas de Estética</h3>
+            <p>Protocolos faciais/corporais, avaliação personalizada e fluxo direto para confirmação no WhatsApp.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="demos/06_estetica/index.html">Ver Demo Estética</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos">
+      <div class="container">
+        <h2>2 formas de lucrar com este kit</h2>
+        <div class="grid-2">
+          <article class="card">
+            <span class="niche-tag">Para Freelancers &amp; Agências</span>
+            <h3>Pack Completo (6 Modelos + Personalizador GUI)</h3>
+            <div class="price">R$ 97</div>
+            <ul>
+              <li>Código-fonte HTML/CSS/JS limpo dos 6 nichos</li>
+              <li>Gerador Python 1-clique (`gui.py` + CLI) para trocar empresa, cor, cidade e WhatsApp</li>
+              <li>Uso comercial ilimitado em sites de clientes finais</li>
+              <li>Hospedável grátis no GitHub Pages, Netlify ou Render</li>
+            </ul>
+            <div class="card-actions"><button type="button" class="btn btn-primary plan-btn" data-plan="pack">Selecionar Pack R$ 97</button></div>
+          </article>
+          <article class="card featured">
+            <span class="niche-tag">Para Empresas Locais</span>
+            <h3>Site Personalizado &amp; Publicado no Ar</h3>
+            <div class="price">R$ 390</div>
+            <ul>
+              <li>Escolha 1 dos 6 nichos adaptado ao seu negócio</li>
+              <li>Configuração de WhatsApp, serviços, bairro/cidade e Google Meu Negócio</li>
+              <li>Entrega publicada em até 3 dias úteis sem taxa mensal</li>
+              <li>7 dias de ajustes de textos e cores incluídos</li>
+            </ul>
+            <div class="card-actions"><button type="button" class="btn btn-primary plan-btn" data-plan="service">Selecionar Implantação R$ 390</button></div>
+          </article>
+        </div>
+        <div id="plan-notice" class="notice" hidden>
+          <strong id="plan-notice-title">Plano selecionado</strong>
+          <p id="plan-notice-desc" style="margin-top:6px;color:#94a3b8;"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">LandingKit BR • 6 Landing Pages Locais Estáticas + Personalizador Python Offline.</div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const notice = document.getElementById('plan-notice');
+      const title = document.getElementById('plan-notice-title');
+      const desc = document.getElementById('plan-notice-desc');
+      document.querySelectorAll('.plan-btn[data-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.getAttribute('data-plan');
+          notice.hidden = false;
+          if (p === 'service') {
+            title.textContent = 'Implantação Personalizada — R$ 390 (pagamento único)';
+            desc.textContent = 'Inclui escolha do nicho, personalização de cores/serviços/WhatsApp, publicação em hospedagem estática gratuita e 7 dias de ajustes.';
+          } else {
+            title.textContent = 'Pack Completo LandingKit BR — R$ 97 (pagamento único)';
+            desc.textContent = 'Inclui os 6 templates HTML estáticos sem dependências externas, o gerador visual gui.py e guia de prospecção local para revenda.';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

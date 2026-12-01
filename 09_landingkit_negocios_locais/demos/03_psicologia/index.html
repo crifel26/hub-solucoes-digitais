@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="lk-doc-title">Espaço Mente Serena — Psicologia Clínica em Bairro Tranquilo · Sua Cidade - UF</title>
+  <meta id="lk-meta-desc" name="description" content="Espaço Mente Serena: psicoterapia presencial e online com acolhimento ético em Bairro Tranquilo · Sua Cidade - UF.">
+  <script id="lk-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "additionalType": "https://schema.org/MedicalBusiness",
+  "name": "Espaço Mente Serena",
+  "description": "Psicologia clínica presencial e online baseada em evidências, com sigilo ético e horário reservado.",
+  "areaServed": "Bairro Tranquilo · Sua Cidade - UF",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bairro Tranquilo · Sua Cidade - UF",
+    "addressCountry": "BR"
+  },
+  "openingHours": "Mo-Fr 08:00-20:00",
+  "priceRange": "$$",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Atendimentos Psicológicos",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Psicoterapia Individual Adulto"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Manejo de Ansiedade e Estresse"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Terapia Online por Vídeo"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Orientação Profissional & Carreira"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Atendimento para Adolescentes"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Autoconhecimento & Transições"}}
+    ]
+  }
+}
+  </script>
+  <style>
+    /* LK:THEME_START */
+    :root {
+      --accent: #2F6F5E;
+      --accent-hover: #245749;
+      --accent-soft: #E8F3EF;
+      --accent-contrast: #FFFFFF;
+      --accent-rgb: 47, 111, 94;
+    }
+    /* LK:THEME_END */
+
+    :root {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-warm: #EFECE4;
+      --ink: #1F2A26;
+      --ink-muted: #516059;
+      --border: #E2DDD2;
+      --radius: 22px;
+      --shadow: 0 14px 36px -14px rgba(31, 42, 38, 0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 246, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+    .brand-leaf {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.82rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-contrast); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Calm organic Hero */
+    .hero {
+      padding: 4.5rem 0 3.8rem;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(var(--accent-rgb), 0.12), transparent 42%),
+        radial-gradient(circle at 90% 80%, rgba(var(--accent-rgb), 0.08), transparent 40%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .calm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.95rem, 3.4vw, 2.85rem);
+      line-height: 1.2;
+      margin: 0 0 1rem;
+      font-weight: 700;
+    }
+    .hero-lead {
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+      margin: 0 0 1.7rem;
+      max-width: 55ch;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.4rem; }
+    .hero-info {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+    }
+
+    .session-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+    }
+    .session-card h2 { font-size: 1.18rem; margin: 0 0 0.4rem; }
+    .session-card .subtitle { font-size: 0.89rem; color: var(--ink-muted); margin: 0 0 1.2rem; }
+    .session-points {
+      display: grid;
+      gap: 0.8rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .session-points li {
+      background: var(--bg);
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .session-points strong { display: block; font-size: 0.93rem; color: var(--accent); }
+    .session-points span { font-size: 0.87rem; color: var(--ink-muted); }
+
+    /* Sections */
+    .section { padding: 4rem 0; }
+    .section-soft { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { max-width: 630px; margin-bottom: 2.2rem; }
+    .section-head h2 { font-size: clamp(1.55rem, 2.4vw, 2.05rem); margin: 0 0 0.5rem; }
+    .section-head p { margin: 0; color: var(--ink-muted); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-shadow: 0 8px 20px -14px rgba(31, 42, 38, 0.14);
+    }
+    .service-num {
+      display: inline-block;
+      width: fit-content;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .service-card h3 { margin: 0; font-size: 1.08rem; }
+    .service-card p { margin: 0; font-size: 0.91rem; color: var(--ink-muted); flex: 1; }
+    .service-pick {
+      background: transparent;
+      border: none;
+      padding: 0.35rem 0 0;
+      text-align: left;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .service-pick:hover { text-decoration: underline; }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .diff-box {
+      background: var(--bg);
+      border-radius: 18px;
+      padding: 1.35rem;
+      border: 1px solid var(--border);
+    }
+    .diff-box h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .diff-box p { margin: 0; font-size: 0.89rem; color: var(--ink-muted); }
+
+    /* Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .sim-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.7rem;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; gap: 0.95rem; }
+    .field label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font: inherit;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid rgba(var(--accent-rgb), 0.28);
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .preview-box { display: flex; flex-direction: column; gap: 0.85rem; }
+    .preview-box textarea {
+      flex: 1;
+      min-height: 220px;
+      width: 100%;
+      padding: 0.95rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87rem;
+    }
+    .sim-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .feedback-note { font-size: 0.85rem; color: var(--accent); font-weight: 600; min-height: 1.2rem; margin: 0; }
+    .mode-note { font-size: 0.83rem; color: var(--ink-muted); background: var(--surface-warm); padding: 0.7rem 0.9rem; border-radius: 12px; margin: 0; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 0.8rem; max-width: 820px; }
+    details.faq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.95rem 1.2rem;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--accent); font-weight: 700; font-size: 1.25rem; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 0.7rem 0 0; font-size: 0.92rem; color: var(--ink-muted); }
+
+    .site-footer {
+      background: var(--ink);
+      color: #D9E2DE;
+      padding: 2.3rem 0;
+      font-size: 0.89rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .footer-inner strong { color: #FFFFFF; }
+    .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-links a { color: #D9E2DE; text-decoration: none; }
+    .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+
+    .lgpd-banner {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      max-width: 420px;
+      background: var(--ink);
+      color: #F7F6F2;
+      border-radius: 16px;
+      padding: 0.95rem 1.15rem;
+      box-shadow: 0 18px 36px rgba(31, 42, 38, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      font-size: 0.83rem;
+    }
+    .lgpd-banner[hidden] { display: none; }
+    .lgpd-banner button {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .sim-layout { grid-template-columns: 1fr; }
+      .services-grid, .diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 74px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 4%;
+        gap: 0.9rem;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-cta-desktop { display: none; }
+      .services-grid, .diff-grid { grid-template-columns: 1fr; }
+      .lgpd-banner { left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#topo">
+        <span class="brand-leaf" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/>
+            <path d="M2 21c0-3 1.9-5.5 5-6"/>
+          </svg>
+        </span>
+        <span data-lk="business_name">Espaço Mente Serena</span>
+      </a>
+
+      <button id="lk-menu-btn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="lk-nav-links">Menu</button>
+
+      <ul id="lk-nav-links" class="nav-links">
+        <li><a href="#servicos">Atendimentos</a></li>
+        <li><a href="#diferenciais">Acolhimento</a></li>
+        <li><a href="#simulador">Primeiro Contato</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+      </ul>
+
+      <a class="btn btn-primary nav-cta-desktop" href="#simulador">Agendar Sessão</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="calm-pill">Psicoterapia Presencial &amp; Online · <span data-lk="location">Bairro Tranquilo · Sua Cidade - UF</span></span>
+          <h1>Um espaço seguro para cuidar da sua saúde emocional no seu ritmo.</h1>
+          <p class="hero-lead">
+            No <span data-lk="business_name">Espaço Mente Serena</span>, as sessões seguem prática baseada em evidências e sigilo profissional rigoroso, respeitando sua história sem julgamentos.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#simulador">Combinar 1ª Sessão</a>
+            <a class="btn btn-outline" href="#servicos">Conhecer Modalidades</a>
+          </div>
+          <div class="hero-info">
+            <span data-lk="whatsapp_status">Pré-atendimento seguro (configure seu WhatsApp no LandingKit)</span>
+            <span>Registro ativo no Conselho Regional de Psicologia</span>
+          </div>
+        </div>
+
+        <aside class="session-card">
+          <h2>Como é o primeiro contato</h2>
+          <p class="subtitle">Sem formulários longos — você escolhe o formato e o melhor horário.</p>
+          <ul class="session-points">
+            <li>
+              <strong>Sessões de 50 minutos</strong>
+              <span>Periodicidade semanal ou quinzenal definida em conjunto após a escuta inicial.</span>
+            </li>
+            <li>
+              <strong>Presencial ou Videochamada Segura</strong>
+              <span>Consultório reservado ou atendimento online de onde você estiver mais confortável.</span>
+            </li>
+            <li>
+              <strong>Sigilo pelo Código de Ética (CFP)</strong>
+              <span>Privacidade integral das informações compartilhadas antes e durante o processo.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frentes de Atendimento Psicológico</h2>
+          <p>Escolha o tema mais próximo do que você busca no momento para facilitar o agendamento.</p>
+        </div>
+        <div class="services-grid">
+          <!-- LK:SERVICES_START -->
+          <article class="service-card">
+            <span class="service-num">01</span>
+            <h3>Psicoterapia Individual Adulto</h3>
+            <p>Acompanhamento contínuo para lidar com conflitos emocionais, decisões de vida e bem-estar diário.</p>
+            <button type="button" class="service-pick" data-service="Psicoterapia Individual Adulto">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">02</span>
+            <h3>Manejo de Ansiedade e Estresse</h3>
+            <p>Estratégias práticas para sobrecarga mental, preocupações recorrentes, sono e esgotamento.</p>
+            <button type="button" class="service-pick" data-service="Manejo de Ansiedade e Estresse">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">03</span>
+            <h3>Terapia Online por Vídeo</h3>
+            <p>Sessões em sala virtual privada, com a mesma qualidade clínica do consultório presencial.</p>
+            <button type="button" class="service-pick" data-service="Terapia Online por Vídeo">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">04</span>
+            <h3>Orientação Profissional &amp; Carreira</h3>
+            <p>Clareza em momentos de transição profissional, burnout, posicionamento e limites no trabalho.</p>
+            <button type="button" class="service-pick" data-service="Orientação Profissional &amp; Carreira">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">05</span>
+            <h3>Atendimento para Adolescentes</h3>
+            <p>Escuta acolhedora para desafios escolares, autoestima, socialização e diálogo com a família.</p>
+            <button type="button" class="service-pick" data-service="Atendimento para Adolescentes">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">06</span>
+            <h3>Autoconhecimento &amp; Transições</h3>
+            <p>Suporte estruturado em lutos, mudanças de cidade, separações e recomeços pessoais.</p>
+            <button type="button" class="service-pick" data-service="Autoconhecimento &amp; Transições">Selecionar no pré-atendimento →</button>
+          </article>
+          <!-- LK:SERVICES_END -->
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciais" class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cuidado Ético e Humano</h2>
+          <p>No <span data-lk="business_name">Espaço Mente Serena</span>, cada detalhe favorece uma escuta presente e respeitosa.</p>
+        </div>
+        <div class="diff-grid">
+          <div class="diff-box">
+            <h3>Sigilo Garantido</h3>
+            <p>Atuação integralmente alinhada às normas éticas e sigilo do Conselho Federal de Psicologia.</p>
+          </div>
+          <div class="diff-box">
+            <h3>Prática Baseada em Evidências</h3>
+            <p>Intervenções estruturadas com objetivos claros construídos junto com você.</p>
+          </div>
+          <div class="diff-box">
+            <h3>Horários Organizados</h3>
+            <p>Pontualidade e intervalo adequado entre sessões para garantir privacidade na recepção.</p>
+          </div>
+          <div class="diff-box">
+            <h3>Recibo para Reembolso</h3>
+            <p>Emissão de recibo regular para solicitação de reembolso junto a planos de saúde que oferecem cobertura.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simulador de Primeiro Contato</h2>
+          <p>Prepare uma mensagem objetiva com seu formato preferido de atendimento — sem expor detalhes íntimos antes da sessão.</p>
+        </div>
+        <div class="sim-layout">
+          <form id="lk-sim-form" class="sim-panel">
+            <div class="form-grid">
+              <div class="field">
+                <label for="lk-client-name">Como gostaria de ser chamado(a) (opcional)</label>
+                <input id="lk-client-name" type="text" maxlength="80" placeholder="Seu primeiro nome">
+              </div>
+              <div class="field">
+                <label for="lk-service-select">Frente de interesse</label>
+                <select id="lk-service-select" name="service">
+                  <!-- LK:SERVICE_OPTIONS_START -->
+                  <option value="Psicoterapia Individual Adulto">Psicoterapia Individual Adulto</option>
+                  <option value="Manejo de Ansiedade e Estresse">Manejo de Ansiedade e Estresse</option>
+                  <option value="Terapia Online por Vídeo">Terapia Online por Vídeo</option>
+                  <option value="Orientação Profissional &amp; Carreira">Orientação Profissional &amp; Carreira</option>
+                  <option value="Atendimento para Adolescentes">Atendimento para Adolescentes</option>
+                  <option value="Autoconhecimento &amp; Transições">Autoconhecimento &amp; Transições</option>
+                  <!-- LK:SERVICE_OPTIONS_END -->
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-extra-select">Formato preferido</label>
+                <select id="lk-extra-select">
+                  <option value="Online por videochamada">Online por videochamada</option>
+                  <option value="Presencial no consultório">Presencial no consultório</option>
+                  <option value="Gostaria de avaliar qual funciona melhor">Gostaria de avaliar qual funciona melhor</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-shift-select">Faixa de horário</label>
+                <select id="lk-shift-select">
+                  <option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option>
+                  <option value="Tarde (13h às 17h)">Tarde (13h às 17h)</option>
+                  <option value="Início da noite (18h às 20h)">Início da noite (18h às 20h)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-notes">Recado breve (opcional)</label>
+                <input id="lk-notes" type="text" maxlength="160" placeholder="Ex.: disponibilidade às terças ou quintas">
+              </div>
+              <button class="btn btn-primary" type="submit">Preparar Mensagem</button>
+            </div>
+          </form>
+
+          <div class="sim-panel preview-box">
+            <label for="lk-msg-preview"><strong>Prévia da mensagem</strong></label>
+            <textarea id="lk-msg-preview" readonly aria-label="Prévia da mensagem de agendamento"></textarea>
+            <div class="sim-actions">
+              <button id="lk-copy-btn" class="btn btn-primary" type="button">Copiar Mensagem</button>
+              <a id="lk-wa-link" class="btn btn-outline" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Compartilhar texto (sem número)</a>
+            </div>
+            <p id="lk-copy-feedback" class="feedback-note" role="status" aria-live="polite"></p>
+            <p id="lk-wa-mode-note" class="mode-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>Dúvidas Frequentes</h2>
+          <p>Informações práticas sobre sessões presenciais e online.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>A terapia online tem a mesma eficácia da presencial?</summary>
+            <p>Sim. Estudos clínicos mostram equivalência na aliança terapêutica e nos resultados, desde que você esteja em local privado e com conexão estável.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Preciso explicar tudo na mensagem inicial?</summary>
+            <p>Não. Basta informar sua preferência de horário e modalidade; conversaremos com calma durante a primeira sessão em ambiente sigiloso.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Atende convênios ou emite recibo para reembolso?</summary>
+            <p>O atendimento é particular com emissão de recibo regular para você solicitar reembolso caso seu plano possua essa opção.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-lk="business_name">Espaço Mente Serena</strong> · <span data-lk="location">Bairro Tranquilo · Sua Cidade - UF</span>
+        <div>Em caso de crise aguda ou risco imediato, procure pronto-atendimento ou ligue para o CVV (188).</div>
+      </div>
+      <div class="footer-links">
+        <a href="#servicos">Atendimentos</a>
+        <a href="#simulador">Contato</a>
+        <a id="lk-lgpd-open" href="#lgpd">Privacidade &amp; LGPD</a>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="lk-lgpd-banner" class="lgpd-banner" aria-label="Aviso de Privacidade LGPD">
+    <span>Privacidade em primeiro lugar: zero rastreadores externos e apenas preferência local deste aviso no navegador (LGPD).</span>
+    <button id="lk-lgpd-accept" type="button">Entendi</button>
+  </aside>
+
+  <script id="lk-config" type="application/json">
+{
+  "templateId": "03_psicologia",
+  "nicheLabel": "Psicologia Clínica",
+  "businessName": "Espaço Mente Serena",
+  "location": "Bairro Tranquilo · Sua Cidade - UF",
+  "whatsapp": "",
+  "extraFieldLabel": "Formato preferido",
+  "services": [
+    "Psicoterapia Individual Adulto",
+    "Manejo de Ansiedade e Estresse",
+    "Terapia Online por Vídeo",
+    "Orientação Profissional & Carreira",
+    "Atendimento para Adolescentes",
+    "Autoconhecimento & Transições"
+  ]
+}
+  </script>
+  <script id="lk-app">
+(() => {
+  'use strict';
+  const configEl = document.getElementById('lk-config');
+  if (!configEl) return;
+  let config = {};
+  try { config = JSON.parse(configEl.textContent || '{}'); } catch { return; }
+
+  const menuBtn = document.getElementById('lk-menu-btn');
+  const navLinks = document.getElementById('lk-nav-links');
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('is-open', !expanded);
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('is-open');
+      });
+    });
+  }
+
+  const faqItems = document.querySelectorAll('#faq details.faq-item');
+  faqItems.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) faqItems.forEach((other) => { if (other !== item && other.open) other.open = false; });
+    });
+  });
+
+  const simForm = document.getElementById('lk-sim-form');
+  const nameInput = document.getElementById('lk-client-name');
+  const serviceSelect = document.getElementById('lk-service-select');
+  const extraSelect = document.getElementById('lk-extra-select');
+  const shiftSelect = document.getElementById('lk-shift-select');
+  const notesInput = document.getElementById('lk-notes');
+  const msgPreview = document.getElementById('lk-msg-preview');
+  const copyBtn = document.getElementById('lk-copy-btn');
+  const copyFeedback = document.getElementById('lk-copy-feedback');
+  const waLink = document.getElementById('lk-wa-link');
+  const waModeNote = document.getElementById('lk-wa-mode-note');
+
+  function cleanDigits(raw) { return String(raw || '').replace(/\D+/g, ''); }
+
+  function buildMessage() {
+    const business = config.businessName || 'Consultório';
+    const location = config.location || '';
+    const clientName = nameInput && nameInput.value ? nameInput.value.trim() : '';
+    const service = serviceSelect && serviceSelect.value ? serviceSelect.value : 'Psicoterapia';
+    const extraLabel = config.extraFieldLabel || 'Formato';
+    const extraVal = extraSelect && extraSelect.value ? extraSelect.value : '';
+    const shift = shiftSelect && shiftSelect.value ? shiftSelect.value : 'A combinar';
+    const notes = notesInput && notesInput.value ? notesInput.value.trim() : '';
+
+    const lines = [
+      'Olá, ' + business + '.',
+      clientName ? 'Meu nome é ' + clientName + '.' : 'Gostaria de consultar horários disponíveis para psicoterapia.',
+      '• Interesse: ' + service
+    ];
+    if (extraVal) lines.push('• ' + extraLabel + ': ' + extraVal);
+    lines.push('• Melhor faixa de horário: ' + shift);
+    if (location) lines.push('• Região: ' + location);
+    if (notes) lines.push('• Observação: ' + notes);
+    lines.push('Aguardo retorno com disponibilidade e informações da primeira sessão.');
+    return lines.join('\n');
+  }
+
+  function syncSimulator() {
+    if (!msgPreview) return;
+    const message = buildMessage();
+    msgPreview.value = message;
+    const digits = cleanDigits(config.whatsapp);
+    if (waLink) {
+      const encoded = encodeURIComponent(message);
+      if (digits.length >= 10 && digits.length <= 15) {
+        waLink.setAttribute('href', 'https://wa.me/' + digits + '?text=' + encoded);
+        waLink.textContent = 'Enviar direto no WhatsApp';
+        if (waModeNote) waModeNote.textContent = 'Atalho direto configurado para o WhatsApp do consultório.';
+      } else {
+        waLink.setAttribute('href', 'https://wa.me/?text=' + encoded);
+        waLink.textContent = 'Compartilhar texto (sem número)';
+        if (waModeNote) waModeNote.textContent = 'Modo demonstração seguro: nenhum número real exposto. Copie a mensagem ou personalize com seu WhatsApp em 1 clique.';
+      }
+    }
+  }
+
+  document.querySelectorAll('.service-pick[data-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.getAttribute('data-service') || '';
+      if (serviceSelect && chosen) {
+        for (let i = 0; i < serviceSelect.options.length; i += 1) {
+          if (serviceSelect.options[i].value === chosen) { serviceSelect.selectedIndex = i; break; }
+        }
+      }
+      syncSimulator();
+      const target = document.getElementById('simulador');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (nameInput) nameInput.focus({ preventScroll: true });
+    });
+  });
+
+  if (simForm) {
+    simForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      syncSimulator();
+      if (copyFeedback) copyFeedback.textContent = 'Mensagem atualizada! Clique em "Copiar Mensagem".';
+    });
+    [nameInput, serviceSelect, extraSelect, shiftSelect, notesInput].forEach((el) => {
+      if (el) { el.addEventListener('input', syncSimulator); el.addEventListener('change', syncSimulator); }
+    });
+  }
+
+  let copyTimer = null;
+  function showCopied(msg) {
+    if (!copyFeedback) return;
+    copyFeedback.textContent = msg;
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyFeedback.textContent = ''; }, 4000);
+  }
+
+  if (copyBtn && msgPreview) {
+    copyBtn.addEventListener('click', async () => {
+      const text = msgPreview.value || buildMessage();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showCopied('Mensagem copiada para a área de transferência.');
+          return;
+        }
+      } catch {}
+      try {
+        msgPreview.focus();
+        msgPreview.select();
+        const ok = document.execCommand('copy');
+        showCopied(ok ? 'Mensagem copiada!' : 'Selecione e copie o texto acima (Ctrl+C).');
+      } catch {
+        showCopied('Selecione e copie o texto acima (Ctrl+C).');
+      }
+    });
+  }
+
+  syncSimulator();
+
+  const lgpdBanner = document.getElementById('lk-lgpd-banner');
+  const lgpdAccept = document.getElementById('lk-lgpd-accept');
+  const lgpdReopen = document.getElementById('lk-lgpd-open');
+  const storageKey = 'lk_lgpd_ok_' + (config.templateId || 'site');
+
+  function readConsent() { try { return window.localStorage.getItem(storageKey) === '1'; } catch { return false; } }
+  function saveConsent(val) {
+    try {
+      if (val) window.localStorage.setItem(storageKey, '1');
+      else window.localStorage.removeItem(storageKey);
+    } catch {}
+  }
+
+  if (lgpdBanner) {
+    lgpdBanner.hidden = readConsent();
+    if (lgpdAccept) lgpdAccept.addEventListener('click', () => { saveConsent(true); lgpdBanner.hidden = true; });
+    if (lgpdReopen) lgpdReopen.addEventListener('click', (ev) => { ev.preventDefault(); saveConsent(false); lgpdBanner.hidden = false; });
+  }
+})();
+  </script>
+</body>
+</html>

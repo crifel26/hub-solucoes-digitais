@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Monitor leve de Uptime HTTP, latência e expiração SSL com histórico SQLite e alertas Discord/Telegram para agências e freelancers venderem manutenção recorrente.">
+  <title>SentinelSite • Monitor de Uptime &amp; SSL Recorrente para Agências</title>
+  <style>
+    :root { --bg:#070b14; --card:#11192b; --border:rgba(148,163,184,.2); --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --hi:#34d399; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .container { max-width:1080px; margin:0 auto; padding:36px 20px; }
+    .pill { display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.4); color:#6ee7b7; font-size:.78rem; font-weight:800; margin-bottom:14px; }
+    h1 { font-size:clamp(1.85rem,4vw,2.8rem); line-height:1.15; margin-bottom:12px; max-width:780px; }
+    .sub { color:var(--muted); max-width:650px; margin-bottom:24px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; display:grid; gap:12px; }
+    .kpi { font-size:1.5rem; font-weight:900; color:var(--hi); }
+    .price { font-size:1.85rem; font-weight:900; color:var(--hi); }
+    input { width:100%; padding:10px; border-radius:8px; background:#080d18; border:1px solid var(--border); color:var(--text); }
+    @media (max-width:720px) { .grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="pill">UPTIME HTTP • VENCIMENTO SSL • WEBHOOK DISCORD/TELEGRAM</span>
+    <h1>Transforme clientes antigos de sites em receita recorrente de manutenção e monitoramento</h1>
+    <p class="sub">Monitore status HTTP, palavra-chave anti-hack, latência e expiração de certificado SSL em dezenas de domínios sem pagar SaaS caro em dólar.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Calculadora de Receita Recorrente (MRR)</h2>
+        <label>Clientes em plano de manutenção <input id="in-sites" type="number" min="1" max="200" value="12"></label>
+        <label>Mensalidade por cliente (R$) <input id="in-fee" type="number" min="20" max="500" value="69"></label>
+        <div><span>Receita recorrente mensal (MRR):</span> <div class="kpi" id="out-mrr">R$ 828/mês</div></div>
+        <div><span>Receita acumulada em 12 meses:</span> <div class="kpi" id="out-arr">R$ 9.936/ano</div></div>
+      </div>
+      <div class="card">
+        <h2>Modelos de Oferta</h2>
+        <div><strong>Licença Self-Hosted Agência</strong><div class="price">R$ 127</div><p style="color:var(--muted)">Pagamento único • Código Python + SQLite + Painel HTML + Webhooks sem limite de domínios.</p></div>
+        <div><strong>Serviço Gerenciado por Site</strong><div class="price">R$ 49/mês</div><p style="color:var(--muted)">Monitoramento 24h + alerta imediato antes de o cliente perder vendas.</p></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const s = document.getElementById('in-sites');
+      const f = document.getElementById('in-fee');
+      const om = document.getElementById('out-mrr');
+      const oa = document.getElementById('out-arr');
+      function update() {
+        const mrr = Math.max(0, (Number(s.value) || 0) * (Number(f.value) || 0));
+        om.textContent = 'R$ ' + Math.round(mrr).toLocaleString('pt-BR') + '/mês';
+        oa.textContent = 'R$ ' + Math.round(mrr * 12).toLocaleString('pt-BR') + '/ano';
+      }
+      s.addEventListener('input', update);
+      f.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

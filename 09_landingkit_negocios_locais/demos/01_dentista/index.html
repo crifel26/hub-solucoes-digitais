@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="lk-doc-title">OdontoPrime Modelo — Odontologia Integrada em Região Central · Sua Cidade - UF</title>
+  <meta id="lk-meta-desc" name="description" content="OdontoPrime Modelo: odontologia preventiva, estética e reabilitação oral em Região Central · Sua Cidade - UF. Pré-atendimento organizado pelo WhatsApp.">
+  <script id="lk-jsonld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "additionalType": "https://schema.org/Dentist",
+  "name": "OdontoPrime Modelo",
+  "description": "Odontologia preventiva, estética e reabilitação oral com planejamento digital e atendimento humanizado.",
+  "areaServed": "Região Central · Sua Cidade - UF",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Região Central · Sua Cidade - UF",
+    "addressCountry": "BR"
+  },
+  "openingHours": "Mo-Fr 08:00-19:00, Sa 08:00-13:00",
+  "priceRange": "$$",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Serviços Odontológicos",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Avaliação Preventiva & Profilaxia"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Clareamento Dental Supervisionado"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Implantes & Reabilitação Oral"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ortodontia Discreta"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Lentes e Restaurações Estéticas"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Atendimento de Urgência"}}
+    ]
+  }
+}
+  </script>
+  <style>
+    /* LK:THEME_START */
+    :root {
+      --accent: #0F766E;
+      --accent-hover: #0B5953;
+      --accent-soft: #E6F6F4;
+      --accent-contrast: #FFFFFF;
+      --accent-rgb: 15, 118, 110;
+    }
+    /* LK:THEME_END */
+
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Topbar & Header */
+    .topbar {
+      background: var(--ink);
+      color: #E2E8F0;
+      font-size: 0.84rem;
+      padding: 0.45rem 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 70px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(var(--accent-rgb), 0.11), transparent 45%),
+        linear-gradient(180deg, #FFFFFF 0%, var(--bg) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.75rem;
+      max-width: 56ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 1.2rem;
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .trust-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+    .hero-card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero-card-head h2 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+    .hero-card-head p {
+      margin: 0.15rem 0 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .step-list li {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 0.75rem;
+      align-items: start;
+      background: var(--surface-alt);
+      padding: 0.8rem 0.95rem;
+      border-radius: 12px;
+    }
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+    .step-list strong { display: block; font-size: 0.94rem; }
+    .step-list span { font-size: 0.85rem; color: var(--ink-muted); }
+
+    /* Sections */
+    .section { padding: 4rem 0; }
+    .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 2.25rem;
+    }
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+      margin: 0 0 0.55rem;
+      line-height: 1.2;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    /* Services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.45);
+      box-shadow: var(--shadow);
+    }
+    .service-num {
+      display: inline-flex;
+      width: fit-content;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .service-card h3 { margin: 0; font-size: 1.08rem; }
+    .service-card p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); flex: 1; }
+    .service-pick {
+      margin-top: 0.4rem;
+      background: transparent;
+      border: none;
+      padding: 0.35rem 0;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .service-pick:hover { text-decoration: underline; }
+
+    /* Differentials */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .diff-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.3rem;
+    }
+    .diff-card h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .diff-card p { margin: 0; font-size: 0.89rem; color: var(--ink-muted); }
+
+    /* Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .sim-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+    .form-grid {
+      display: grid;
+      gap: 0.95rem;
+    }
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.94rem;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid rgba(var(--accent-rgb), 0.3);
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .preview-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      height: 100%;
+    }
+    .preview-box textarea {
+      flex: 1;
+      min-height: 220px;
+      width: 100%;
+      padding: 0.95rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .sim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .feedback-note {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 1.25rem;
+      margin: 0;
+    }
+    .mode-note {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      margin: 0;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 0.8rem;
+      max-width: 820px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.2rem;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin: 0.75rem 0 0;
+      color: var(--ink-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: #CBD5E1;
+      padding: 2.5rem 0;
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .footer-inner strong { color: #FFFFFF; }
+    .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-links a { color: #CBD5E1; text-decoration: none; }
+    .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+
+    /* LGPD subtle banner */
+    .lgpd-banner {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 60;
+      max-width: 420px;
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      font-size: 0.83rem;
+    }
+    .lgpd-banner[hidden] { display: none; }
+    .lgpd-banner button {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .sim-layout { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 70px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 4%;
+        gap: 0.9rem;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-cta-desktop { display: none; }
+      .services-grid, .diff-grid { grid-template-columns: 1fr; }
+      .lgpd-banner { left: 1rem; right: 1rem; flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Atendimento em: <strong data-lk="location">Região Central · Sua Cidade - UF</strong></span>
+      <span data-lk="whatsapp_status">Pré-atendimento seguro (configure seu WhatsApp no LandingKit)</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#topo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 3c-2.2 0-4 1.8-4 4.3 0 3.2 1.8 5.2 2.4 8.7.4 2.4 1.1 5 2.4 5 1.1 0 1.4-2.1 2.2-4.1.4-1 1.1-1.4 2-1.4s1.6.4 2 1.4c.8 2 1.1 4.1 2.2 4.1 1.3 0 2-2.6 2.4-5 .6-3.5 2.4-5.5 2.4-8.7C21 4.8 19.2 3 17 3c-1.8 0-3 1.1-5 1.1S8.8 3 7 3Z"/>
+          </svg>
+        </span>
+        <span data-lk="business_name">OdontoPrime Modelo</span>
+      </a>
+
+      <button id="lk-menu-btn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="lk-nav-links">Menu</button>
+
+      <ul id="lk-nav-links" class="nav-links">
+        <li><a href="#servicos">Tratamentos</a></li>
+        <li><a href="#diferenciais">Estrutura</a></li>
+        <li><a href="#simulador">Pré-atendimento</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+      </ul>
+
+      <a class="btn btn-primary nav-cta-desktop" href="#simulador">Agendar Avaliação</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Odontologia Clínica &amp; Estética</span>
+          <h1>Cuidado odontológico claro, sem pressa e com planejamento completo em <span data-lk="location">Região Central · Sua Cidade - UF</span>.</h1>
+          <p class="hero-lead">
+            Na <span data-lk="business_name">OdontoPrime Modelo</span>, você entende cada etapa antes de iniciar qualquer procedimento — da prevenção de rotina à reabilitação funcional e estética.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#simulador">Iniciar Pré-Atendimento</a>
+            <a class="btn btn-outline" href="#servicos">Conhecer Tratamentos</a>
+          </div>
+          <div class="trust-strip">
+            <span class="trust-item"><span class="trust-dot"></span> Esterilização rigorosa em autoclave</span>
+            <span class="trust-item"><span class="trust-dot"></span> Orçamento explicado por etapas</span>
+            <span class="trust-item"><span class="trust-dot"></span> Registro profissional regularizado</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Fluxo da primeira consulta">
+          <div class="hero-card-head">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <div>
+              <h2>Sua 1ª consulta em 3 passos</h2>
+              <p>Atendimento organizado e sem surpresas</p>
+            </div>
+          </div>
+          <ol class="step-list">
+            <li>
+              <span class="step-badge">1</span>
+              <div>
+                <strong>Triagem prévia online</strong>
+                <span>Você escolhe o tratamento e o melhor turno pelo simulador abaixo.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-badge">2</span>
+              <div>
+                <strong>Avaliação clínica detalhada</strong>
+                <span>Anamnese completa, exame físico e solicitação de imagem quando necessário.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-badge">3</span>
+              <div>
+                <strong>Plano de tratamento transparente</strong>
+                <span>Opções técnicas claras, cronograma e condições de pagamento antes de iniciar.</span>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Principais Especialidades e Tratamentos</h2>
+          <p>Clique em qualquer tratamento para carregar automaticamente no simulador de pré-atendimento.</p>
+        </div>
+        <div class="services-grid">
+          <!-- LK:SERVICES_START -->
+          <article class="service-card">
+            <span class="service-num">01</span>
+            <h3>Avaliação Preventiva &amp; Profilaxia</h3>
+            <p>Check-up completo, remoção de tártaro por ultrassom, polimento e orientação personalizada de higiene.</p>
+            <button type="button" class="service-pick" data-service="Avaliação Preventiva &amp; Profilaxia">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">02</span>
+            <h3>Clareamento Dental Supervisionado</h3>
+            <p>Protocolos em consultório ou moldeira supervisionada com controle de sensibilidade dental.</p>
+            <button type="button" class="service-pick" data-service="Clareamento Dental Supervisionado">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">03</span>
+            <h3>Implantes &amp; Reabilitação Oral</h3>
+            <p>Reposição unitária ou múltipla com planejamento digital para devolver conforto ao mastigar.</p>
+            <button type="button" class="service-pick" data-service="Implantes &amp; Reabilitação Oral">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">04</span>
+            <h3>Ortodontia Discreta</h3>
+            <p>Alinhadores estéticos e aparelhos modernos com acompanhamento mensal programado.</p>
+            <button type="button" class="service-pick" data-service="Ortodontia Discreta">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">05</span>
+            <h3>Lentes e Restaurações Estéticas</h3>
+            <p>Correções de forma, fraturas e harmonia do sorriso preservando ao máximo a estrutura natural.</p>
+            <button type="button" class="service-pick" data-service="Lentes e Restaurações Estéticas">Selecionar no pré-atendimento →</button>
+          </article>
+          <article class="service-card">
+            <span class="service-num">06</span>
+            <h3>Atendimento de Urgência</h3>
+            <p>Acolhimento ágil para dor aguda, dente quebrado, abscesso ou soltura de prótese/coroa.</p>
+            <button type="button" class="service-pick" data-service="Atendimento de Urgência">Selecionar no pré-atendimento →</button>
+          </article>
+          <!-- LK:SERVICES_END -->
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciais" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Por que pacientes escolhem a <span data-lk="business_name">OdontoPrime Modelo</span></h2>
+          <p>Infraestrutura acolhedora e comunicação direta em cada etapa clínica.</p>
+        </div>
+        <div class="diff-grid">
+          <div class="diff-card">
+            <h3>Biossegurança Total</h3>
+            <p>Instrumentais embalados individualmente, esterilização monitorada e protocolos sanitários atualizados.</p>
+          </div>
+          <div class="diff-card">
+            <h3>Zero Pressa na Consulta</h3>
+            <p>Tempo reservado exclusivamente para ouvir suas queixas, histórico e metas com tranquilidade.</p>
+          </div>
+          <div class="diff-card">
+            <h3>Linguagem Acessível</h3>
+            <p>Explicações visuais sem termos difíceis para você decidir cada procedimento com segurança.</p>
+          </div>
+          <div class="diff-card">
+            <h3>Horários Flexíveis</h3>
+            <p>Opções no início da manhã, horário estendido e encaixes para urgências odontológicas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simulador de Pré-Atendimento Odontológico</h2>
+          <p>Monte sua mensagem organizada para agilizar o retorno da recepção e escolher o melhor horário.</p>
+        </div>
+        <div class="sim-layout">
+          <form id="lk-sim-form" class="sim-panel">
+            <div class="form-grid">
+              <div class="field">
+                <label for="lk-client-name">Seu nome (opcional)</label>
+                <input id="lk-client-name" type="text" maxlength="80" placeholder="Como prefere ser chamado(a)">
+              </div>
+              <div class="field">
+                <label for="lk-service-select">Tratamento de interesse</label>
+                <select id="lk-service-select" name="service">
+                  <!-- LK:SERVICE_OPTIONS_START -->
+                  <option value="Avaliação Preventiva &amp; Profilaxia">Avaliação Preventiva &amp; Profilaxia</option>
+                  <option value="Clareamento Dental Supervisionado">Clareamento Dental Supervisionado</option>
+                  <option value="Implantes &amp; Reabilitação Oral">Implantes &amp; Reabilitação Oral</option>
+                  <option value="Ortodontia Discreta">Ortodontia Discreta</option>
+                  <option value="Lentes e Restaurações Estéticas">Lentes e Restaurações Estéticas</option>
+                  <option value="Atendimento de Urgência">Atendimento de Urgência</option>
+                  <!-- LK:SERVICE_OPTIONS_END -->
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-extra-select">Tipo de solicitação</label>
+                <select id="lk-extra-select">
+                  <option value="Primeira avaliação">Primeira avaliação</option>
+                  <option value="Retorno / acompanhamento">Retorno / acompanhamento</option>
+                  <option value="Dor ou urgência recente">Dor ou urgência recente</option>
+                  <option value="Segunda opinião técnica">Segunda opinião técnica</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-shift-select">Preferência de turno</label>
+                <select id="lk-shift-select">
+                  <option value="Manhã (08h às 12h)">Manhã (08h às 12h)</option>
+                  <option value="Tarde (13h às 18h)">Tarde (13h às 18h)</option>
+                  <option value="Fim de tarde / Sábado">Fim de tarde / Sábado</option>
+                  <option value="Primeiro horário disponível">Primeiro horário disponível</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lk-notes">Observações rápidas (opcional)</label>
+                <input id="lk-notes" type="text" maxlength="160" placeholder="Ex.: sensibilidade ao frio ou preferência de dia">
+              </div>
+              <button class="btn btn-primary" type="submit">Atualizar Mensagem</button>
+            </div>
+          </form>
+
+          <div class="sim-panel preview-box">
+            <label for="lk-msg-preview"><strong>Prévia da mensagem para WhatsApp</strong></label>
+            <textarea id="lk-msg-preview" readonly aria-label="Mensagem pronta para WhatsApp"></textarea>
+            <div class="sim-actions">
+              <button id="lk-copy-btn" class="btn btn-primary" type="button">Copiar Mensagem</button>
+              <a id="lk-wa-link" class="btn btn-outline" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Compartilhar texto (sem número)</a>
+            </div>
+            <p id="lk-copy-feedback" class="feedback-note" role="status" aria-live="polite"></p>
+            <p id="lk-wa-mode-note" class="mode-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Dúvidas Frequentes</h2>
+          <p>Informações objetivas sobre avaliação, prazos e atendimento.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Preciso levar exames na primeira consulta?</summary>
+            <p>Se você tiver radiografias recentes (últimos 6 meses), pode trazê-las. Caso contrário, avaliamos clinicamente e indicamos apenas os exames realmente necessários.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quanto tempo dura a avaliação inicial?</summary>
+            <p>Reservamos de 40 a 50 minutos para ouvir sua queixa, examinar com calma e apresentar o planejamento completo com valores claros.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vocês atendem urgências no mesmo dia?</summary>
+            <p>Sim, mantemos janelas diárias dedicadas a casos de dor aguda, fraturas ou desconforto repentino mediante contato prévio.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quais formas de pagamento são aceitas?</summary>
+            <p>Aceitamos Pix, cartões de débito e crédito parcelado conforme o plano de tratamento definido em consulta.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-lk="business_name">OdontoPrime Modelo</strong> · <span data-lk="location">Região Central · Sua Cidade - UF</span>
+        <div>Página informativa sem coleta automática de dados pessoais em servidor.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#servicos">Tratamentos</a>
+        <a href="#simulador">Pré-atendimento</a>
+        <a id="lk-lgpd-open" href="#lgpd">Privacidade &amp; LGPD</a>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="lk-lgpd-banner" class="lgpd-banner" aria-label="Aviso de Privacidade LGPD">
+    <span>Este site usa apenas armazenamento local no navegador para lembrar sua preferência deste aviso (LGPD), sem rastreadores externos.</span>
+    <button id="lk-lgpd-accept" type="button">Entendi</button>
+  </aside>
+
+  <script id="lk-config" type="application/json">
+{
+  "templateId": "01_dentista",
+  "nicheLabel": "Odontologia",
+  "businessName": "OdontoPrime Modelo",
+  "location": "Região Central · Sua Cidade - UF",
+  "whatsapp": "",
+  "extraFieldLabel": "Tipo de solicitação",
+  "services": [
+    "Avaliação Preventiva & Profilaxia",
+    "Clareamento Dental Supervisionado",
+    "Implantes & Reabilitação Oral",
+    "Ortodontia Discreta",
+    "Lentes e Restaurações Estéticas",
+    "Atendimento de Urgência"
+  ]
+}
+  </script>
+  <script id="lk-app">
+(() => {
+  'use strict';
+  const configEl = document.getElementById('lk-config');
+  if (!configEl) return;
+  let config = {};
+  try {
+    config = JSON.parse(configEl.textContent || '{}');
+  } catch {
+    return;
+  }
+
+  const menuBtn = document.getElementById('lk-menu-btn');
+  const navLinks = document.getElementById('lk-nav-links');
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('is-open', !expanded);
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('is-open');
+      });
+    });
+  }
+
+  const faqItems = document.querySelectorAll('#faq details.faq-item');
+  faqItems.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        faqItems.forEach((other) => {
+          if (other !== item && other.open) other.open = false;
+        });
+      }
+    });
+  });
+
+  const simForm = document.getElementById('lk-sim-form');
+  const nameInput = document.getElementById('lk-client-name');
+  const serviceSelect = document.getElementById('lk-service-select');
+  const extraSelect = document.getElementById('lk-extra-select');
+  const shiftSelect = document.getElementById('lk-shift-select');
+  const notesInput = document.getElementById('lk-notes');
+  const msgPreview = document.getElementById('lk-msg-preview');
+  const copyBtn = document.getElementById('lk-copy-btn');
+  const copyFeedback = document.getElementById('lk-copy-feedback');
+  const waLink = document.getElementById('lk-wa-link');
+  const waModeNote = document.getElementById('lk-wa-mode-note');
+
+  function cleanDigits(raw) {
+    return String(raw || '').replace(/\D+/g, '');
+  }
+
+  function buildMessage() {
+    const business = config.businessName || 'Equipe de Atendimento';
+    const location = config.location || '';
+    const clientName = nameInput && nameInput.value ? nameInput.value.trim() : '';
+    const service = serviceSelect && serviceSelect.value ? serviceSelect.value : 'Informações gerais';
+    const extraLabel = config.extraFieldLabel || 'Contexto';
+    const extraVal = extraSelect && extraSelect.value ? extraSelect.value : '';
+    const shift = shiftSelect && shiftSelect.value ? shiftSelect.value : 'A combinar';
+    const notes = notesInput && notesInput.value ? notesInput.value.trim() : '';
+
+    const lines = [
+      'Olá, equipe ' + business + '!',
+      clientName ? 'Meu nome é ' + clientName + '.' : 'Gostaria de realizar um pré-atendimento.',
+      '• Serviço de interesse: ' + service
+    ];
+    if (extraVal) lines.push('• ' + extraLabel + ': ' + extraVal);
+    lines.push('• Preferência de horário: ' + shift);
+    if (location) lines.push('• Região: ' + location);
+    if (notes) lines.push('• Detalhes: ' + notes);
+    lines.push('Aguardo retorno com disponibilidade e orientações.');
+    return lines.join('\n');
+  }
+
+  function syncSimulator() {
+    if (!msgPreview) return;
+    const message = buildMessage();
+    msgPreview.value = message;
+    const digits = cleanDigits(config.whatsapp);
+    if (waLink) {
+      const encoded = encodeURIComponent(message);
+      if (digits.length >= 10 && digits.length <= 15) {
+        waLink.setAttribute('href', 'https://wa.me/' + digits + '?text=' + encoded);
+        waLink.textContent = 'Enviar direto no WhatsApp';
+        if (waModeNote) waModeNote.textContent = 'Atalho direto configurado para o WhatsApp da empresa.';
+      } else {
+        waLink.setAttribute('href', 'https://wa.me/?text=' + encoded);
+        waLink.textContent = 'Compartilhar texto (sem número)';
+        if (waModeNote) waModeNote.textContent = 'Modo demonstração seguro: nenhum número real exposto. Copie a mensagem ou personalize com seu WhatsApp em 1 clique.';
+      }
+    }
+  }
+
+  document.querySelectorAll('.service-pick[data-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.getAttribute('data-service') || '';
+      if (serviceSelect && chosen) {
+        for (let i = 0; i < serviceSelect.options.length; i += 1) {
+          if (serviceSelect.options[i].value === chosen) {
+            serviceSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      syncSimulator();
+      const target = document.getElementById('simulador');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (nameInput) nameInput.focus({ preventScroll: true });
+    });
+  });
+
+  if (simForm) {
+    simForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      syncSimulator();
+      if (copyFeedback) copyFeedback.textContent = 'Mensagem atualizada! Clique em "Copiar Mensagem".';
+    });
+    [nameInput, serviceSelect, extraSelect, shiftSelect, notesInput].forEach((el) => {
+      if (el) {
+        el.addEventListener('input', syncSimulator);
+        el.addEventListener('change', syncSimulator);
+      }
+    });
+  }
+
+  let copyTimer = null;
+  function showCopied(msg) {
+    if (!copyFeedback) return;
+    copyFeedback.textContent = msg;
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyFeedback.textContent = ''; }, 4000);
+  }
+
+  if (copyBtn && msgPreview) {
+    copyBtn.addEventListener('click', async () => {
+      const text = msgPreview.value || buildMessage();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showCopied('Mensagem copiada para a área de transferência.');
+          return;
+        }
+      } catch {}
+      try {
+        msgPreview.focus();
+        msgPreview.select();
+        const ok = document.execCommand('copy');
+        showCopied(ok ? 'Mensagem copiada!' : 'Selecione e copie o texto acima (Ctrl+C).');
+      } catch {
+        showCopied('Selecione e copie o texto acima (Ctrl+C).');
+      }
+    });
+  }
+
+  syncSimulator();
+
+  const lgpdBanner = document.getElementById('lk-lgpd-banner');
+  const lgpdAccept = document.getElementById('lk-lgpd-accept');
+  const lgpdReopen = document.getElementById('lk-lgpd-open');
+  const storageKey = 'lk_lgpd_ok_' + (config.templateId || 'site');
+
+  function readConsent() {
+    try { return window.localStorage.getItem(storageKey) === '1'; } catch { return false; }
+  }
+  function saveConsent(val) {
+    try {
+      if (val) window.localStorage.setItem(storageKey, '1');
+      else window.localStorage.removeItem(storageKey);
+    } catch {}
+  }
+
+  if (lgpdBanner) {
+    lgpdBanner.hidden = readConsent();
+    if (lgpdAccept) {
+      lgpdAccept.addEventListener('click', () => {
+        saveConsent(true);
+        lgpdBanner.hidden = true;
+      });
+    }
+    if (lgpdReopen) {
+      lgpdReopen.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        saveConsent(false);
+        lgpdBanner.hidden = false;
+      });
+    }
+  }
+})();
+  </script>
+</body>
+</html>

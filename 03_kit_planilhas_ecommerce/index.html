@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit Planilhas Nativas E-commerce &amp; Fiscal BR | Shopee, Mercado Livre e Amazon</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111827;
+      --surface: #1e293b;
+      --surface-light: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --border-dark: #334155;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #f1f5f9;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #2563eb;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --radius: 14px;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      color: var(--text);
+      background: var(--surface-light);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Hero */
+    header {
+      background: linear-gradient(135deg, #0b1120 0%, #172554 65%, #064e3b 100%);
+      color: var(--text-light);
+      padding-bottom: 64px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #052e16;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .hero {
+      padding-top: 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #052e16;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #f8fafc;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: #e2e8f0;
+    }
+
+    .check-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .check-mark {
+      color: #34d399;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 40px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Simulator */
+    .sim-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+    }
+
+    .sim-inputs {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .sim-inputs h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sim-results {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .kpi-box .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-box .kpi-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .kpi-box .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mei-alert {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .mei-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: #86efac;
+    }
+
+    .mei-warn {
+      background: var(--warn-bg);
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .mei-danger {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    .channel-table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th,
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    th:first-child {
+      border-top-left-radius: 8px;
+    }
+
+    th:last-child {
+      border-top-right-radius: 8px;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .st-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .st-warn {
+      background: var(--warn-bg);
+      color: #92400e;
+    }
+
+    .st-bad {
+      background: var(--danger-bg);
+      color: #991b1b;
+    }
+
+    .bars-box {
+      display: grid;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 128px 1fr 90px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .bar-track {
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .feature-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: #dbeafe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .feature-card ul {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #334155;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Pricing */
+    .pricing-section {
+      background: var(--bg);
+      color: var(--text-light);
+    }
+
+    .pricing-section .section-header p {
+      color: #94a3b8;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    }
+
+    .price-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .price-value {
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin: 12px 0 4px;
+      color: #ffffff;
+    }
+
+    .price-note {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .price-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 26px;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+    }
+
+    .price-card li::before {
+      content: "✓ ";
+      color: #34d399;
+      font-weight: 900;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      background: #020617;
+      color: #94a3b8;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .sim-wrapper,
+      .features-grid,
+      .pricing-grid,
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-badge">ZERO VBA</span>
+          <span>Kit Planilhas E-commerce &amp; Fiscal BR</span>
+        </div>
+        <nav>
+          <a href="#simulador">Simulador ao Vivo</a>
+          <a href="#conteudo">O que vem no Pack</a>
+          <a href="#oferta">Planos R$ 47 / R$ 67</a>
+          <a href="#faq">Dúvidas</a>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <div>
+          <span class="pill">100% Fórmulas Nativas Excel • Zero Macros VBA • Pronto em PT-BR</span>
+          <h1>Pare de vender no prejuízo na Shopee, Mercado Livre e Amazon.</h1>
+          <p>
+            Descubra sua margem líquida real por SKU, calcule o Preço de Venda Ideal descontando comissões,
+            tarifa fixa, frete acima de R$ 79 e imposto, e monitore seu limite de R$ 81.000 do MEI vs Simples Nacional.
+          </p>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="#oferta">Quero o Pack por R$ 47</a>
+            <a class="btn btn-outline" href="#simulador">Testar Simulador Grátis Abaixo</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h2>Por que vendedores escolhem planilhas nativas sem VBA?</h2>
+          <ul class="check-list">
+            <li><span class="check-mark">✓</span><span><strong>Zero bloqueios de segurança:</strong> arquivos .xlsx limpos, sem macros suspeitas que o Windows ou Excel bloqueiam.</span></li>
+            <li><span class="check-mark">✓</span><span><strong>Cálculo real dos 4 canais:</strong> Shopee (Frete Grátis + R$ 4), ML Clássico, ML Premium (regra R$ 79) e Amazon BR.</span></li>
+            <li><span class="check-mark">✓</span><span><strong>Semáforo MEI vs Simples:</strong> alertas condicionais ao bater 80% do teto anual e comparativo Anexo I, III e V (Fator R).</span></li>
+            <li><span class="check-mark">✓</span><span><strong>Personalizador 1-Clique (Combo):</strong> gere planilhas já com o nome e taxas padrão da sua loja em segundos.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="simulador">
+      <div class="container">
+        <div class="section-header">
+          <h2>Simulador Interativo: Preço Ideal &amp; Margem Líquida</h2>
+          <p>
+            Teste agora com um produto da sua loja. Veja na hora quanto sobra livre em cada marketplace e qual deve ser o seu preço mínimo de venda.
+          </p>
+        </div>
+
+        <div class="sim-wrapper">
+          <div class="sim-inputs">
+            <h3>Dados do Produto e Regime</h3>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" id="preset-garrafa">Garrafa R$ 34,90</button>
+              <button type="button" class="preset-btn" id="preset-kit">Kit Cozinha R$ 28,50</button>
+              <button type="button" class="preset-btn" id="preset-mochila">Mochila R$ 64,00</button>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="inp-custo">Custo Produto (R$)</label>
+                <input id="inp-custo" type="number" min="0" step="0.10" value="34.90">
+              </div>
+              <div class="field">
+                <label for="inp-extras">Embalagem + Ads (R$)</label>
+                <input id="inp-extras" type="number" min="0" step="0.10" value="6.30">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="inp-preco">Preço Atual (R$)</label>
+                <input id="inp-preco" type="number" min="1" step="0.10" value="89.90">
+              </div>
+              <div class="field">
+                <label for="inp-qtd">Vendas / Mês (Un.)</label>
+                <input id="inp-qtd" type="number" min="1" step="1" value="85">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inp-regime">Regime Tributário</label>
+              <select id="inp-regime">
+                <option value="0">MEI (DAS Fixo - 0% s/ NF)</option>
+                <option value="4" selected>Simples Nacional Anexo I - Faixa 1 (4,0%)</option>
+                <option value="7.3">Simples Nacional Anexo I - Faixa 2 (7,3%)</option>
+                <option value="9.5">Simples Nacional Anexo I - Faixa 3 (9,5%)</option>
+                <option value="11.33">Lucro Presumido (11,33%)</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="inp-imposto">Imposto s/ Venda (%)</label>
+                <input id="inp-imposto" type="number" min="0" max="40" step="0.1" value="4.0">
+              </div>
+              <div class="field">
+                <label for="inp-margem">Margem Alvo (%)</label>
+                <input id="inp-margem" type="number" min="1" max="60" step="0.5" value="20.0">
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-results">
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label">Melhor Canal (Lucro Unit.)</div>
+                <div class="kpi-value" id="kpi-melhor-canal">-</div>
+                <div class="kpi-sub" id="kpi-melhor-lucro">-</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Lucro Mensal Estimado</div>
+                <div class="kpi-value" id="kpi-lucro-mensal">-</div>
+                <div class="kpi-sub" id="kpi-faturamento-mensal">-</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Margem Alvo Definida</div>
+                <div class="kpi-value" id="kpi-margem-alvo">-</div>
+                <div class="kpi-sub">Base para Preço de Venda Ideal</div>
+              </div>
+            </div>
+
+            <div class="mei-alert mei-ok" id="box-alerta-mei"></div>
+
+            <div class="channel-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Canal</th>
+                    <th>Taxas Canal</th>
+                    <th>Preço Ideal (Meta)</th>
+                    <th>Lucro Atual</th>
+                    <th>Margem Real</th>
+                    <th>Diagnóstico</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-canais"></tbody>
+              </table>
+            </div>
+
+            <div class="bars-box" id="bars-comparativo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conteudo" style="background: #ffffff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+      <div class="container">
+        <div class="section-header">
+          <h2>O que vem dentro do Pack Profissional</h2>
+          <p>Arquivos organizados, prontos para abrir no Excel, LibreOffice ou Google Sheets com 6 SKUs reais de referência.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-tag">PLANILHA 01</span>
+            <h3>Precificação Marketplaces PT-BR</h3>
+            <p>Simule centenas de produtos e compare seu lucro unitário e mensal lado a lado nos 4 principais canais.</p>
+            <ul>
+              <li>Aba <strong>1_Config_Taxas</strong> com listas suspensas de regime tributário e taxas editáveis</li>
+              <li>Aba <strong>2_Simulador_SKUs</strong> com Preço Ideal, Markup, Repasse Líquido e Diagnóstico</li>
+              <li>Aba <strong>3_Comparativo_Canais</strong> com 2 gráficos nativos em barras</li>
+              <li>Regra automática de tarifa fixa (&lt; R$ 79) vs frete grátis no Mercado Livre</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-tag">PLANILHA 02</span>
+            <h3>Simulador MEI vs Simples Nacional</h3>
+            <p>Não seja pego de surpresa pelo desenquadramento retroativo do MEI ou pela alíquota errada no Simples.</p>
+            <ul>
+              <li>Controle mensal por canal com alerta automático em 80% e 100% do teto (R$ 81 mil)</li>
+              <li>Tabelas progressivas completas LC 123/2006 (Anexos I, III e V) com parcela a deduzir</li>
+              <li>Cálculo de Fator R (Folha / RBT12 &ge; 28%) com semáforo condicional</li>
+              <li>Gráfico nativo comparando custo anual + contabilidade em 7 cenários</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <span class="feature-tag">BÔNUS NO COMBO R$ 67</span>
+            <h3>Personalizador Desktop 1-Clique</h3>
+            <p>Atende múltiplas lojas, marcas ou clientes de consultoria? Gere planilhas customizadas instantaneamente.</p>
+            <ul>
+              <li>Interface Windows simples para definir loja, regime e comissões padrão</li>
+              <li>Gera os 2 arquivos .xlsx já preenchidos e formatados em R$ #,##0.00</li>
+              <li>Inclui geradores Python (openpyxl) para automação avançada</li>
+              <li>Ideal para vendedores multi-CNPJ, contadores e mentores de e-commerce</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="oferta" class="pricing-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Escolha o plano ideal para sua operação</h2>
+          <p>Pagamento único, entrega imediata por e-mail/área de membros e garantia incondicional de 7 dias.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="price-badge" style="background: #334155; color: #f8fafc;">PACK ESSENCIAL</span>
+              <h3>Planilhas Precificação + MEI/Simples</h3>
+              <div class="price-value">R$ 47</div>
+              <div class="price-note">Pagamento único • Sem mensalidade • Uso vitalício</div>
+              <ul>
+                <li>Precificacao_Marketplaces_PTBR.xlsx (Shopee, ML, Amazon)</li>
+                <li>Simulador_MEI_Simples.xlsx (Teto R$ 81k + Anexos I, III e V)</li>
+                <li>6 SKUs populados + 10 linhas prontas com fórmulas protegidas</li>
+                <li>Gráficos nativos, listas suspensas e formatação condicional</li>
+                <li>Manual rápido de preenchimento e atualização de alíquotas</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="#checkout-essencial" id="btn-essencial">Garantir Pack Essencial — R$ 47</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="price-badge">COMBO COMPLETO • MAIS ESCOLHIDO</span>
+              <h3>Pack Planilhas + Personalizador 1-Clique</h3>
+              <div class="price-value">R$ 67</div>
+              <div class="price-note">Pagamento único • Economia com ferramentas de escala</div>
+              <ul>
+                <li>Tudo do Pack Essencial (as 2 planilhas Excel nativas)</li>
+                <li>App Desktop Personalizador 1-Clique para múltiplas lojas</li>
+                <li>Geradores Python abertos (openpyxl) para criar variações ilimitadas</li>
+                <li>Landing/Simulador offline para consultar preços sem abrir o Excel</li>
+                <li>Atualizações gratuitas de faixas e tarifas de marketplaces</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="#checkout-combo" id="btn-combo">Garantir Combo Completo — R$ 67</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2>Perguntas Frequentes</h2>
+          <p>Respostas diretas antes de garantir seu pack.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>As planilhas usam macros VBA que o Windows ou Excel bloqueiam?</summary>
+            <p>Não. Todo o cálculo usa exclusivamente fórmulas nativas padrão do Excel (IF, SUM, INDEX, MATCH, SUMPRODUCT, RANK) em arquivos .xlsx limpos. Funciona direto no Excel, LibreOffice Calc e Google Sheets.</p>
+          </details>
+          <details>
+            <summary>Posso alterar as comissões da Shopee, Mercado Livre e Amazon se a taxa da minha categoria mudar?</summary>
+            <p>Sim. Na aba 1_Config_Taxas todas as células amarelas são editáveis (comissão base, programa de frete grátis, tarifa fixa, limite de R$ 79 e frete médio). Ao alterar uma taxa, toda a planilha recalcula automaticamente.</p>
+          </details>
+          <details>
+            <summary>O simulador fiscal serve para quem já saiu do MEI?</summary>
+            <p>Sim. Além do monitoramento mensal do teto de R$ 81.000 e da tolerância de 20%, a aba 3_Comparativo_MEI_Simples aplica a fórmula oficial de Alíquota Efetiva da LC 123/2006 para todas as 6 faixas dos Anexos I, III e V.</p>
+          </details>
+          <details>
+            <summary>Como funciona a garantia?</summary>
+            <p>Você tem 7 dias de garantia incondicional pela plataforma de pagamento (Kiwify/Hotmart). Se o pack não facilitar sua precificação e controle fiscal, basta solicitar o reembolso integral.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Kit Planilhas Nativas E-commerce &amp; Fiscal BR • Fórmulas nativas em Excel (.xlsx) sem macros VBA • Garantia de 7 dias</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var CANAIS = [
+        { nome: "Shopee", comissao: 0.20, fixa: 4.00, tetoFixa: 999999, freteAcima: 0.00, cor: "#f97316" },
+        { nome: "ML Clássico", comissao: 0.12, fixa: 6.00, tetoFixa: 79.00, freteAcima: 19.90, cor: "#eab308" },
+        { nome: "ML Premium", comissao: 0.17, fixa: 6.00, tetoFixa: 79.00, freteAcima: 19.90, cor: "#2563eb" },
+        { nome: "Amazon BR", comissao: 0.15, fixa: 0.00, tetoFixa: 0.00, freteAcima: 11.90, cor: "#10b981" }
+      ];
+
+      var elCusto = document.getElementById("inp-custo");
+      var elExtras = document.getElementById("inp-extras");
+      var elPreco = document.getElementById("inp-preco");
+      var elQtd = document.getElementById("inp-qtd");
+      var elRegime = document.getElementById("inp-regime");
+      var elImposto = document.getElementById("inp-imposto");
+      var elMargem = document.getElementById("inp-margem");
+
+      var elMelhorCanal = document.getElementById("kpi-melhor-canal");
+      var elMelhorLucro = document.getElementById("kpi-melhor-lucro");
+      var elLucroMensal = document.getElementById("kpi-lucro-mensal");
+      var elFatMensal = document.getElementById("kpi-faturamento-mensal");
+      var elMargemAlvo = document.getElementById("kpi-margem-alvo");
+      var elAlertaMei = document.getElementById("box-alerta-mei");
+      var elTbody = document.getElementById("tbody-canais");
+      var elBars = document.getElementById("bars-comparativo");
+
+      function formatarBRL(valor) {
+        return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      }
+
+      function formatarPct(valorDec) {
+        return (valorDec * 100).toFixed(1).replace(".", ",") + "%";
+      }
+
+      function lerNumero(input, fallback) {
+        var n = parseFloat(input.value);
+        return Number.isFinite(n) && n >= 0 ? n : fallback;
+      }
+
+      function criarCelula(texto, classe) {
+        var td = document.createElement("td");
+        td.textContent = texto;
+        if (classe) {
+          td.className = classe;
+        }
+        return td;
+      }
+
+      function calcularCanal(canal, custoBase, precoAtual, impostoDec, margemAlvoDec) {
+        var custoFixoCanal = precoAtual < canal.tetoFixa ? canal.fixa : canal.freteAcima;
+        var lucroAtual = precoAtual * (1 - canal.comissao - impostoDec) - (custoBase + custoFixoCanal);
+        var margemReal = precoAtual > 0 ? lucroAtual / precoAtual : 0;
+
+        var divisorIdeal = 1 - canal.comissao - impostoDec - margemAlvoDec;
+        var custoParaIdeal = custoBase + (canal.tetoFixa > 1000 ? canal.fixa : canal.freteAcima);
+        var precoIdeal = divisorIdeal > 0 ? custoParaIdeal / divisorIdeal : 0;
+        if (canal.tetoFixa > 0 && canal.tetoFixa < 1000 && precoIdeal > 0 && precoIdeal < canal.tetoFixa) {
+          var tentativaMenor = divisorIdeal > 0 ? (custoBase + canal.fixa) / divisorIdeal : 0;
+          if (tentativaMenor < canal.tetoFixa) {
+            precoIdeal = tentativaMenor;
+          }
+        }
+
+        return {
+          nome: canal.nome,
+          cor: canal.cor,
+          comissao: canal.comissao,
+          custoFixoCanal: custoFixoCanal,
+          precoIdeal: precoIdeal,
+          lucroAtual: lucroAtual,
+          margemReal: margemReal
+        };
+      }
+
+      function atualizarSimulador() {
+        var custo = lerNumero(elCusto, 0);
+        var extras = lerNumero(elExtras, 0);
+        var preco = Math.max(1, lerNumero(elPreco, 1));
+        var qtd = Math.max(1, Math.round(lerNumero(elQtd, 1)));
+        var impostoDec = Math.min(45, lerNumero(elImposto, 0)) / 100;
+        var margemAlvoDec = Math.min(65, lerNumero(elMargem, 20)) / 100;
+        var custoBase = custo + extras;
+
+        var resultados = CANAIS.map(function (canal) {
+          return calcularCanal(canal, custoBase, preco, impostoDec, margemAlvoDec);
+        });
+
+        var melhor = resultados.reduce(function (acc, item) {
+          return item.lucroAtual > acc.lucroAtual ? item : acc;
+        }, resultados[0]);
+
+        var fatMensal = preco * qtd;
+        var lucroMensalMelhor = melhor.lucroAtual * qtd;
+
+        elMelhorCanal.textContent = melhor.nome;
+        elMelhorLucro.textContent = formatarBRL(melhor.lucroAtual) + " / un. (" + formatarPct(melhor.margemReal) + ")";
+        elLucroMensal.textContent = formatarBRL(lucroMensalMelhor);
+        elFatMensal.textContent = "Faturamento: " + formatarBRL(fatMensal) + "/mês";
+        elMargemAlvo.textContent = formatarPct(margemAlvoDec);
+
+        var projecaoAnual = fatMensal * 12;
+        elAlertaMei.className = "mei-alert";
+        if (projecaoAnual > 97200) {
+          elAlertaMei.classList.add("mei-danger");
+          elAlertaMei.textContent =
+            "Alerta Fiscal: " + formatarBRL(projecaoAnual) + "/ano ultrapassa em +20% o teto MEI (R$ 81 mil). Exige Simples Nacional.";
+        } else if (projecaoAnual > 81000) {
+          elAlertaMei.classList.add("mei-warn");
+          elAlertaMei.textContent =
+            "Atenção MEI: " + formatarBRL(projecaoAnual) + "/ano excede R$ 81.000 (faixa de transição). Simule o Anexo I no kit.";
+        } else {
+          elAlertaMei.classList.add("mei-ok");
+          elAlertaMei.textContent =
+            "Dentro do Teto MEI: " + formatarBRL(projecaoAnual) + "/ano (" + ((projecaoAnual / 81000) * 100).toFixed(0) + "% do limite anual).";
+        }
+
+        var linhas = [];
+        resultados.forEach(function (res) {
+          var tr = document.createElement("tr");
+          tr.appendChild(criarCelula(res.nome));
+          tr.appendChild(criarCelula(formatarPct(res.comissao) + " + " + formatarBRL(res.custoFixoCanal)));
+          tr.appendChild(criarCelula(res.precoIdeal > 0 ? formatarBRL(res.precoIdeal) : "Inviável"));
+          tr.appendChild(criarCelula(formatarBRL(res.lucroAtual)));
+          tr.appendChild(criarCelula(formatarPct(res.margemReal)));
+
+          var tdDiag = document.createElement("td");
+          var badge = document.createElement("span");
+          badge.className = "badge-status";
+          if (res.lucroAtual < 0) {
+            badge.classList.add("st-bad");
+            badge.textContent = "PREJUÍZO";
+          } else if (res.margemReal < margemAlvoDec) {
+            badge.classList.add("st-warn");
+            badge.textContent = "MARGEM BAIXA";
+          } else {
+            badge.classList.add("st-ok");
+            badge.textContent = "SAUDÁVEL";
+          }
+          tdDiag.appendChild(badge);
+          tr.appendChild(tdDiag);
+          linhas.push(tr);
+        });
+        elTbody.replaceChildren.apply(elTbody, linhas);
+
+        var maxPositivo = Math.max.apply(
+          null,
+          resultados.map(function (r) {
+            return Math.max(1, r.lucroAtual);
+          })
+        );
+        var barras = [];
+        resultados.forEach(function (res) {
+          var row = document.createElement("div");
+          row.className = "bar-row";
+
+          var lbl = document.createElement("strong");
+          lbl.textContent = res.nome;
+
+          var track = document.createElement("div");
+          track.className = "bar-track";
+
+          var fill = document.createElement("div");
+          fill.className = "bar-fill";
+          var pctLargura = res.lucroAtual > 0 ? Math.min(100, (res.lucroAtual / maxPositivo) * 100) : 4;
+          fill.style.width = pctLargura.toFixed(1) + "%";
+          fill.style.background = res.lucroAtual >= 0 ? res.cor : "#dc2626";
+          track.appendChild(fill);
+
+          var val = document.createElement("span");
+          val.textContent = formatarBRL(res.lucroAtual);
+          val.style.fontWeight = "700";
+          val.style.textAlign = "right";
+
+          row.appendChild(lbl);
+          row.appendChild(track);
+          row.appendChild(val);
+          barras.push(row);
+        });
+        elBars.replaceChildren.apply(elBars, barras);
+      }
+
+      function aplicarPreset(custo, extras, preco, qtd) {
+        elCusto.value = custo.toFixed(2);
+        elExtras.value = extras.toFixed(2);
+        elPreco.value = preco.toFixed(2);
+        elQtd.value = String(qtd);
+        atualizarSimulador();
+      }
+
+      elRegime.addEventListener("change", function () {
+        elImposto.value = elRegime.value;
+        atualizarSimulador();
+      });
+
+      [elCusto, elExtras, elPreco, elQtd, elImposto, elMargem].forEach(function (el) {
+        el.addEventListener("input", atualizarSimulador);
+      });
+
+      document.getElementById("preset-garrafa").addEventListener("click", function () {
+        aplicarPreset(34.90, 6.30, 89.90, 85);
+      });
+      document.getElementById("preset-kit").addEventListener("click", function () {
+        aplicarPreset(28.50, 7.20, 74.90, 110);
+      });
+      document.getElementById("preset-mochila").addEventListener("click", function () {
+        aplicarPreset(64.00, 13.70, 169.90, 45);
+      });
+
+      atualizarSimulador();
+    })();
+  </script>
+</body>
+</html>

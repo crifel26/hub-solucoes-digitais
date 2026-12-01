@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CompactaDoc &amp; MarcaDagua LGPD — Limpeza de EXIF, Marca d'Água e Compressor PJe / gov.br</title>
+  <meta name="description" content="Ferramenta 100% client-side para remover EXIF e GPS, aplicar marca d'água LGPD configurável e comprimir documentos para PJe, e-SAJ, TRT e gov.br sem enviar arquivos para servidores.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </span>
+        <span>CompactaDoc &amp; MarcaDagua LGPD</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#ferramenta">Ferramenta Web</a>
+        <a href="#segmentos">Quem Usa</a>
+        <a href="#licenca-desktop">Desktop Lote</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#licenca-desktop">Versão Desktop Lote</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">100% Client-Side • Zero Upload para Servidor</span>
+          <h1>Limpe EXIF/GPS, carimbe marca d'água LGPD e comprima anexos para PJe e gov.br em segundos.</h1>
+          <p class="hero-lead">
+            Evite vazamento de localização e câmera em fotos de documentos, rastreie a finalidade de cada cópia e ajuste o peso em KB para protocolos no PJe, e-SAJ, TRT e gov.br diretamente no seu navegador.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ferramenta">Abrir Conversor Gratuito</a>
+            <button type="button" class="btn btn-accent" id="hero-demo-btn">Carregar Documento Fictício de Teste</button>
+          </div>
+        </div>
+        <aside class="trust-card" aria-label="Garantias técnicas">
+          <h2>Por que funciona sem risco LGPD?</h2>
+          <ul class="trust-list">
+            <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Processamento local em HTML5 Canvas:</strong> nenhum documento sai do seu computador ou celular.</span></li>
+            <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Remoção real de EXIF/GPS:</strong> a re-renderização descarta coordenadas GPS, modelo do aparelho e histórico.</span></li>
+            <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Carimbo LGPD anti-recorte:</strong> texto com finalidade e data em grade diagonal ou carimbo único.</span></li>
+            <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Meta exata de KB:</strong> busca binária de qualidade para bater 1,5 MB (PJe) ou 500 KB (gov.br).</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ferramenta" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Estação Web Interativa (HTML5 Canvas)</h2>
+            <p>Adicione várias imagens JPG, PNG ou WebP, configure a marca d'água e baixe os arquivos otimizados e higienizados.</p>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <!-- Painel de Configurações -->
+          <form class="panel" id="settings-form">
+            <h3 class="panel-title">Configurações de Saída &amp; LGPD</h3>
+
+            <div class="field-group">
+              <label for="portal-preset">Perfil rápido do portal</label>
+              <select id="portal-preset">
+                <option value="pje" selected>PJe / TRT (até 1.500 KB • 1600px)</option>
+                <option value="esaj">e-SAJ (até 1.000 KB • 1500px)</option>
+                <option value="govbr">gov.br / Receita (até 500 KB • 1400px)</option>
+                <option value="rh">RH / Imobiliária Alta Leitura (até 2.500 KB • 2200px)</option>
+                <option value="custom">Personalizado</option>
+              </select>
+            </div>
+
+            <div class="two-col">
+              <div class="field-group">
+                <label for="max-kb">Meta máxima (KB)</label>
+                <input type="number" id="max-kb" min="30" max="15000" step="10" value="1500">
+              </div>
+              <div class="field-group">
+                <label for="max-dim">Resolução máx. (px)</label>
+                <input type="number" id="max-dim" min="300" max="4000" step="50" value="1600">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="output-format">Formato de saída</label>
+              <select id="output-format">
+                <option value="image/jpeg" selected>JPEG otimizado (padrão portais jurídicos)</option>
+                <option value="image/webp">WebP compacto (menor peso)</option>
+              </select>
+            </div>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:1rem 0;">
+
+            <label class="toggle-row">
+              <input type="checkbox" id="wm-enabled" checked>
+              <span>Aplicar marca d'água LGPD ("CÓPIA EXCLUSIVA PARA: ...")</span>
+            </label>
+
+            <div class="field-group">
+              <label for="wm-purpose">Finalidade / destinatário</label>
+              <input type="text" id="wm-purpose" maxlength="90" value="PORTAL PJE / PROTOCOLO DIGITAL" placeholder="Ex.: CONFERÊNCIA DE CADASTRO RH">
+              <div class="preset-chips" aria-label="Sugestões rápidas de finalidade">
+                <button type="button" class="chip is-active" data-purpose="PORTAL PJE / PROTOCOLO DIGITAL">PJe / TRT</button>
+                <button type="button" class="chip" data-purpose="ADMISSÃO / DEPARTAMENTO PESSOAL">RH / DP</button>
+                <button type="button" class="chip" data-purpose="ANÁLISE LOCATÍCIA IMOBILIÁRIA">Imobiliária</button>
+                <button type="button" class="chip" data-purpose="DESPACHANTE / DETRAN">Despachante</button>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field-group">
+                <label for="wm-date">Data exibida</label>
+                <input type="text" id="wm-date" maxlength="20" placeholder="Automática">
+              </div>
+              <div class="field-group">
+                <label for="wm-color">Cor do carimbo</label>
+                <select id="wm-color">
+                  <option value="#0f3a66" selected>Azul Jurídico</option>
+                  <option value="#1e293b">Grafite Discreto</option>
+                  <option value="#991b1b">Vermelho Carimbo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="wm-opacity">
+                <span>Opacidade da marca d'água</span>
+                <span class="field-value" id="wm-opacity-val">28%</span>
+              </label>
+              <input type="range" id="wm-opacity" min="8" max="65" step="1" value="28">
+            </div>
+
+            <div class="field-group">
+              <label for="wm-angle">
+                <span>Ângulo de inclinação</span>
+                <span class="field-value" id="wm-angle-val">-30°</span>
+              </label>
+              <input type="range" id="wm-angle" min="-60" max="60" step="2" value="-30">
+            </div>
+
+            <label class="toggle-row">
+              <input type="checkbox" id="wm-tiled" checked>
+              <span>Repetir em grade diagonal (proteção contra recorte)</span>
+            </label>
+
+            <button type="button" class="btn btn-primary" style="width:100%;margin-top:0.5rem;" id="reprocess-btn">
+              Reprocessar Fila com Estas Regras
+            </button>
+          </form>
+
+          <!-- Painel de Upload e Resultados -->
+          <div class="panel">
+            <div class="dropzone" id="dropzone" tabindex="0" aria-label="Área de envio de arquivos locais">
+              <p class="dropzone-title">Arraste fotos ou documentos digitalizados aqui</p>
+              <p class="dropzone-sub">Suporta múltiplos arquivos JPG, PNG e WebP. Processamento imediato na memória do navegador.</p>
+              <div class="dropzone-actions">
+                <label class="btn btn-primary" for="file-input">Selecionar Arquivos Locais</label>
+                <input class="sr-only" type="file" id="file-input" accept="image/jpeg,image/png,image/webp" multiple>
+                <button type="button" class="btn btn-accent" id="demo-doc-btn">Carregar Documento Fictício de Teste</button>
+              </div>
+            </div>
+
+            <div class="summary-bar" aria-live="polite">
+              <div class="stat-box">
+                <span class="stat-label">Arquivos</span>
+                <span class="stat-num" id="stat-count">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Original</span>
+                <span class="stat-num" id="stat-orig">0 KB</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Otimizado</span>
+                <span class="stat-num" id="stat-opt">0 KB</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">EXIF/GPS Removidos</span>
+                <span class="stat-num" id="stat-exif">0 tags</span>
+              </div>
+            </div>
+
+            <div class="batch-toolbar">
+              <span id="status-banner" style="font-size:0.88rem;color:var(--ink-muted);">Aguardando arquivos ou clique em "Carregar Documento Fictício de Teste".</span>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="download-zip-btn" disabled>Baixar Todos (.zip)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="clear-btn" disabled>Limpar Fila</button>
+              </div>
+            </div>
+
+            <div class="results-list" id="results-list">
+              <div class="empty-state">
+                Nenhum documento carregado ainda. Clique em <strong>"Carregar Documento Fictício de Teste"</strong> para ver na hora a remoção de EXIF/GPS, o carimbo LGPD e a compressão em ação.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="segmentos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Feito para quem protocola, contrata e analisa documentos todo dia</h2>
+            <p>Padronize o envio de comprovantes, contratos, holerites e fotos periciais com conformidade técnica.</p>
+          </div>
+        </div>
+        <div class="cards-3">
+          <article class="info-card">
+            <h3>Advocacia (PJe, e-SAJ e TRT)</h3>
+            <p>Evite erros de anexo acima de 1,5 MB no peticionamento eletrônico e elimine coordenadas GPS de fotos tiradas por clientes no celular.</p>
+          </article>
+          <article class="info-card">
+            <h3>RH &amp; Departamento Pessoal</h3>
+            <p>Carimbe documentos admissionais com "CÓPIA EXCLUSIVA PARA: ADMISSÃO • DATA" seguindo o princípio de minimização e finalidade da LGPD.</p>
+          </article>
+          <article class="info-card">
+            <h3>Imobiliárias &amp; Despachantes</h3>
+            <p>Proteja fichas cadastrais, vistorias fotográficas e documentos veiculares contra reutilização indevida ao compartilhar com terceiros.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="licenca-desktop" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Precisa processar pastas inteiras e PDFs multipáginas offline?</h2>
+            <p>Use a versão Web gratuitamente para imagens avulsas ou adquira a Licença Desktop Lote (Python + GUI + CLI) para Windows, Linux e macOS.</p>
+          </div>
+        </div>
+
+        <div class="cards-2">
+          <article class="pricing-card">
+            <div>
+              <span class="pill">Uso Individual • Pagamento Único</span>
+              <h3>Desktop Lote — Licença Individual</h3>
+              <div class="price-tag">R$ 47</div>
+              <p class="price-note">Pagamento único, sem mensalidade • 1 estação de trabalho</p>
+              <ul class="feature-list">
+                <li><span class="check-dot" aria-hidden="true">✓</span><span>Processa pastas e subpastas inteiras em segundos (<strong>imagens + PDFs multipáginas</strong>).</span></li>
+                <li><span class="check-dot" aria-hidden="true">✓</span><span>Remove metadados de PDF (<code>/Info</code> e XMP) e aplica marca d'água vetorial transparente em todas as páginas.</span></li>
+                <li><span class="check-dot" aria-hidden="true">✓</span><span>Interface gráfica desktop (<code>gui.py</code>) + automação CLI (<code>processor.py</code>) para PJe, e-SAJ e gov.br.</span></li>
+                <li><span class="check-dot" aria-hidden="true">✓</span><span>Rotação automática por orientação EXIF antes de limpar tags de câmera e GPS.</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" data-plan="individual">Selecionar Licença Individual (R$ 47)</button>
+          </article>
+
+          <article class="pricing-card featured">
+            <div>
+              <span class="pill">Melhor Custo-Benefício • B2B</span>
+              <h3>Pacote Escritório / RH (Multi-Estação)</h3>
+              <div class="price-tag">R$ 147</div>
+              <p class="price-note">Pagamento único • Até 10 máquinas na mesma empresa/escritório</p>
+              <ul class="feature-list">
+                <li><span class="check-dot" aria-hidden="true">✓</span><span><strong>Tudo da Licença Individual</strong> para até 10 computadores da equipe jurídica, RH ou imobiliária.</span></li>
+                <li><span class="check-dot" aria-hidden="true">✓</span><span>Perfis padronizados por setor (PJe/TRT, e-SAJ, gov.br e alta leitura para contratos).</span></li>
+                <li><span class="check-dot" aria-hidden="true">✓</span><span>Código-fonte Python auditável (<code>Pillow</code> + <code>pypdf</code>) para aprovação interna de TI e compliance LGPD.</span></li>
+                <li><span class="check-dot" aria-hidden="true">✓</span><span>Scripts prontos de execução em lote e guia rápido de implantação interna.</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-accent" data-plan="office">Selecionar Pacote Escritório/RH (R$ 147)</button>
+          </article>
+        </div>
+
+        <div class="license-notice" id="license-panel" hidden>
+          <strong id="license-title">Plano selecionado</strong>
+          <p id="license-desc" style="margin:0.4rem 0 0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Perguntas Frequentes</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Meus arquivos realmente não são enviados para nenhum servidor?</summary>
+            <p>Sim. A versão Web utiliza exclusivamente APIs locais do navegador (File API, HTML5 Canvas e Blob). Você pode até desconectar a internet após carregar a página que o processamento continua funcionando normalmente.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Qual a diferença entre a ferramenta Web gratuita e a Licença Desktop Lote?</summary>
+            <p>A versão Web otimiza múltiplas imagens (JPG, PNG e WebP) no navegador sem instalação. A versão Desktop Lote adiciona processamento recursivo de pastas inteiras e suporte completo a arquivos PDF (limpando /Info, metadados XMP, inserindo marca d'água transparente em todas as páginas e recomprimindo imagens internas).</p>
+          </details>
+          <details class="faq-item">
+            <summary>A remoção de EXIF afeta a rotação de fotos tiradas no celular?</summary>
+            <p>Não. Tanto o Web App quanto o utilitário Python leem a orientação antes da exportação, garantindo que a foto permaneça na posição correta depois que os metadados EXIF e GPS são apagados.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      CompactaDoc &amp; MarcaDagua LGPD — Processamento 100% local e auditável para privacidade documental.
+    </div>
+  </footer>
+
+  <!-- Modal Comparador Antes / Depois -->
+  <div class="modal-backdrop" id="compare-modal" hidden role="dialog" aria-modal="true" aria-labelledby="compare-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="compare-title">Inspeção Visual: Original vs Otimizado</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="close-modal-btn">Fechar</button>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-pane">
+          <h4 id="compare-orig-label">Original</h4>
+          <img id="compare-orig-img" alt="Prévia do documento original">
+        </div>
+        <div class="compare-pane">
+          <h4 id="compare-opt-label">Otimizado + Marca d'Água LGPD</h4>
+          <img id="compare-opt-img" alt="Prévia do documento otimizado com marca d'água">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReelsFactory Local — Transforme Planilha CSV + Fotos em Vídeos 9:16 MP4</title>
+  <style>
+    :root {
+      --bg: #070d18;
+      --bg-soft: #0f172a;
+      --surface: #131f35;
+      --surface-alt: #1b2a47;
+      --border: #293b5f;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-strong: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --sky: #38bdf8;
+      --radius: 18px;
+      --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 18% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
+                  radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.12), transparent 34%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 13, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(41, 59, 95, 0.6);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), #047857);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--emerald-strong);
+      color: #ffffff;
+      box-shadow: 0 12px 26px -10px rgba(16, 185, 129, 0.65);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--emerald);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #090f1d;
+    }
+
+    .hero {
+      padding: 58px 0 46px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero-accent {
+      color: #34d399;
+    }
+
+    .lead {
+      color: #cbd5e1;
+      font-size: 1.08rem;
+      max-width: 58ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #34d399;
+    }
+
+    .metric-box span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 14px;
+      border-radius: 34px;
+      background: linear-gradient(160deg, #1e293b, #0b1120);
+      border: 2px solid #334155;
+      box-shadow: var(--shadow);
+    }
+
+    .phone-notch {
+      width: 96px;
+      height: 10px;
+      border-radius: 999px;
+      background: #0f172a;
+      margin: 0 auto 10px;
+    }
+
+    .phone-video-wrap {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #090f1d;
+      aspect-ratio: 9 / 16;
+      border: 1px solid #1e293b;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #090f1d;
+    }
+
+    .video-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 48px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      max-width: 68ch;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .step-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .niche-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-strong);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .csv-code {
+      background: #090f1d;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.84rem;
+      color: #a7f3d0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 14px;
+    }
+
+    .preview-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .preview-list li {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .preview-list span:first-child {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .preview-list span:last-child {
+      color: var(--text);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .roi-control {
+      margin-bottom: 18px;
+    }
+
+    .roi-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .roi-results {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .roi-stat {
+      background: #090f1d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .roi-stat small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+
+    .roi-stat strong {
+      font-size: 1.24rem;
+      color: #34d399;
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--emerald);
+      box-shadow: 0 20px 50px -24px rgba(16, 185, 129, 0.5);
+    }
+
+    .plan-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .tag-emerald {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+    }
+
+    .tag-amber {
+      background: var(--amber-soft);
+      color: #fcd34d;
+    }
+
+    .price-figure {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 10px 0 6px;
+    }
+
+    .price-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .feature-ul li {
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .feature-ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #34d399;
+      font-weight: 800;
+    }
+
+    .selection-box {
+      margin-top: 22px;
+      background: var(--surface-alt);
+      border: 1px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .selection-box h3 {
+      margin-bottom: 6px;
+      color: #6ee7b7;
+    }
+
+    .brief-box {
+      margin-top: 12px;
+      background: #090f1d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+
+    .selection-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .copy-feedback {
+      font-size: 0.88rem;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid rgba(41, 59, 95, 0.65);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .metrics-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">RF</span>
+        <span>ReelsFactory Local</span>
+      </div>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#ofertas">Planos</a>
+      </nav>
+      <a class="btn btn-primary" href="#ofertas">Ver Planos</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">100% Offline no Windows • Formato 1080×1920 MP4</span>
+          <h1>
+            Transforme planilhas CSV + fotos em
+            <span class="hero-accent">Reels, Shorts e TikTok</span> prontos em segundos.
+          </h1>
+          <p class="lead">
+            Feito para lojistas, imobiliárias, revendas de veículos e agências que precisam publicar ofertas
+            diárias em vídeo vertical 9:16 com selo de oferta, preço em destaque, parcelamento, benefícios e CTA —
+            sem pagar assinatura por vídeo nem depender de edição manual.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ofertas">Garantir Ferramenta Vitalícia — R$ 147</a>
+            <a class="btn btn-secondary" href="#simulador">Calcular Economia</a>
+          </div>
+          <div class="metrics-strip">
+            <div class="metric-box">
+              <strong>1080×1920</strong>
+              <span>MP4 H.264 + AAC pronto para subir</span>
+            </div>
+            <div class="metric-box">
+              <strong>1-Clique</strong>
+              <span>Painel Windows Tkinter ou linha de comando</span>
+            </div>
+            <div class="metric-box">
+              <strong>0 Mensalidade</strong>
+              <span>Roda direto no seu computador</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-video-wrap">
+              <video
+                id="demoReelPlayer"
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/thumb_reel.webp"
+              >
+                <source src="videos/demo_reel_catalogo.mp4" type="video/mp4">
+                Seu navegador não suporta reprodução de vídeo HTML5.
+              </video>
+            </div>
+          </div>
+          <p class="video-caption">
+            Demonstração real gerada automaticamente a partir de <code>examples/catalogo_exemplo.csv</code> (14s • 1080×1920).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Do catálogo em planilha ao vídeo MP4 em 3 passos simples</h2>
+          <p>Padronize seus anúncios verticais mantendo controle total sobre fotos, preços e chamadas de venda.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-badge">PASSO 1 • CSV PT-BR</span>
+            <h3>Preencha sua lista no Excel</h3>
+            <p>
+              Organize colunas simples separadas por ponto e vírgula (<code>;</code>): título, preço, parcelamento,
+              destaques, caminho da foto e chamada CTA.
+            </p>
+          </article>
+          <article class="card">
+            <span class="step-badge">PASSO 2 • PAINEL 1-CLIQUE</span>
+            <h3>Escolha tema e narração opcional</h3>
+            <p>
+              Selecione a planilha e a pasta de saída no painel Windows, escolha entre 3 paletas de alto contraste e
+              ative a narração PT-BR (<code>--tts</code>) se desejar áudio narrado.
+            </p>
+          </article>
+          <article class="card">
+            <span class="step-badge">PASSO 3 • PUBLICAR 9:16</span>
+            <h3>Poste em Reels, Shorts e TikTok</h3>
+            <p>
+              Receba o vídeo MP4 (<code>1080×1920</code>, <code>libx264</code>, <code>yuv420p</code>, <code>aac</code>)
+              e miniatura WebP prontos para WhatsApp Status, Instagram Reels e anúncios pagos.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <h3>Simulador de Nicho: CSV → Vídeo 9:16</h3>
+          <p style="margin-bottom: 14px;">Clique em um segmento para visualizar como a linha do CSV vira um slide de alta conversão:</p>
+          <div class="niche-tabs" role="tablist" aria-label="Segmentos de catálogo">
+            <button type="button" class="tab-btn active" data-niche="varejo">Lojista Varejo</button>
+            <button type="button" class="tab-btn" data-niche="imobiliaria">Imobiliária</button>
+            <button type="button" class="tab-btn" data-niche="revenda">Revenda Veículos</button>
+          </div>
+          <pre id="csvSampleOut" class="csv-code"></pre>
+          <ul class="preview-list">
+            <li><span>Título no topo:</span><span id="prevTitulo">-</span></li>
+            <li><span>Preço destaque:</span><span id="prevPreco">-</span></li>
+            <li><span>Parcelamento:</span><span id="prevParcela">-</span></li>
+            <li><span>Destaques:</span><span id="prevDestaques">-</span></li>
+            <li><span>Botão CTA:</span><span id="prevCta">-</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Calculadora de Economia vs. Edição Avulsa</h3>
+          <p style="margin-bottom: 18px;">Compare o custo recorrente de terceirizar Reels com a licença local vitalícia:</p>
+
+          <div class="roi-control">
+            <div class="roi-label-row">
+              <label for="videosMesRange">Vídeos de ofertas por mês:</label>
+              <strong id="videosMesOut">12 vídeos</strong>
+            </div>
+            <input id="videosMesRange" type="range" min="4" max="60" step="2" value="12">
+          </div>
+
+          <div class="roi-control">
+            <div class="roi-label-row">
+              <label for="custoVideoRange">Custo médio por vídeo terceirizado:</label>
+              <strong id="custoVideoOut">R$ 80,00</strong>
+            </div>
+            <input id="custoVideoRange" type="range" min="40" max="200" step="10" value="80">
+          </div>
+
+          <div class="roi-results">
+            <div class="roi-stat">
+              <small>Gasto terceirizado / mês</small>
+              <strong id="gastoMesOut">R$ 960,00</strong>
+            </div>
+            <div class="roi-stat">
+              <small>Economia estimada em 12 meses</small>
+              <strong id="economiaAnoOut">R$ 11.373,00</strong>
+            </div>
+            <div class="roi-stat">
+              <small>Retorno da licença (R$ 147)</small>
+              <strong id="paybackOut">Em 2 vídeos</strong>
+            </div>
+            <div class="roi-stat">
+              <small>Horas de edição poupadas / mês</small>
+              <strong id="horasMesOut">18,0 horas</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ofertas" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Escolha como quer ativar seus vídeos verticais hoje</h2>
+          <p>Comece operando você mesmo no Windows com custo único ou contrate o pacote pronto com nossos especialistas.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="pricing-card featured">
+            <div>
+              <span class="plan-tag tag-emerald">MAIS ESCOLHIDO • USO ILIMITADO</span>
+              <h3>Ferramenta Vitalícia</h3>
+              <div class="price-figure">R$ 147</div>
+              <p class="price-sub">Pagamento único • Licença local para Windows sem mensalidades</p>
+              <ul class="feature-ul">
+                <li>Painel desktop 1-clique (Tkinter) + automação por CLI</li>
+                <li>Renderização ilimitada de MP4 9:16 (1080×1920, libx264/aac)</li>
+                <li>3 temas de alta conversão (Esmeralda, Âmbar e Azul Tech)</li>
+                <li>Narração automática PT-BR opcional (<code>--tts</code>) e faixa silenciosa</li>
+                <li>Planilha modelo pronta + gerador de miniatura WebP</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary plan-select-btn"
+              data-plan="Ferramenta Vitalícia"
+              data-price="R$ 147"
+            >
+              Selecionar Ferramenta Vitalícia — R$ 147
+            </button>
+          </article>
+
+          <article class="pricing-card">
+            <div>
+              <span class="plan-tag tag-amber">ENTREGA PRONTA PARA POSTAR</span>
+              <h3>Pacote 5 Vídeos Sob Encomenda</h3>
+              <div class="price-figure">R$ 290</div>
+              <p class="price-sub">Serviço completo • Receba os vídeos finalizados com seus produtos</p>
+              <ul class="feature-ul">
+                <li>Produção de 5 vídeos MP4 9:16 (1080×1920) com seus produtos ou imóveis</li>
+                <li>Ajuste de marca, cores, preços, parcelamento e CTA comercial</li>
+                <li>Entrega com narração PT-BR ou áudio limpo pronto para trilha do Reels</li>
+                <li>Miniaturas WebP individuais + planilha CSV estruturada de bônus</li>
+                <li>Ideal para campanhas imediatas de tráfego pago e WhatsApp Status</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              class="btn btn-amber plan-select-btn"
+              data-plan="Pacote 5 Vídeos Sob Encomenda"
+              data-price="R$ 290"
+            >
+              Selecionar Pacote 5 Vídeos — R$ 290
+            </button>
+          </article>
+        </div>
+
+        <div id="selectionPanel" class="selection-box" aria-live="polite">
+          <h3 id="selectedPlanTitle">Plano em destaque: Ferramenta Vitalícia (R$ 147)</h3>
+          <p id="selectedPlanDesc">
+            Copie o resumo de pedido abaixo para solicitar a entrega imediata ou organizar sua produção local.
+          </p>
+          <pre id="orderBriefText" class="brief-box"></pre>
+          <div class="selection-actions">
+            <button type="button" id="copyBriefBtn" class="btn btn-secondary">Copiar Resumo do Pedido</button>
+            <span id="copyFeedback" class="copy-feedback"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      ReelsFactory Local • Gerador Automático de Catálogos em Vídeo 9:16 (1080×1920 MP4) • Execução 100% Local no Windows
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

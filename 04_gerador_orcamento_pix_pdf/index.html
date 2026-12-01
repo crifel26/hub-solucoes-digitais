@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrçaFácil Pix + PDF 1-Clique — Orçamentos A4 Offline com Pix BACEN</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --accent: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.14);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.96);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #059669);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      background: var(--emerald);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--emerald-dark);
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 58%);
+      color: #ffffff;
+      padding: 68px 0 74px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 2.95rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.07rem;
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 13px 22px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.65);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-dark);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-secondary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background: #172554;
+    }
+
+    .btn-ghost {
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+
+    .btn-ghost:hover {
+      background: #cbd5e1;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .trust-item {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .trust-item strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .hero-card {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 48px -18px rgba(2, 6, 23, 0.55);
+      border: 1px solid var(--border-light);
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pill-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-green {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .workflow-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .workflow-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .workflow-list strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    .workflow-list span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Section base */
+    .section {
+      padding: 66px 0;
+    }
+
+    .section-alt {
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 2.7vw, 2.2rem);
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--navy);
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid rgba(30, 58, 138, 0.2);
+      border-color: var(--accent);
+    }
+
+    .item-adder {
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .adder-row {
+      display: grid;
+      grid-template-columns: 2.2fr 0.7fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .sim-items-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sim-item-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+    }
+
+    .btn-mini-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini-danger:hover {
+      background: #fecaca;
+    }
+
+    /* Live A4 Preview Sheet */
+    .a4-sheet {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 7px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .a4-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .a4-provider-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .a4-provider-sub {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .a4-provider-city {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .a4-doc-meta {
+      text-align: right;
+    }
+
+    .a4-doc-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .a4-doc-badge.recibo {
+      background: var(--emerald);
+    }
+
+    .a4-doc-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .a4-client-box {
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+    }
+
+    .a4-table th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 700;
+    }
+
+    .a4-table th.num,
+    .a4-table td.num {
+      text-align: right;
+    }
+
+    .a4-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text);
+    }
+
+    .a4-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .a4-total-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .a4-total-value {
+      font-size: 1.24rem;
+    }
+
+    .pix-box {
+      border: 2px solid var(--emerald);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .pix-box-head {
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .pix-box-body {
+      display: grid;
+      grid-template-columns: 136px 1fr;
+      gap: 14px;
+      padding: 12px;
+      align-items: center;
+    }
+
+    .qr-slot {
+      width: 136px;
+      height: 136px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .qr-slot canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .pix-meta-line {
+      font-size: 0.8rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pix-code-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.72rem;
+      line-height: 1.35;
+      word-break: break-all;
+      color: var(--navy);
+      max-height: 82px;
+      overflow-y: auto;
+    }
+
+    .preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toast {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      min-height: 20px;
+    }
+
+    /* Profession Cards */
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 6px 20px -14px rgba(15, 23, 42, 0.25);
+    }
+
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: #ffffff;
+      border: 2px solid var(--border-light);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .price-card.featured {
+      border-color: var(--emerald);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: -13px;
+      right: 22px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .price-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .price-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .price-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+
+    .price-note {
+      font-size: 0.83rem;
+      color: var(--emerald-dark);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .price-features {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 0.92rem;
+    }
+
+    .price-features li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .check-dot {
+      color: var(--emerald);
+      font-weight: 900;
+    }
+
+    .checkout-summary {
+      max-width: 900px;
+      margin: 24px auto 0;
+      background: #ffffff;
+      border: 1px solid var(--emerald);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .faq-card h3 {
+      font-size: 0.98rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .faq-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 28px 0;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .sim-grid,
+      .pricing-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cards-4,
+      .trust-strip,
+      .form-grid,
+      .adder-row,
+      .pix-box-body {
+        grid-template-columns: 1fr;
+      }
+
+      .qr-slot {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand">
+        <span class="brand-mark">OF</span>
+        <span>OrçaFácil Pix + PDF</span>
+      </div>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#simulador">Simulador Ao Vivo</a>
+        <a href="#profissoes">Para Quem É</a>
+        <a href="#precos">Pacotes (R$ 47 / R$ 97)</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <a class="nav-cta" href="#precos">Garantir Licença</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Desktop Windows Offline • Zero Mensalidade • Padrão BACEN</div>
+        <h1>Orçamentos e Recibos A4 em PDF com QR Code Pix em 1 Clique</h1>
+        <p>
+          Criado para prestadores de serviço e autônomos que precisam enviar um orçamento profissional
+          no WhatsApp em segundos — sem planilhas complexas, sem internet obrigatória e totalmente
+          independente de sistemas financeiros pesados.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#simulador">Testar Simulador Interativo</a>
+          <a class="btn btn-outline-light" href="#precos">Ver Planos a partir de R$ 47</a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>Pix Oficial BACEN</strong>
+            Payload EMV + CRC16-CCITT validado para todos os bancos.
+          </div>
+          <div class="trust-item">
+            <strong>PDF A4 Executivo</strong>
+            Tabela limpa, logo opcional, validade e multi-página automática.
+          </div>
+          <div class="trust-item">
+            <strong>WhatsApp 1-Clique</strong>
+            Texto formatado com itens, total e Pix Copia e Cola pronto.
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Fluxo de trabalho em 3 passos">
+        <div class="hero-card-top">
+          <span class="pill-blue">App Windows Nativo</span>
+          <span class="pill-green">100% Offline</span>
+        </div>
+        <ul class="workflow-list">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <strong>Cadastre seu perfil uma única vez</strong>
+              <span>Nome, especialidade, logo e chave Pix ficam salvos direto no seu computador.</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <strong>Adicione os serviços ou peças</strong>
+              <span>Calcule quantidades, unidades e desconto automático com total ao vivo.</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <strong>Clique para gerar o PDF + WhatsApp</strong>
+              <span>O documento A4 sai com QR Code Pix escaneável e mensagem pronta para Ctrl+V.</span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="simulador">
+    <div class="container">
+      <div class="section-head">
+        <h2>Simulador Ao Vivo de Orçamento &amp; Pix BACEN</h2>
+        <p>
+          Teste na prática como o OrçaFácil calcula o total, monta o código EMV oficial do Banco Central
+          (CRC16-CCITT 0xFFFF) e gera o QR Code pronto para pagamento.
+        </p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Dados do Documento</span>
+            <span class="pill-green">Simulação 100% Client-Side</span>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              Tipo de Documento
+              <select id="simDocType">
+                <option value="ORÇAMENTO">ORÇAMENTO</option>
+                <option value="RECIBO">RECIBO</option>
+              </select>
+            </label>
+            <label class="field">
+              Validade (dias)
+              <input type="number" id="simValidity" value="15" min="0" max="365">
+            </label>
+            <label class="field full-span">
+              Nome / Empresa Prestadora
+              <input type="text" id="simProviderName" value="EletroServicos Modelo ME" maxlength="48">
+            </label>
+            <label class="field">
+              Especialidade
+              <input type="text" id="simProviderTrade" value="Instalações Elétricas &amp; Manutenção" maxlength="48">
+            </label>
+            <label class="field">
+              Cidade (Pix BACEN)
+              <input type="text" id="simCity" value="Sao Paulo" maxlength="25">
+            </label>
+            <label class="field full-span">
+              Chave Pix (Demonstrativa — EVP / E-mail / Telefone / CPF ou CNPJ)
+              <input type="text" id="simPixKey" value="7c9e6679-7425-40de-944b-e07fc1f90ae7" maxlength="77">
+            </label>
+            <label class="field">
+              Nome do Cliente
+              <input type="text" id="simClientName" value="Cliente Demonstrativo Ltda" maxlength="48">
+            </label>
+            <label class="field">
+              Desconto (R$)
+              <input type="number" id="simDiscount" value="25" min="0" step="0.01">
+            </label>
+          </div>
+
+          <div class="item-adder">
+            <div class="adder-row">
+              <label class="field">
+                Novo Item / Serviço
+                <input type="text" id="newItemDesc" placeholder="Ex.: Revisão de quadro elétrico">
+              </label>
+              <label class="field">
+                Qtd
+                <input type="number" id="newItemQty" value="1" min="0.1" step="0.5">
+              </label>
+              <label class="field">
+                Valor Unit. (R$)
+                <input type="number" id="newItemPrice" value="150" min="0" step="0.01">
+              </label>
+              <button type="button" class="btn btn-secondary" id="btnAddSimItem">+ Item</button>
+            </div>
+          </div>
+
+          <div class="sim-items-list" id="simItemsList"></div>
+        </div>
+
+        <div>
+          <div class="a4-sheet">
+            <div class="a4-header">
+              <div>
+                <div class="a4-provider-name" id="prevProviderName">EletroServicos Modelo ME</div>
+                <div class="a4-provider-sub" id="prevProviderTrade">Instalações Elétricas &amp; Manutenção</div>
+                <div class="a4-provider-city" id="prevProviderCity">Cidade Pix: Sao Paulo</div>
+              </div>
+              <div class="a4-doc-meta">
+                <span class="a4-doc-badge" id="prevDocBadge">ORÇAMENTO</span>
+                <div class="a4-doc-date" id="prevDocValidity">Validade: 15 dias</div>
+              </div>
+            </div>
+
+            <div class="a4-client-box">
+              <strong>Cliente:</strong> <span id="prevClientName">Cliente Demonstrativo Ltda</span>
+            </div>
+
+            <table class="a4-table" aria-label="Prévia da tabela de itens">
+              <thead>
+                <tr>
+                  <th>Descrição</th>
+                  <th class="num">Qtd</th>
+                  <th class="num">Unit.</th>
+                  <th class="num">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="prevItemsBody"></tbody>
+            </table>
+
+            <div class="a4-total-strip">
+              <span id="prevTotalCaption">TOTAL DO ORÇAMENTO</span>
+              <span class="a4-total-value" id="prevTotalValue">R$ 0,00</span>
+            </div>
+
+            <div class="pix-box">
+              <div class="pix-box-head">PAGAMENTO VIA PIX — QR CODE ESTÁTICO OFICIAL BACEN</div>
+              <div class="pix-box-body">
+                <div class="qr-slot" id="prevQrSlot" aria-label="QR Code Pix BACEN"></div>
+                <div>
+                  <div class="pix-meta-line"><strong>Chave Pix:</strong> <span id="prevPixKey"></span></div>
+                  <div class="pix-meta-line"><strong>Pix Copia e Cola (EMV + CRC16):</strong></div>
+                  <div class="pix-code-box" id="prevPixPayload"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-actions">
+              <button type="button" class="btn btn-primary" id="btnCopyPix">Copiar Pix Copia e Cola</button>
+              <button type="button" class="btn btn-ghost" id="btnCopyWhatsapp">Copiar Mensagem WhatsApp</button>
+              <span class="toast" id="simToast" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="profissoes">
+    <div class="container">
+      <div class="section-head">
+        <h2>Feito para Quem Precisa Fechar Serviços Rápido</h2>
+        <p>Sem módulos contábeis complicados. Abra, preencha os itens e envie o PDF profissional em menos de 1 minuto.</p>
+      </div>
+
+      <div class="cards-4">
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3>Eletricistas &amp; Climatização</h3>
+          <p>Separe mão de obra, cabos, disjuntores e garantia com validade clara e recebimento instantâneo no Pix.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <h3>Mecânicos &amp; Oficinas</h3>
+          <p>Envie orçamento detalhado de peças e serviços pelo WhatsApp antes mesmo de iniciar a desmontagem.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3>Técnicos de TI &amp; CFTV</h3>
+          <p>Emita propostas de instalação, manutenção ou recibos de quitação com layout executivo limpo e QR Code.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+            </svg>
+          </div>
+          <h3>Designers &amp; Freelancers</h3>
+          <p>Adicione sua própria logo, cor da marca e condições de entrega para fechar projetos com mais autoridade.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="precos">
+    <div class="container">
+      <div class="section-head">
+        <h2>Pagamento Único, Uso Livre e Sem Mensalidades</h2>
+        <p>Escolha o pacote ideal para o seu momento de trabalho. Garantia incondicional de 7 dias.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div>
+            <div class="price-title">Licença Individual</div>
+            <div class="price-sub">Ideal para autônomos e prestadores independentes</div>
+            <div class="price-amount">R$ 47</div>
+            <div class="price-note">Pagamento único • 1 computador Windows</div>
+            <ul class="price-features">
+              <li><span class="check-dot">✓</span><span>Gerador offline Windows 10/11 (sem internet para emitir)</span></li>
+              <li><span class="check-dot">✓</span><span>Orçamentos e Recibos A4 em PDF ilimitados</span></li>
+              <li><span class="check-dot">✓</span><span>QR Code Pix estático padrão BACEN + Copia e Cola</span></li>
+              <li><span class="check-dot">✓</span><span>Mensagem pronta para WhatsApp em 1 clique</span></li>
+              <li><span class="check-dot">✓</span><span>Atualizações corretivas da versão 1.x incluídas</span></li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-secondary" data-plan="individual">
+            Escolher Licença Individual — R$ 47
+          </button>
+        </article>
+
+        <article class="price-card featured">
+          <span class="ribbon">Mais Escolhido</span>
+          <div>
+            <div class="price-title">Licença Multi-Computador</div>
+            <div class="price-sub">Para quem usa PC no escritório + notebook ou equipe técnica</div>
+            <div class="price-amount">R$ 97</div>
+            <div class="price-note">Pagamento único • Até 3 computadores Windows</div>
+            <ul class="price-features">
+              <li><span class="check-dot">✓</span><span>Ativação liberada para até <strong>3 PCs Windows</strong></span></li>
+              <li><span class="check-dot">✓</span><span>Tudo da Licença Individual com uso ilimitado</span></li>
+              <li><span class="check-dot">✓</span><span>Logo própria e cor personalizada no PDF executivo</span></li>
+              <li><span class="check-dot">✓</span><span>Backup portátil do perfil para notebook de campo</span></li>
+              <li><span class="check-dot">✓</span><span>Suporte prioritário na instalação + garantia 7 dias</span></li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" data-plan="multi">
+            Escolher Licença Multi-Computador — R$ 97
+          </button>
+        </article>
+      </div>
+
+      <div class="checkout-summary" id="planSelectionBox" aria-live="polite">
+        <div>
+          <strong id="selectedPlanTitle">Licença Multi-Computador selecionada (R$ 97)</strong>
+          <div id="selectedPlanDesc" style="font-size: 0.88rem; color: var(--muted);">
+            Inclui até 3 ativações Windows, PDFs ilimitados com logo/cor personalizada, Pix BACEN e garantia de 7 dias.
+          </div>
+        </div>
+        <span class="pill-green" id="selectedPlanBadge">Pagamento Único • R$ 97</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Perguntas Frequentes</h2>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>Preciso de internet para gerar o PDF e o QR Code Pix?</h3>
+          <p>Não. O cálculo do payload EMV oficial do Banco Central (CRC16-CCITT), o QR Code e a montagem do PDF A4 acontecem 100% offline no seu Windows.</p>
+        </article>
+        <article class="faq-card">
+          <h3>O QR Code Pix funciona em qualquer banco brasileiro?</h3>
+          <p>Sim. O payload segue o padrão EMV-QRCPS-MPM do BACEN (GUI br.gov.bcb.pix, moeda 986 BRL, CRC16 0xFFFF), aceito por Nubank, Banco do Brasil, Itaú, Caixa, Bradesco, Inter, Santander e demais PSPs.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Esse aplicativo controla fluxo de caixa ou exige assinatura mensal?</h3>
+          <p>Não. Ele é totalmente focado em agilidade comercial: gerar orçamentos e recibos A4 bonitos com Pix em 1 clique, sem mensalidade.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Posso escolher depois entre Orçamento e Recibo?</h3>
+          <p>Sim. Basta alternar o seletor no topo do formulário para emitir tanto propostas com validade quanto recibos de quitação com o mesmo layout profissional.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      OrçaFácil Pix + PDF 1-Clique • Software Desktop Offline para Windows • Padrão BACEN EMV QR Code
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // --- 1. Motor Pix Estático BACEN (TLV + CRC16-CCITT 0xFFFF) ---
+      function crc16Ccitt(str) {
+        var bytes = new TextEncoder().encode(str);
+        var crc = 0xFFFF;
+        for (var i = 0; i < bytes.length; i += 1) {
+          crc ^= (bytes[i] << 8);
+          for (var b = 0; b < 8; b += 1) {
+            if ((crc & 0x8000) !== 0) {
+              crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+            } else {
+              crc = (crc << 1) & 0xFFFF;
+            }
+          }
+        }
+        return crc.toString(16).toUpperCase().padStart(4, "0");
+      }
+
+      function sanitizeAscii(text, maxLen) {
+        return String(text || "")
+          .normalize("NFKD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^\x20-\x7E]/g, "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, maxLen)
+          .trim();
+      }
+
+      function tlv(tag, val) {
+        var s = String(val);
+        return tag + String(s.length).padStart(2, "0") + s;
+      }
+
+      function buildPixPayloadJS(opts) {
+        var key = String(opts.pixKey || "").trim();
+        var name = sanitizeAscii(opts.merchantName || "Prestador", 25) || "Prestador";
+        var city = sanitizeAscii(opts.city || "Sao Paulo", 15) || "Sao Paulo";
+        var amount = Number(opts.amount || 0);
+        var txid = sanitizeAscii(opts.txid || "ORC001", 25).replace(/[^A-Za-z0-9]/g, "") || "***";
+
+        var mai = tlv("00", "br.gov.bcb.pix") + tlv("01", key.slice(0, 77));
+        var parts = [
+          tlv("00", "01"),
+          tlv("26", mai),
+          tlv("52", "0000"),
+          tlv("53", "986")
+        ];
+        if (amount > 0) {
+          parts.push(tlv("54", amount.toFixed(2)));
+        }
+        parts.push(tlv("58", "BR"));
+        parts.push(tlv("59", name));
+        parts.push(tlv("60", city));
+        parts.push(tlv("62", tlv("05", txid)));
+
+        var base = parts.join("") + "6304";
+        return base + crc16Ccitt(base);
+      }
+
+      // --- 2. Gerador QR Code ISO-18004 Puro JS (Byte Mode, EC Level M, V1..V14) ---
+      var QR_VERSIONS_M = [
+        null,
+        { align: [], blocks: [[16, 26]] },
+        { align: [6, 18], blocks: [[28, 44]] },
+        { align: [6, 22], blocks: [[44, 70]] },
+        { align: [6, 26], blocks: [[32, 50], [32, 50]] },
+        { align: [6, 30], blocks: [[43, 67], [43, 67]] },
+        { align: [6, 34], blocks: [[27, 43], [27, 43], [27, 43], [27, 43]] },
+        { align: [6, 22, 38], blocks: [[31, 49], [31, 49], [31, 49], [31, 49]] },
+        { align: [6, 24, 42], blocks: [[38, 60], [38, 60], [39, 61], [39, 61]] },
+        { align: [6, 26, 46], blocks: [[36, 58], [36, 58], [36, 58], [37, 59], [37, 59]] },
+        { align: [6, 28, 50], blocks: [[43, 69], [43, 69], [43, 69], [43, 69], [44, 70]] },
+        { align: [6, 30, 54], blocks: [[50, 80], [51, 81], [51, 81], [51, 81], [51, 81]] },
+        { align: [6, 32, 58], blocks: [[36, 58], [36, 58], [36, 58], [36, 58], [36, 58], [36, 58], [37, 59], [37, 59]] },
+        { align: [6, 34, 62], blocks: [[37, 59], [37, 59], [37, 59], [37, 59], [37, 59], [37, 59], [37, 59], [37, 59], [38, 60]] },
+        { align: [6, 26, 46, 66], blocks: [[40, 64], [40, 64], [40, 64], [40, 64], [41, 65], [41, 65], [41, 65], [41, 65], [41, 65]] }
+      ];
+
+      var GF_EXP = new Uint8Array(512);
+      var GF_LOG = new Uint8Array(256);
+      (function initGalois() {
+        var x = 1;
+        for (var i = 0; i < 255; i += 1) {
+          GF_EXP[i] = x;
+          GF_LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) {
+            x ^= 0x11D;
+          }
+        }
+        for (var j = 255; j < 512; j += 1) {
+          GF_EXP[j] = GF_EXP[j - 255];
+        }
+      })();
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      }
+
+      function rsGeneratorPoly(ecLen) {
+        var poly = [1];
+        for (var i = 0; i < ecLen; i += 1) {
+          var next = new Array(poly.length + 1).fill(0);
+          var root = GF_EXP[i];
+          for (var j = 0; j < poly.length; j += 1) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], root);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsRemainder(data, ecLen) {
+        var gen = rsGeneratorPoly(ecLen);
+        var buf = data.slice();
+        for (var z = 0; z < ecLen; z += 1) buf.push(0);
+        for (var i = 0; i < data.length; i += 1) {
+          var coef = buf[i];
+          if (coef !== 0) {
+            for (var j = 0; j < gen.length; j += 1) {
+              buf[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return buf.slice(data.length);
+      }
+
+      function bchDigit(val) {
+        var d = 0;
+        while (val !== 0) {
+          d += 1;
+          val >>>= 1;
+        }
+        return d;
+      }
+
+      function getFormatInfoBits(maskPattern) {
+        var data = (0 << 3) | maskPattern; // EC Level M = 00
+        var d = data << 10;
+        while (bchDigit(d) - bchDigit(0x537) >= 0) {
+          d ^= 0x537 << (bchDigit(d) - bchDigit(0x537));
+        }
+        return ((data << 10) | d) ^ 0x5412;
+      }
+
+      function getVersionInfoBits(version) {
+        var d = version << 12;
+        while (bchDigit(d) - bchDigit(0x1F25) >= 0) {
+          d ^= 0x1F25 << (bchDigit(d) - bchDigit(0x1F25));
+        }
+        return (version << 12) | d;
+      }
+
+      function maskBit(maskPattern, r, c) {
+        switch (maskPattern) {
+          case 0: return ((r + c) % 2) === 0;
+          case 1: return (r % 2) === 0;
+          case 2: return (c % 3) === 0;
+          case 3: return ((r + c) % 3) === 0;
+          case 4: return ((Math.floor(r / 2) + Math.floor(c / 3)) % 2) === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return ((((r * c) % 2) + ((r * c) % 3)) % 2) === 0;
+          case 7: return ((((r * c) % 3) + ((r + c) % 2)) % 2) === 0;
+          default: return false;
+        }
+      }
+
+      function encodeQrMatrix(text) {
+        var dataBytes = Array.from(new TextEncoder().encode(text));
+        var version = 0;
+        for (var v = 1; v < QR_VERSIONS_M.length; v += 1) {
+          var cap = 0;
+          var blocks = QR_VERSIONS_M[v].blocks;
+          for (var b = 0; b < blocks.length; b += 1) cap += blocks[b][0];
+          var headerBytes = v >= 10 ? 3 : 2;
+          if (dataBytes.length + headerBytes <= cap) {
+            version = v;
+            break;
+          }
+        }
+        if (version === 0) version = 14;
+
+        var spec = QR_VERSIONS_M[version];
+        var totalDataCap = 0;
+        for (var k = 0; k < spec.blocks.length; k += 1) totalDataCap += spec.blocks[k][0];
+
+        var bits = [];
+        function pushBits(val, len) {
+          for (var i = len - 1; i >= 0; i -= 1) {
+            bits.push((val >>> i) & 1);
+          }
+        }
+
+        pushBits(4, 4); // Byte mode
+        pushBits(dataBytes.length, version >= 10 ? 16 : 8);
+        for (var di = 0; di < dataBytes.length; di += 1) pushBits(dataBytes[di], 8);
+        var maxBits = totalDataCap * 8;
+        for (var t = 0; t < 4 && bits.length < maxBits; t += 1) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        var codewords = [];
+        for (var bi = 0; bi < bits.length; bi += 8) {
+          var cw = 0;
+          for (var s = 0; s < 8; s += 1) cw = (cw << 1) | bits[bi + s];
+          codewords.push(cw);
+        }
+        var padToggle = true;
+        while (codewords.length < totalDataCap) {
+          codewords.push(padToggle ? 0xEC : 0x11);
+          padToggle = !padToggle;
+        }
+
+        var dcBlocks = [];
+        var ecBlocks = [];
+        var offset = 0;
+        var maxDc = 0;
+        var maxEc = 0;
+        for (var bi2 = 0; bi2 < spec.blocks.length; bi2 += 1) {
+          var dCount = spec.blocks[bi2][0];
+          var tCount = spec.blocks[bi2][1];
+          var eCount = tCount - dCount;
+          var dc = codewords.slice(offset, offset + dCount);
+          offset += dCount;
+          var ec = rsRemainder(dc, eCount);
+          dcBlocks.push(dc);
+          ecBlocks.push(ec);
+          if (dCount > maxDc) maxDc = dCount;
+          if (eCount > maxEc) maxEc = eCount;
+        }
+
+        var finalBytes = [];
+        for (var i1 = 0; i1 < maxDc; i1 += 1) {
+          for (var b1 = 0; b1 < dcBlocks.length; b1 += 1) {
+            if (i1 < dcBlocks[b1].length) finalBytes.push(dcBlocks[b1][i1]);
+          }
+        }
+        for (var i2 = 0; i2 < maxEc; i2 += 1) {
+          for (var b2 = 0; b2 < ecBlocks.length; b2 += 1) {
+            if (i2 < ecBlocks[b2].length) finalBytes.push(ecBlocks[b2][i2]);
+          }
+        }
+
+        var size = version * 4 + 17;
+        function buildWithMask(mask) {
+          var mat = Array.from({ length: size }, function () {
+            return new Array(size).fill(null);
+          });
+
+          function setFinder(row, col) {
+            for (var r = -1; r <= 7; r += 1) {
+              for (var c = -1; c <= 7; c += 1) {
+                var rr = row + r;
+                var cc = col + c;
+                if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                var on =
+                  (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+                  (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+                  (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+                mat[rr][cc] = on ? 1 : 0;
+              }
+            }
+          }
+
+          setFinder(0, 0);
+          setFinder(size - 7, 0);
+          setFinder(0, size - 7);
+
+          var pos = spec.align;
+          for (var a1 = 0; a1 < pos.length; a1 += 1) {
+            for (var a2 = 0; a2 < pos.length; a2 += 1) {
+              var ar = pos[a1];
+              var ac = pos[a2];
+              if (mat[ar][ac] !== null) continue;
+              for (var dr = -2; dr <= 2; dr += 1) {
+                for (var dc2 = -2; dc2 <= 2; dc2 += 1) {
+                  mat[ar + dr][ac + dc2] =
+                    Math.abs(dr) === 2 || Math.abs(dc2) === 2 || (dr === 0 && dc2 === 0) ? 1 : 0;
+                }
+              }
+            }
+          }
+
+          for (var p = 8; p < size - 8; p += 1) {
+            if (mat[p][6] === null) mat[p][6] = p % 2 === 0 ? 1 : 0;
+            if (mat[6][p] === null) mat[6][p] = p % 2 === 0 ? 1 : 0;
+          }
+
+          // Reserve format & version areas
+          var fmt = getFormatInfoBits(mask);
+          for (var fi = 0; fi < 15; fi += 1) {
+            var bit = (fmt >>> fi) & 1;
+            if (fi < 6) mat[fi][8] = bit;
+            else if (fi < 8) mat[fi + 1][8] = bit;
+            else mat[size - 15 + fi][8] = bit;
+
+            if (fi < 8) mat[8][size - fi - 1] = bit;
+            else if (fi < 9) mat[8][15 - fi] = bit;
+            else mat[8][15 - fi - 1] = bit;
+          }
+          mat[size - 8][8] = 1;
+
+          if (version >= 7) {
+            var vbits = getVersionInfoBits(version);
+            for (var vi = 0; vi < 18; vi += 1) {
+              var vb = (vbits >>> vi) & 1;
+              var vr = Math.floor(vi / 3);
+              var vc = (vi % 3) + size - 11;
+              mat[vr][vc] = vb;
+              mat[vc][vr] = vb;
+            }
+          }
+
+          var dir = -1;
+          var row = size - 1;
+          var byteIdx = 0;
+          var bitIdx = 7;
+          for (var col = size - 1; col > 0; col -= 2) {
+            if (col === 6) col -= 1;
+            while (true) {
+              for (var cOff = 0; cOff < 2; cOff += 1) {
+                var cc2 = col - cOff;
+                if (mat[row][cc2] === null) {
+                  var dark = false;
+                  if (byteIdx < finalBytes.length) {
+                    dark = ((finalBytes[byteIdx] >>> bitIdx) & 1) === 1;
+                  }
+                  if (maskBit(mask, row, cc2)) dark = !dark;
+                  mat[row][cc2] = dark ? 1 : 0;
+                  bitIdx -= 1;
+                  if (bitIdx === -1) {
+                    byteIdx += 1;
+                    bitIdx = 7;
+                  }
+                }
+              }
+              row += dir;
+              if (row < 0 || row >= size) {
+                row -= dir;
+                dir = -dir;
+                break;
+              }
+            }
+          }
+          return mat;
+        }
+
+        function penalty(mat) {
+          var score = 0;
+          for (var r = 0; r < size; r += 1) {
+            var runR = 1;
+            var runC = 1;
+            for (var c = 1; c < size; c += 1) {
+              if (mat[r][c] === mat[r][c - 1]) runR += 1;
+              else {
+                if (runR >= 5) score += 3 + (runR - 5);
+                runR = 1;
+              }
+              if (mat[c][r] === mat[c - 1][r]) runC += 1;
+              else {
+                if (runC >= 5) score += 3 + (runC - 5);
+                runC = 1;
+              }
+            }
+            if (runR >= 5) score += 3 + (runR - 5);
+            if (runC >= 5) score += 3 + (runC - 5);
+          }
+          for (var r2 = 0; r2 < size - 1; r2 += 1) {
+            for (var c2 = 0; c2 < size - 1; c2 += 1) {
+              var v0 = mat[r2][c2];
+              if (v0 === mat[r2][c2 + 1] && v0 === mat[r2 + 1][c2] && v0 === mat[r2 + 1][c2 + 1]) {
+                score += 3;
+              }
+            }
+          }
+          var darkCount = 0;
+          for (var r3 = 0; r3 < size; r3 += 1) {
+            for (var c3 = 0; c3 < size; c3 += 1) {
+              if (mat[r3][c3]) darkCount += 1;
+            }
+          }
+          var pct = Math.abs((darkCount * 100) / (size * size) - 50);
+          score += Math.floor(pct / 5) * 10;
+          return score;
+        }
+
+        var bestMat = null;
+        var bestScore = Infinity;
+        for (var m = 0; m < 8; m += 1) {
+          var cand = buildWithMask(m);
+          var sc = penalty(cand);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestMat = cand;
+          }
+        }
+        return bestMat;
+      }
+
+      function renderQrCanvas(container, payload) {
+        var mat = encodeQrMatrix(payload);
+        var n = mat.length;
+        var quiet = 4;
+        var full = n + quiet * 2;
+        var scale = Math.max(2, Math.floor(240 / full));
+        var canvas = document.createElement("canvas");
+        canvas.width = full * scale;
+        canvas.height = full * scale;
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "QR Code Pix estático BACEN");
+
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0f172a";
+        for (var r = 0; r < n; r += 1) {
+          for (var c = 0; c < n; c += 1) {
+            if (mat[r][c] === 1) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+
+        container.replaceChildren(canvas);
+      }
+
+      // --- 3. Estado e Renderização Segura do Simulador ---
+      var simItems = [
+        { desc: "Revisão de quadro elétrico com balanceamento", qty: 1, price: 320.0 },
+        { desc: "Troca de disjuntor DR 40A + testes", qty: 1, price: 185.0 }
+      ];
+
+      function formatBrl(val) {
+        var num = Math.max(0, Number(val || 0));
+        return "R$ " + num.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      var elDocType = document.getElementById("simDocType");
+      var elValidity = document.getElementById("simValidity");
+      var elProvName = document.getElementById("simProviderName");
+      var elProvTrade = document.getElementById("simProviderTrade");
+      var elCity = document.getElementById("simCity");
+      var elPixKey = document.getElementById("simPixKey");
+      var elClientName = document.getElementById("simClientName");
+      var elDiscount = document.getElementById("simDiscount");
+      var elItemsList = document.getElementById("simItemsList");
+      var elPrevBody = document.getElementById("prevItemsBody");
+      var elQrSlot = document.getElementById("prevQrSlot");
+      var elToast = document.getElementById("simToast");
+      var lastPixPayload = "";
+      var lastTotal = 0;
+
+      function updateSimulator() {
+        var docType = elDocType.value === "RECIBO" ? "RECIBO" : "ORÇAMENTO";
+        var validity = Math.max(0, parseInt(elValidity.value || "0", 10) || 0);
+        var provName = elProvName.value.trim() || "Prestador Exemplo";
+        var provTrade = elProvTrade.value.trim() || "Serviços Especializados";
+        var city = elCity.value.trim() || "Sao Paulo";
+        var pixKey = elPixKey.value.trim() || "7c9e6679-7425-40de-944b-e07fc1f90ae7";
+        var clientName = elClientName.value.trim() || "Cliente Demonstrativo";
+        var discount = Math.max(0, parseFloat(elDiscount.value || "0") || 0);
+
+        document.getElementById("prevProviderName").textContent = provName;
+        document.getElementById("prevProviderTrade").textContent = provTrade;
+        document.getElementById("prevProviderCity").textContent = "Cidade Pix: " + city;
+        document.getElementById("prevClientName").textContent = clientName;
+
+        var badge = document.getElementById("prevDocBadge");
+        badge.textContent = docType;
+        badge.classList.toggle("recibo", docType === "RECIBO");
+
+        document.getElementById("prevDocValidity").textContent =
+          docType === "RECIBO" ? "Comprovante / Quitação" : "Validade: " + validity + " dias";
+        document.getElementById("prevTotalCaption").textContent =
+          docType === "RECIBO" ? "VALOR PAGO" : "TOTAL DO ORÇAMENTO";
+
+        // Lista editável esquerda via criação direta de nós DOM seguros
+        var chipNodes = simItems.map(function (item, idx) {
+          var chip = document.createElement("div");
+          chip.className = "sim-item-chip";
+
+          var label = document.createElement("span");
+          label.textContent = item.desc + " (" + item.qty + " x " + formatBrl(item.price) + ")";
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-mini-danger";
+          delBtn.textContent = "Remover";
+          delBtn.addEventListener("click", function () {
+            simItems.splice(idx, 1);
+            updateSimulator();
+          });
+
+          chip.appendChild(label);
+          chip.appendChild(delBtn);
+          return chip;
+        });
+        elItemsList.replaceChildren.apply(elItemsList, chipNodes);
+
+        // Tabela prévia A4 via criação direta de nós DOM seguros
+        var subtotal = 0;
+        var rowNodes = [];
+        if (simItems.length === 0) {
+          var emptyTr = document.createElement("tr");
+          var emptyTd = document.createElement("td");
+          emptyTd.setAttribute("colspan", "4");
+          emptyTd.textContent = "Adicione pelo menos 1 item acima para calcular.";
+          emptyTr.appendChild(emptyTd);
+          rowNodes.push(emptyTr);
+        } else {
+          simItems.forEach(function (item) {
+            var lineSub = item.qty * item.price;
+            subtotal += lineSub;
+            var tr = document.createElement("tr");
+
+            var tdDesc = document.createElement("td");
+            tdDesc.textContent = item.desc;
+            var tdQty = document.createElement("td");
+            tdQty.className = "num";
+            tdQty.textContent = String(item.qty);
+            var tdPrice = document.createElement("td");
+            tdPrice.className = "num";
+            tdPrice.textContent = formatBrl(item.price);
+            var tdSub = document.createElement("td");
+            tdSub.className = "num";
+            tdSub.textContent = formatBrl(lineSub);
+
+            tr.appendChild(tdDesc);
+            tr.appendChild(tdQty);
+            tr.appendChild(tdPrice);
+            tr.appendChild(tdSub);
+            rowNodes.push(tr);
+          });
+        }
+        elPrevBody.replaceChildren.apply(elPrevBody, rowNodes);
+
+        lastTotal = Math.max(0, subtotal - discount);
+        document.getElementById("prevTotalValue").textContent = formatBrl(lastTotal);
+
+        lastPixPayload = buildPixPayloadJS({
+          pixKey: pixKey,
+          merchantName: provName,
+          city: city,
+          amount: lastTotal,
+          txid: "ORCA2026"
+        });
+        document.getElementById("prevPixKey").textContent = pixKey;
+        document.getElementById("prevPixPayload").textContent = lastPixPayload;
+        renderQrCanvas(elQrSlot, lastPixPayload);
+      }
+
+      document.getElementById("btnAddSimItem").addEventListener("click", function () {
+        var descEl = document.getElementById("newItemDesc");
+        var qtyEl = document.getElementById("newItemQty");
+        var priceEl = document.getElementById("newItemPrice");
+        var desc = descEl.value.trim();
+        var qty = Math.max(0.1, parseFloat(qtyEl.value || "1") || 1);
+        var price = Math.max(0, parseFloat(priceEl.value || "0") || 0);
+        if (!desc) {
+          elToast.textContent = "Digite a descrição do item antes de adicionar.";
+          return;
+        }
+        simItems.push({ desc: desc, qty: qty, price: price });
+        descEl.value = "";
+        qtyEl.value = "1";
+        elToast.textContent = "Item adicionado à prévia.";
+        updateSimulator();
+      });
+
+      [elDocType, elValidity, elProvName, elProvTrade, elCity, elPixKey, elClientName, elDiscount].forEach(function (el) {
+        el.addEventListener("input", updateSimulator);
+        el.addEventListener("change", updateSimulator);
+      });
+
+      function copyTextSafe(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            elToast.textContent = okMsg;
+          }, function () {
+            elToast.textContent = "Copie o código diretamente no quadro acima.";
+          });
+        } else {
+          elToast.textContent = okMsg;
+        }
+      }
+
+      document.getElementById("btnCopyPix").addEventListener("click", function () {
+        copyTextSafe(lastPixPayload, "Pix Copia e Cola copiado!");
+      });
+
+      document.getElementById("btnCopyWhatsapp").addEventListener("click", function () {
+        var docLabel = elDocType.value === "RECIBO" ? "Recibo" : "Orçamento";
+        var lines = [
+          "Olá, " + (elClientName.value.trim() || "Cliente") + "!",
+          "Segue seu *" + docLabel + "* emitido por *" + (elProvName.value.trim() || "Prestador") + "*.",
+          ""
+        ];
+        simItems.forEach(function (it) {
+          lines.push("• " + it.desc + " — " + formatBrl(it.qty * it.price));
+        });
+        lines.push("", "*Valor Total: " + formatBrl(lastTotal) + "*", "", "*Pix Copia e Cola:*", lastPixPayload);
+        copyTextSafe(lines.join("\n"), "Mensagem WhatsApp copiada!");
+      });
+
+      // Seleção interativa dos planos R$ 47 e R$ 97
+      var planDetails = {
+        individual: {
+          title: "Licença Individual selecionada (R$ 47)",
+          desc: "Inclui 1 ativação Windows, emissão ilimitada de PDFs A4, QR Code Pix estático BACEN, texto WhatsApp e garantia de 7 dias.",
+          badge: "Pagamento Único • R$ 47"
+        },
+        multi: {
+          title: "Licença Multi-Computador selecionada (R$ 97)",
+          desc: "Inclui até 3 ativações Windows, PDFs ilimitados com logo/cor personalizada, Pix BACEN e garantia de 7 dias.",
+          badge: "Pagamento Único • R$ 97"
+        }
+      };
+
+      document.querySelectorAll("[data-plan]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-plan");
+          var info = planDetails[key] || planDetails.multi;
+          document.getElementById("selectedPlanTitle").textContent = info.title;
+          document.getElementById("selectedPlanDesc").textContent = info.desc;
+          document.getElementById("selectedPlanBadge").textContent = info.badge;
+        });
+      });
+
+      updateSimulator();
+    })();
+  </script>
+</body>
+</html>
